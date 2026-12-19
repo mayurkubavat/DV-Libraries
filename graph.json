@@ -1,0 +1,2248 @@
+{
+  "schema_version": 1,
+  "repo": "DV-Libraries",
+  "house_rules": {
+    "forbidden_sv_constructs": [
+      "clocking",
+      "modport"
+    ]
+  },
+  "counts": {
+    "nodes": 76,
+    "edges": 197,
+    "by_category": {
+      "moc": 7,
+      "source": 19,
+      "pattern": 32,
+      "playbook": 4,
+      "library": 14
+    }
+  },
+  "nodes": [
+    {
+      "id": "moc-home",
+      "stem": "00-Home",
+      "category": "moc",
+      "kind": "moc",
+      "title": "DV-Libraries \u2014 Home",
+      "path": "MOC/00-Home.md",
+      "tags": [
+        "moc",
+        "dv-libraries",
+        "home"
+      ]
+    },
+    {
+      "id": "moc-configuration-and-wiring",
+      "stem": "MOC-Configuration-and-Wiring",
+      "category": "moc",
+      "kind": "moc",
+      "title": "MOC \u2014 Configuration, Wiring & Whitebox Probing",
+      "path": "MOC/MOC-Configuration-and-Wiring.md",
+      "domain": [
+        "configuration",
+        "wiring",
+        "bfm",
+        "probing"
+      ],
+      "tags": [
+        "moc",
+        "configuration",
+        "uvm"
+      ]
+    },
+    {
+      "id": "moc-literature-index",
+      "stem": "MOC-Literature-Index",
+      "category": "moc",
+      "kind": "moc",
+      "title": "MOC \u2014 Industry Literature & Research Index",
+      "path": "MOC/MOC-Literature-Index.md",
+      "domain": [
+        "literature",
+        "research",
+        "bibliography"
+      ],
+      "tags": [
+        "moc",
+        "literature",
+        "research"
+      ]
+    },
+    {
+      "id": "moc-oop-design-patterns",
+      "stem": "MOC-OOP-Design-Patterns",
+      "category": "moc",
+      "kind": "moc",
+      "title": "MOC \u2014 OOP & Design Patterns in SystemVerilog / UVM",
+      "path": "MOC/MOC-OOP-Design-Patterns.md",
+      "domain": [
+        "oop",
+        "foundations",
+        "sv-2012",
+        "uvm"
+      ],
+      "tags": [
+        "moc",
+        "oop",
+        "patterns"
+      ]
+    },
+    {
+      "id": "moc-swe-and-unit-testing",
+      "stem": "MOC-SWE-and-Unit-Testing",
+      "category": "moc",
+      "kind": "moc",
+      "title": "MOC \u2014 Software Engineering & Individually Provable Unit Testing",
+      "path": "MOC/MOC-SWE-and-Unit-Testing.md",
+      "domain": [
+        "swe",
+        "testing",
+        "svunit",
+        "formal",
+        "ci",
+        "documentation"
+      ],
+      "tags": [
+        "moc",
+        "swe",
+        "unit-testing",
+        "ci"
+      ]
+    },
+    {
+      "id": "moc-sim-performance",
+      "stem": "MOC-Sim-Performance",
+      "category": "moc",
+      "kind": "moc",
+      "title": "MOC \u2014 Simulation Performance & Telemetry Engineering",
+      "path": "MOC/MOC-Sim-Performance.md",
+      "domain": [
+        "performance",
+        "simulation",
+        "profiling",
+        "dpi"
+      ],
+      "tags": [
+        "moc",
+        "performance",
+        "simulation"
+      ]
+    },
+    {
+      "id": "moc-uvc-and-vip-integration",
+      "stem": "MOC-UVC-and-VIP-Integration",
+      "category": "moc",
+      "kind": "moc",
+      "title": "MOC \u2014 UVC Architecture, Sequences & Third-Party VIP Integration",
+      "path": "MOC/MOC-UVC-and-VIP-Integration.md",
+      "domain": [
+        "uvc",
+        "vip",
+        "agents",
+        "sequences",
+        "reset"
+      ],
+      "tags": [
+        "moc",
+        "uvc",
+        "vip",
+        "agents",
+        "sequences"
+      ]
+    },
+    {
+      "id": "dv-patterns-ai-and-standards",
+      "stem": "dv-patterns-ai-and-standards",
+      "category": "source",
+      "kind": "source",
+      "title": "DV patterns whitepaper: AI-generated verification code, and existing SystemVerilog/UVM standards and lint tooling",
+      "path": "sources/literature/dv-patterns-ai-and-standards.md"
+    },
+    {
+      "id": "dv-patterns-checkers-sva",
+      "stem": "dv-patterns-checkers-sva",
+      "category": "source",
+      "kind": "source",
+      "title": "DV pattern catalog: sources for the checking side (SVA, checkers, scoreboards, coverage, interfaces)",
+      "path": "sources/literature/dv-patterns-checkers-sva.md"
+    },
+    {
+      "id": "dv-patterns-lit-practitioner",
+      "stem": "dv-patterns-lit-practitioner",
+      "category": "source",
+      "kind": "source",
+      "title": "DV practitioner literature on software-engineering practice in SystemVerilog/UVM testbenches",
+      "path": "sources/literature/dv-patterns-lit-practitioner.md"
+    },
+    {
+      "id": "dv-patterns-methodology-evolution",
+      "stem": "dv-patterns-methodology-evolution",
+      "category": "source",
+      "kind": "source",
+      "title": "DV Methodology Evolution and the SE Concepts Each Generation Imported",
+      "path": "sources/literature/dv-patterns-methodology-evolution.md"
+    },
+    {
+      "id": "dv-patterns-se-analogues",
+      "stem": "dv-patterns-se-analogues",
+      "category": "source",
+      "kind": "source",
+      "title": "SE analogues for a DV pattern catalog: canon, evidence, UVM mapping, pitfalls",
+      "path": "sources/literature/dv-patterns-se-analogues.md"
+    },
+    {
+      "id": "dv-patterns-vip-practices",
+      "stem": "dv-patterns-vip-practices",
+      "category": "source",
+      "kind": "source",
+      "title": "Vendor VIP architecture and development practice, plus the UVM library as a case study",
+      "path": "sources/literature/dv-patterns-vip-practices.md"
+    },
+    {
+      "id": "gaps",
+      "stem": "gaps",
+      "category": "source",
+      "kind": "source",
+      "title": "Research gaps",
+      "path": "sources/literature/gaps.md"
+    },
+    {
+      "id": "batch3-review",
+      "stem": "batch3-review",
+      "category": "source",
+      "kind": "source",
+      "title": "Batch 3 (chapters 5, 7 and 8): review and calibration",
+      "path": "sources/proposals/dv-patterns-docs/batch3-review.md"
+    },
+    {
+      "id": "pilot-review",
+      "stem": "pilot-review",
+      "category": "source",
+      "kind": "source",
+      "title": "Chapter 6 pilot: per-entry effort log",
+      "path": "sources/proposals/dv-patterns-docs/pilot-review.md"
+    },
+    {
+      "id": "proposal",
+      "stem": "proposal",
+      "category": "source",
+      "kind": "source",
+      "title": "Proposal: Software engineering principles for Design Verification code",
+      "path": "sources/proposals/dv-patterns-docs/proposal.md"
+    },
+    {
+      "id": "2026-09-11-scaffold-and-chapter6-pilot",
+      "stem": "2026-09-11-scaffold-and-chapter6-pilot",
+      "category": "source",
+      "kind": "source",
+      "title": "Scaffold and Chapter 6 Pilot Implementation Plan",
+      "path": "sources/proposals/dv-patterns-docs/superpowers/plans/2026-09-11-scaffold-and-chapter6-pilot.md"
+    },
+    {
+      "id": "2026-09-13-chapters-5-7-8",
+      "stem": "2026-09-13-chapters-5-7-8",
+      "category": "source",
+      "kind": "source",
+      "title": "Chapters 5, 7 and 8 Implementation Plan",
+      "path": "sources/proposals/dv-patterns-docs/superpowers/plans/2026-09-13-chapters-5-7-8.md"
+    },
+    {
+      "id": "2026-09-20-chapters-9-10",
+      "stem": "2026-09-20-chapters-9-10",
+      "category": "source",
+      "kind": "source",
+      "title": "Chapters 9 and 10 Implementation Plan",
+      "path": "sources/proposals/dv-patterns-docs/superpowers/plans/2026-09-20-chapters-9-10.md"
+    },
+    {
+      "id": "2026-09-11-testbench-as-software-design",
+      "stem": "2026-09-11-testbench-as-software-design",
+      "category": "source",
+      "kind": "source",
+      "title": "Design: *Testbench as Software*, a pattern and anti-pattern catalog for SystemVerilog/UVM",
+      "path": "sources/proposals/dv-patterns-docs/superpowers/specs/2026-09-11-testbench-as-software-design.md"
+    },
+    {
+      "id": "std_clk_rst_proposal",
+      "stem": "std_clk_rst_proposal",
+      "category": "source",
+      "kind": "source",
+      "title": "std_clk_rst API Proposal",
+      "path": "sources/proposals/std_clk_rst_proposal.md"
+    },
+    {
+      "id": "src-venue-siemens-vh-dvcon",
+      "stem": "siemens-verification-horizons-dvcon",
+      "category": "source",
+      "kind": "source-digest",
+      "title": "Siemens EDA / Verification Horizons / DVCon \u2014 Performance, Guidelines & Emulation",
+      "path": "sources/venues/siemens-verification-horizons-dvcon.md",
+      "domain": [
+        "performance",
+        "uvm",
+        "emulation",
+        "parameterized-uvm",
+        "guidelines"
+      ],
+      "tags": [
+        "source",
+        "siemens",
+        "verification-horizons",
+        "dvcon",
+        "performance",
+        "emulation"
+      ]
+    },
+    {
+      "id": "src-venue-sunburst-paradigm",
+      "stem": "sunburst-paradigm-works",
+      "category": "source",
+      "kind": "source-digest",
+      "title": "Sunburst Design / Paradigm Works \u2014 Canonical UVM Papers",
+      "path": "sources/venues/sunburst-paradigm-works.md",
+      "domain": [
+        "uvm",
+        "factory",
+        "sequences",
+        "scoreboards"
+      ],
+      "tags": [
+        "source",
+        "sunburst",
+        "paradigm-works",
+        "snug",
+        "dvcon"
+      ]
+    },
+    {
+      "id": "src-venue-sv-oop-svunit",
+      "stem": "sv-oop-and-svunit",
+      "category": "source",
+      "kind": "source-digest",
+      "title": "SV-2012 OOP Design Patterns & SVUnit Ecosystem",
+      "path": "sources/venues/sv-oop-and-svunit.md",
+      "domain": [
+        "oop",
+        "sv-2012",
+        "design-patterns",
+        "unit-testing",
+        "svunit"
+      ],
+      "tags": [
+        "source",
+        "dvcon",
+        "oop",
+        "interface-class",
+        "policy",
+        "svunit"
+      ]
+    },
+    {
+      "id": "src-venue-verilab-dvcon",
+      "stem": "verilab-dvcon",
+      "category": "source",
+      "kind": "source-digest",
+      "title": "Verilab \u2014 DVCon Tutorials & Advanced UVM Papers",
+      "path": "sources/venues/verilab-dvcon.md",
+      "domain": [
+        "uvm",
+        "reuse",
+        "configuration",
+        "ral",
+        "sva",
+        "reset"
+      ],
+      "tags": [
+        "source",
+        "verilab",
+        "dvcon",
+        "reuse",
+        "ral"
+      ]
+    },
+    {
+      "id": "agt-callback-sprawl",
+      "stem": "agt-callback-sprawl",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Callback Sprawl",
+      "path": "patterns/catalog/agt-callback-sprawl.md",
+      "layer": "agents",
+      "evidence": "moderate",
+      "se_principles": [
+        "speculative-generality",
+        "hidden-dependencies"
+      ]
+    },
+    {
+      "id": "agt-driver-state-machine",
+      "stem": "agt-driver-state-machine",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Driver as Protocol State Machine",
+      "path": "patterns/catalog/agt-driver-state-machine.md",
+      "layer": "agents",
+      "evidence": "contested",
+      "se_principles": [
+        "state-pattern",
+        "open-closed",
+        "composition-over-inheritance"
+      ],
+      "example": "examples/agt-driver-state-machine"
+    },
+    {
+      "id": "agt-driver-that-checks",
+      "stem": "agt-driver-that-checks",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Driver That Checks",
+      "path": "patterns/catalog/agt-driver-that-checks.md",
+      "layer": "agents",
+      "evidence": "strong",
+      "se_principles": [
+        "the-blob",
+        "divergent-change",
+        "cohesion"
+      ]
+    },
+    {
+      "id": "agt-extension-point",
+      "stem": "agt-extension-point",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Documented Extension Point",
+      "path": "patterns/catalog/agt-extension-point.md",
+      "layer": "agents",
+      "evidence": "contested",
+      "se_principles": [
+        "open-closed",
+        "template-method",
+        "api-design",
+        "yagni"
+      ],
+      "example": "examples/agt-extension-point"
+    },
+    {
+      "id": "agt-monitor-that-drives",
+      "stem": "agt-monitor-that-drives",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Monitor That Drives",
+      "path": "patterns/catalog/agt-monitor-that-drives.md",
+      "layer": "agents",
+      "evidence": "moderate",
+      "se_principles": [
+        "side-effects",
+        "the-blob",
+        "hidden-coupling"
+      ]
+    },
+    {
+      "id": "agt-passive-monitor",
+      "stem": "agt-passive-monitor",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Passive Monitor",
+      "path": "patterns/catalog/agt-passive-monitor.md",
+      "layer": "agents",
+      "evidence": "moderate",
+      "se_principles": [
+        "observer",
+        "command-query-separation",
+        "separation-of-concerns"
+      ],
+      "example": "examples/agt-passive-monitor"
+    },
+    {
+      "id": "agt-single-responsibility",
+      "stem": "agt-single-responsibility",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Single-Responsibility Agent",
+      "path": "patterns/catalog/agt-single-responsibility.md",
+      "layer": "agents",
+      "evidence": "moderate",
+      "se_principles": [
+        "single-responsibility",
+        "separation-of-concerns",
+        "cohesion"
+      ],
+      "example": "examples/agt-single-responsibility"
+    },
+    {
+      "id": "agt-whole-driver-override",
+      "stem": "agt-whole-driver-override",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Whole-Driver Override",
+      "path": "patterns/catalog/agt-whole-driver-override.md",
+      "layer": "agents",
+      "evidence": "strong",
+      "se_principles": [
+        "duplicated-code",
+        "fragile-base-class",
+        "long-function"
+      ]
+    },
+    {
+      "id": "cfg-abstract-bfm",
+      "stem": "cfg-abstract-bfm",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Abstract BFM Boundary",
+      "path": "patterns/catalog/cfg-abstract-bfm.md",
+      "layer": "configuration",
+      "evidence": "contested",
+      "se_principles": [
+        "dependency-inversion",
+        "program-to-interface",
+        "information-hiding"
+      ],
+      "example": "examples/cfg-abstract-bfm"
+    },
+    {
+      "id": "cfg-config-object",
+      "stem": "cfg-config-object",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Config Object per Agent",
+      "path": "patterns/catalog/cfg-config-object.md",
+      "layer": "configuration",
+      "evidence": "strong",
+      "se_principles": [
+        "data-clump",
+        "primitive-obsession",
+        "encapsulation"
+      ],
+      "example": "examples/cfg-config-object"
+    },
+    {
+      "id": "cfg-explicit-wiring",
+      "stem": "cfg-explicit-wiring",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Explicit Dependency Wiring",
+      "path": "patterns/catalog/cfg-explicit-wiring.md",
+      "layer": "configuration",
+      "evidence": "contested",
+      "se_principles": [
+        "dependency-injection",
+        "dependency-inversion",
+        "explicit-dependencies"
+      ],
+      "example": "examples/cfg-explicit-wiring"
+    },
+    {
+      "id": "cfg-mutable-after-build",
+      "stem": "cfg-mutable-after-build",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Config Mutated After Build",
+      "path": "patterns/catalog/cfg-mutable-after-build.md",
+      "layer": "configuration",
+      "evidence": "moderate",
+      "se_principles": [
+        "mutable-data",
+        "global-data",
+        "race"
+      ]
+    },
+    {
+      "id": "cfg-parameter-leakage",
+      "stem": "cfg-parameter-leakage",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Parameter Leakage",
+      "path": "patterns/catalog/cfg-parameter-leakage.md",
+      "layer": "configuration",
+      "evidence": "moderate",
+      "se_principles": [
+        "information-hiding",
+        "shotgun-surgery"
+      ]
+    },
+    {
+      "id": "cfg-service-locator",
+      "stem": "cfg-service-locator",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Service Locator Everywhere",
+      "path": "patterns/catalog/cfg-service-locator.md",
+      "layer": "configuration",
+      "evidence": "moderate",
+      "se_principles": [
+        "global-data",
+        "hidden-dependencies"
+      ]
+    },
+    {
+      "id": "cfg-stringly-config",
+      "stem": "cfg-stringly-config",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Stringly-Typed Configuration",
+      "path": "patterns/catalog/cfg-stringly-config.md",
+      "layer": "configuration",
+      "evidence": "strong",
+      "se_principles": [
+        "primitive-obsession",
+        "global-data"
+      ]
+    },
+    {
+      "id": "cfg-typed-config",
+      "stem": "cfg-typed-config",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Typed Validated Configuration",
+      "path": "patterns/catalog/cfg-typed-config.md",
+      "layer": "configuration",
+      "evidence": "moderate",
+      "se_principles": [
+        "fail-fast",
+        "invariants",
+        "immutability",
+        "builder"
+      ],
+      "example": "examples/cfg-typed-config"
+    },
+    {
+      "id": "fnd-bloated-base-class",
+      "stem": "fnd-bloated-base-class",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Bloated Base Class",
+      "path": "patterns/catalog/fnd-bloated-base-class.md",
+      "layer": "foundations",
+      "evidence": "strong",
+      "se_principles": [
+        "large-class",
+        "the-blob",
+        "interface-segregation"
+      ]
+    },
+    {
+      "id": "fnd-clipboard-inheritance",
+      "stem": "fnd-clipboard-inheritance",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Clipboard Inheritance",
+      "path": "patterns/catalog/fnd-clipboard-inheritance.md",
+      "layer": "foundations",
+      "evidence": "strong",
+      "se_principles": [
+        "duplicated-code",
+        "cut-and-paste-programming"
+      ]
+    },
+    {
+      "id": "fnd-compose-over-inherit",
+      "stem": "fnd-compose-over-inherit",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Composition over Inheritance",
+      "path": "patterns/catalog/fnd-compose-over-inherit.md",
+      "layer": "foundations",
+      "evidence": "strong",
+      "se_principles": [
+        "composition-over-inheritance",
+        "fragile-base-class",
+        "duplicated-code"
+      ],
+      "example": "examples/fnd-compose-over-inherit"
+    },
+    {
+      "id": "fnd-constraint-policy",
+      "stem": "fnd-constraint-policy",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Constraint Policy Object",
+      "path": "patterns/catalog/fnd-constraint-policy.md",
+      "layer": "foundations",
+      "evidence": "contested",
+      "se_principles": [
+        "strategy",
+        "composition-over-inheritance"
+      ],
+      "example": "examples/fnd-constraint-policy"
+    },
+    {
+      "id": "fnd-deep-test-hierarchy",
+      "stem": "fnd-deep-test-hierarchy",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Deep Test Hierarchy",
+      "path": "patterns/catalog/fnd-deep-test-hierarchy.md",
+      "layer": "foundations",
+      "evidence": "strong",
+      "se_principles": [
+        "inheritance-depth",
+        "fragile-base-class"
+      ]
+    },
+    {
+      "id": "fnd-interface-class-role",
+      "stem": "fnd-interface-class-role",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Interface-Class Role Contract",
+      "path": "patterns/catalog/fnd-interface-class-role.md",
+      "layer": "foundations",
+      "evidence": "contested",
+      "se_principles": [
+        "interface-segregation",
+        "program-to-interface",
+        "role-interface"
+      ],
+      "example": "examples/fnd-interface-class-role"
+    },
+    {
+      "id": "fnd-mixin-chain",
+      "stem": "fnd-mixin-chain",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Mixin Chain",
+      "path": "patterns/catalog/fnd-mixin-chain.md",
+      "layer": "foundations",
+      "evidence": "moderate",
+      "se_principles": [
+        "deep-inheritance",
+        "speculative-generality"
+      ]
+    },
+    {
+      "id": "fnd-shallow-hierarchy",
+      "stem": "fnd-shallow-hierarchy",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Shallow Test Hierarchy",
+      "path": "patterns/catalog/fnd-shallow-hierarchy.md",
+      "layer": "foundations",
+      "evidence": "strong",
+      "se_principles": [
+        "inheritance-depth",
+        "composition-over-inheritance",
+        "configuration-over-subclassing"
+      ],
+      "example": "examples/fnd-shallow-hierarchy"
+    },
+    {
+      "id": "seq-god-sequence",
+      "stem": "seq-god-sequence",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "God Sequence",
+      "path": "patterns/catalog/seq-god-sequence.md",
+      "layer": "sequences",
+      "evidence": "strong",
+      "se_principles": [
+        "long-function",
+        "the-blob",
+        "eager-test"
+      ]
+    },
+    {
+      "id": "seq-layer-reach-through",
+      "stem": "seq-layer-reach-through",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Layer Reach-Through",
+      "path": "patterns/catalog/seq-layer-reach-through.md",
+      "layer": "sequences",
+      "evidence": "strong",
+      "se_principles": [
+        "feature-envy",
+        "inappropriate-intimacy",
+        "dependency-direction"
+      ]
+    },
+    {
+      "id": "seq-layered-sequencer",
+      "stem": "seq-layered-sequencer",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Layered Sequencer",
+      "path": "patterns/catalog/seq-layered-sequencer.md",
+      "layer": "sequences",
+      "evidence": "moderate",
+      "se_principles": [
+        "layers",
+        "separation-of-concerns",
+        "single-responsibility"
+      ],
+      "example": "examples/seq-layered-sequencer"
+    },
+    {
+      "id": "seq-object-mother",
+      "stem": "seq-object-mother",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Object Mother Fixture",
+      "path": "patterns/catalog/seq-object-mother.md",
+      "layer": "sequences",
+      "evidence": "strong",
+      "se_principles": [
+        "general-fixture",
+        "mystery-guest",
+        "object-mother"
+      ]
+    },
+    {
+      "id": "seq-stimulus-builder",
+      "stem": "seq-stimulus-builder",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Stimulus Builder",
+      "path": "patterns/catalog/seq-stimulus-builder.md",
+      "layer": "sequences",
+      "evidence": "moderate",
+      "se_principles": [
+        "test-data-builder",
+        "builder",
+        "evident-data"
+      ],
+      "example": "examples/seq-stimulus-builder"
+    },
+    {
+      "id": "seq-test-intent-oracle",
+      "stem": "seq-test-intent-oracle",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Test-Intent Oracle",
+      "path": "patterns/catalog/seq-test-intent-oracle.md",
+      "layer": "sequences",
+      "evidence": "moderate",
+      "se_principles": [
+        "assert-first",
+        "test-oracle",
+        "self-checking-test"
+      ],
+      "example": "examples/seq-test-intent-oracle"
+    },
+    {
+      "id": "seq-test-that-cannot-fail",
+      "stem": "seq-test-that-cannot-fail",
+      "category": "pattern",
+      "kind": "smell",
+      "title": "Test That Cannot Fail",
+      "path": "patterns/catalog/seq-test-that-cannot-fail.md",
+      "layer": "sequences",
+      "evidence": "strong",
+      "se_principles": [
+        "assertion-roulette",
+        "missing-assertion",
+        "indirect-testing"
+      ]
+    },
+    {
+      "id": "seq-virtual-coordinator",
+      "stem": "seq-virtual-coordinator",
+      "category": "pattern",
+      "kind": "pattern",
+      "title": "Virtual Sequence Coordinator",
+      "path": "patterns/catalog/seq-virtual-coordinator.md",
+      "layer": "sequences",
+      "evidence": "contested",
+      "se_principles": [
+        "mediator",
+        "facade",
+        "dependency-direction"
+      ],
+      "example": "examples/seq-virtual-coordinator"
+    },
+    {
+      "id": "pb-choose-reset-strategy",
+      "stem": "choose-reset-strategy",
+      "category": "playbook",
+      "kind": "playbook",
+      "title": "Playbook \u2014 Choosing an On-the-Fly Reset Strategy in UVM",
+      "path": "playbooks/choose-reset-strategy.md",
+      "domain": [
+        "uvm",
+        "reset",
+        "uvc",
+        "vip"
+      ],
+      "tags": [
+        "playbook",
+        "reset",
+        "uvm",
+        "on-the-fly-reset"
+      ]
+    },
+    {
+      "id": "pb-diagnose-sim-bottleneck",
+      "stem": "diagnose-sim-bottleneck",
+      "category": "playbook",
+      "kind": "playbook",
+      "title": "Playbook \u2014 Diagnosing & Fixing Simulation Performance Bottlenecks",
+      "path": "playbooks/diagnose-sim-bottleneck.md",
+      "domain": [
+        "performance",
+        "simulation",
+        "profiling",
+        "uvm"
+      ],
+      "tags": [
+        "playbook",
+        "performance",
+        "profiling",
+        "uvm"
+      ]
+    },
+    {
+      "id": "pb-uvc-4-tier-proof-checklist",
+      "stem": "uvc-4-tier-proof-checklist",
+      "category": "playbook",
+      "kind": "playbook",
+      "title": "Playbook \u2014 4-Tier Individually Provable Unit Test Checklist for DV Libraries",
+      "path": "playbooks/uvc-4-tier-proof-checklist.md",
+      "domain": [
+        "testing",
+        "svunit",
+        "formal",
+        "mutation",
+        "quality"
+      ],
+      "tags": [
+        "playbook",
+        "testing",
+        "svunit",
+        "formal",
+        "mutation"
+      ]
+    },
+    {
+      "id": "pb-wrap-third-party-vip",
+      "stem": "wrap-third-party-vip",
+      "category": "playbook",
+      "kind": "playbook",
+      "title": "Playbook \u2014 Integrating & Maintaining Third-Party VIPs",
+      "path": "playbooks/wrap-third-party-vip.md",
+      "domain": [
+        "vip",
+        "uvc",
+        "architecture",
+        "reuse"
+      ],
+      "tags": [
+        "playbook",
+        "vip",
+        "adapter",
+        "wrapper",
+        "anti-corruption"
+      ]
+    },
+    {
+      "id": "dv_testkit",
+      "stem": "dv_testkit",
+      "category": "library",
+      "kind": "testkit",
+      "title": "dv_testkit: spec / model / SV unit testing for dv_* libraries",
+      "path": "libraries/dv_testkit",
+      "sv_count": 2
+    },
+    {
+      "id": "std_arb",
+      "stem": "std_arb",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_arb",
+      "path": "libraries/std_arb",
+      "sv_count": 7
+    },
+    {
+      "id": "std_cdc",
+      "stem": "std_cdc",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_cdc",
+      "path": "libraries/std_cdc",
+      "sv_count": 8
+    },
+    {
+      "id": "std_credit",
+      "stem": "std_credit",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_credit",
+      "path": "libraries/std_credit",
+      "sv_count": 8
+    },
+    {
+      "id": "std_ecc",
+      "stem": "std_ecc",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_ecc",
+      "path": "libraries/std_ecc",
+      "sv_count": 9
+    },
+    {
+      "id": "std_fifo",
+      "stem": "std_fifo",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_fifo",
+      "path": "libraries/std_fifo",
+      "sv_count": 7
+    },
+    {
+      "id": "std_irq",
+      "stem": "std_irq",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_irq",
+      "path": "libraries/std_irq",
+      "sv_count": 7
+    },
+    {
+      "id": "std_mem",
+      "stem": "std_mem",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_mem",
+      "path": "libraries/std_mem",
+      "sv_count": 7
+    },
+    {
+      "id": "std_perf",
+      "stem": "std_perf",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_perf",
+      "path": "libraries/std_perf",
+      "sv_count": 33
+    },
+    {
+      "id": "std_rv",
+      "stem": "std_rv",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_rv",
+      "path": "libraries/std_rv",
+      "sv_count": 10
+    },
+    {
+      "id": "std_tag",
+      "stem": "std_tag",
+      "category": "library",
+      "kind": "domain-library",
+      "title": "std_tag",
+      "path": "libraries/std_tag",
+      "sv_count": 5
+    },
+    {
+      "id": "std_uvm",
+      "stem": "std_uvm",
+      "category": "library",
+      "kind": "uvm-bcl-extension",
+      "title": "std_uvm",
+      "path": "libraries/std_uvm",
+      "sv_count": 7
+    },
+    {
+      "id": "std_uvm_config",
+      "stem": "std_uvm_config",
+      "category": "library",
+      "kind": "uvm-bcl-extension",
+      "title": "std_uvm_config",
+      "path": "libraries/std_uvm_config",
+      "sv_count": 10
+    },
+    {
+      "id": "std_uvm_probe",
+      "stem": "std_uvm_probe",
+      "category": "library",
+      "kind": "uvm-bcl-extension",
+      "title": "std_uvm_probe",
+      "path": "libraries/std_uvm_probe",
+      "sv_count": 8
+    }
+  ],
+  "edges": [
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "MOC-Configuration-and-Wiring",
+      "resolved": "MOC/MOC-Configuration-and-Wiring.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "MOC-Literature-Index",
+      "resolved": "MOC/MOC-Literature-Index.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "MOC-OOP-Design-Patterns",
+      "resolved": "MOC/MOC-OOP-Design-Patterns.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "MOC-SWE-and-Unit-Testing",
+      "resolved": "MOC/MOC-SWE-and-Unit-Testing.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "MOC-Sim-Performance",
+      "resolved": "MOC/MOC-Sim-Performance.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "MOC-UVC-and-VIP-Integration",
+      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "choose-reset-strategy",
+      "resolved": "playbooks/choose-reset-strategy.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "diagnose-sim-bottleneck",
+      "resolved": "playbooks/diagnose-sim-bottleneck.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "wrap-third-party-vip",
+      "resolved": "playbooks/wrap-third-party-vip.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "00-Home",
+      "resolved": "MOC/00-Home.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-abstract-bfm",
+      "resolved": "patterns/catalog/cfg-abstract-bfm.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-config-object",
+      "resolved": "patterns/catalog/cfg-config-object.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-explicit-wiring",
+      "resolved": "patterns/catalog/cfg-explicit-wiring.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-mutable-after-build",
+      "resolved": "patterns/catalog/cfg-mutable-after-build.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-parameter-leakage",
+      "resolved": "patterns/catalog/cfg-parameter-leakage.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-service-locator",
+      "resolved": "patterns/catalog/cfg-service-locator.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-stringly-config",
+      "resolved": "patterns/catalog/cfg-stringly-config.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "cfg-typed-config",
+      "resolved": "patterns/catalog/cfg-typed-config.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "siemens-verification-horizons-dvcon",
+      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "verilab-dvcon",
+      "resolved": "sources/venues/verilab-dvcon.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "references_library",
+      "to": "std_uvm_config",
+      "resolved": "libraries/std_uvm_config"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "references_library",
+      "to": "std_uvm_probe",
+      "resolved": "libraries/std_uvm_probe"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "00-Home",
+      "resolved": "MOC/00-Home.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "dv-patterns-ai-and-standards",
+      "resolved": "sources/literature/dv-patterns-ai-and-standards.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "dv-patterns-checkers-sva",
+      "resolved": "sources/literature/dv-patterns-checkers-sva.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "dv-patterns-lit-practitioner",
+      "resolved": "sources/literature/dv-patterns-lit-practitioner.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "dv-patterns-methodology-evolution",
+      "resolved": "sources/literature/dv-patterns-methodology-evolution.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "dv-patterns-se-analogues",
+      "resolved": "sources/literature/dv-patterns-se-analogues.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "dv-patterns-vip-practices",
+      "resolved": "sources/literature/dv-patterns-vip-practices.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "gaps",
+      "resolved": "sources/literature/gaps.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "siemens-verification-horizons-dvcon",
+      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "std_clk_rst_proposal",
+      "resolved": "sources/proposals/std_clk_rst_proposal.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "sunburst-paradigm-works",
+      "resolved": "sources/venues/sunburst-paradigm-works.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "sv-oop-and-svunit",
+      "resolved": "sources/venues/sv-oop-and-svunit.md"
+    },
+    {
+      "from": "moc-literature-index",
+      "rel": "links_to",
+      "to": "verilab-dvcon",
+      "resolved": "sources/venues/verilab-dvcon.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "00-Home",
+      "resolved": "MOC/00-Home.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "dv-patterns-se-analogues",
+      "resolved": "sources/literature/dv-patterns-se-analogues.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-bloated-base-class",
+      "resolved": "patterns/catalog/fnd-bloated-base-class.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-clipboard-inheritance",
+      "resolved": "patterns/catalog/fnd-clipboard-inheritance.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-compose-over-inherit",
+      "resolved": "patterns/catalog/fnd-compose-over-inherit.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-constraint-policy",
+      "resolved": "patterns/catalog/fnd-constraint-policy.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-deep-test-hierarchy",
+      "resolved": "patterns/catalog/fnd-deep-test-hierarchy.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-interface-class-role",
+      "resolved": "patterns/catalog/fnd-interface-class-role.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-mixin-chain",
+      "resolved": "patterns/catalog/fnd-mixin-chain.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "fnd-shallow-hierarchy",
+      "resolved": "patterns/catalog/fnd-shallow-hierarchy.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "sunburst-paradigm-works",
+      "resolved": "sources/venues/sunburst-paradigm-works.md"
+    },
+    {
+      "from": "moc-oop-design-patterns",
+      "rel": "links_to",
+      "to": "sv-oop-and-svunit",
+      "resolved": "sources/venues/sv-oop-and-svunit.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "00-Home",
+      "resolved": "MOC/00-Home.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "dv-patterns-checkers-sva",
+      "resolved": "sources/literature/dv-patterns-checkers-sva.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "seq-test-that-cannot-fail",
+      "resolved": "patterns/catalog/seq-test-that-cannot-fail.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "sv-oop-and-svunit",
+      "resolved": "sources/venues/sv-oop-and-svunit.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "references_library",
+      "to": "dv_testkit",
+      "resolved": "libraries/dv_testkit"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "links_to",
+      "to": "00-Home",
+      "resolved": "MOC/00-Home.md"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "links_to",
+      "to": "diagnose-sim-bottleneck",
+      "resolved": "playbooks/diagnose-sim-bottleneck.md"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "links_to",
+      "to": "fnd-constraint-policy",
+      "resolved": "patterns/catalog/fnd-constraint-policy.md"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "links_to",
+      "to": "siemens-verification-horizons-dvcon",
+      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "references_library",
+      "to": "std_perf",
+      "resolved": "libraries/std_perf"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "references_library",
+      "to": "std_uvm_probe",
+      "resolved": "libraries/std_uvm_probe"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "00-Home",
+      "resolved": "MOC/00-Home.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-callback-sprawl",
+      "resolved": "patterns/catalog/agt-callback-sprawl.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-driver-state-machine",
+      "resolved": "patterns/catalog/agt-driver-state-machine.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-driver-that-checks",
+      "resolved": "patterns/catalog/agt-driver-that-checks.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-extension-point",
+      "resolved": "patterns/catalog/agt-extension-point.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-monitor-that-drives",
+      "resolved": "patterns/catalog/agt-monitor-that-drives.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-passive-monitor",
+      "resolved": "patterns/catalog/agt-passive-monitor.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-single-responsibility",
+      "resolved": "patterns/catalog/agt-single-responsibility.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "agt-whole-driver-override",
+      "resolved": "patterns/catalog/agt-whole-driver-override.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "choose-reset-strategy",
+      "resolved": "playbooks/choose-reset-strategy.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "dv-patterns-vip-practices",
+      "resolved": "sources/literature/dv-patterns-vip-practices.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-god-sequence",
+      "resolved": "patterns/catalog/seq-god-sequence.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-layer-reach-through",
+      "resolved": "patterns/catalog/seq-layer-reach-through.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-layered-sequencer",
+      "resolved": "patterns/catalog/seq-layered-sequencer.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-object-mother",
+      "resolved": "patterns/catalog/seq-object-mother.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-stimulus-builder",
+      "resolved": "patterns/catalog/seq-stimulus-builder.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-test-intent-oracle",
+      "resolved": "patterns/catalog/seq-test-intent-oracle.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-test-that-cannot-fail",
+      "resolved": "patterns/catalog/seq-test-that-cannot-fail.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "seq-virtual-coordinator",
+      "resolved": "patterns/catalog/seq-virtual-coordinator.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "std_clk_rst_proposal",
+      "resolved": "sources/proposals/std_clk_rst_proposal.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "sunburst-paradigm-works",
+      "resolved": "sources/venues/sunburst-paradigm-works.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "verilab-dvcon",
+      "resolved": "sources/venues/verilab-dvcon.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "wrap-third-party-vip",
+      "resolved": "playbooks/wrap-third-party-vip.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_arb",
+      "resolved": "libraries/std_arb"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_cdc",
+      "resolved": "libraries/std_cdc"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_credit",
+      "resolved": "libraries/std_credit"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_ecc",
+      "resolved": "libraries/std_ecc"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_fifo",
+      "resolved": "libraries/std_fifo"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_irq",
+      "resolved": "libraries/std_irq"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_mem",
+      "resolved": "libraries/std_mem"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_rv",
+      "resolved": "libraries/std_rv"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_tag",
+      "resolved": "libraries/std_tag"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "references_library",
+      "to": "std_uvm",
+      "resolved": "libraries/std_uvm"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "MOC-Literature-Index",
+      "resolved": "MOC/MOC-Literature-Index.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "MOC-Sim-Performance",
+      "resolved": "MOC/MOC-Sim-Performance.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "cfg-abstract-bfm",
+      "resolved": "patterns/catalog/cfg-abstract-bfm.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "cfg-explicit-wiring",
+      "resolved": "patterns/catalog/cfg-explicit-wiring.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "cfg-parameter-leakage",
+      "resolved": "patterns/catalog/cfg-parameter-leakage.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "cfg-service-locator",
+      "resolved": "patterns/catalog/cfg-service-locator.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "diagnose-sim-bottleneck",
+      "resolved": "playbooks/diagnose-sim-bottleneck.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "wrap-third-party-vip",
+      "resolved": "playbooks/wrap-third-party-vip.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "references_library",
+      "to": "std_uvm",
+      "resolved": "libraries/std_uvm"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "MOC-Literature-Index",
+      "resolved": "MOC/MOC-Literature-Index.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "agt-driver-that-checks",
+      "resolved": "patterns/catalog/agt-driver-that-checks.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "agt-extension-point",
+      "resolved": "patterns/catalog/agt-extension-point.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "agt-passive-monitor",
+      "resolved": "patterns/catalog/agt-passive-monitor.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "cfg-parameter-leakage",
+      "resolved": "patterns/catalog/cfg-parameter-leakage.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "fnd-shallow-hierarchy",
+      "resolved": "patterns/catalog/fnd-shallow-hierarchy.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "seq-layer-reach-through",
+      "resolved": "patterns/catalog/seq-layer-reach-through.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "seq-layered-sequencer",
+      "resolved": "patterns/catalog/seq-layered-sequencer.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "seq-virtual-coordinator",
+      "resolved": "patterns/catalog/seq-virtual-coordinator.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "references_library",
+      "to": "std_uvm",
+      "resolved": "libraries/std_uvm"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "MOC-Literature-Index",
+      "resolved": "MOC/MOC-Literature-Index.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "MOC-OOP-Design-Patterns",
+      "resolved": "MOC/MOC-OOP-Design-Patterns.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "MOC-SWE-and-Unit-Testing",
+      "resolved": "MOC/MOC-SWE-and-Unit-Testing.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "dv-patterns-se-analogues",
+      "resolved": "sources/literature/dv-patterns-se-analogues.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "fnd-bloated-base-class",
+      "resolved": "patterns/catalog/fnd-bloated-base-class.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "fnd-compose-over-inherit",
+      "resolved": "patterns/catalog/fnd-compose-over-inherit.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "fnd-constraint-policy",
+      "resolved": "patterns/catalog/fnd-constraint-policy.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "fnd-interface-class-role",
+      "resolved": "patterns/catalog/fnd-interface-class-role.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "seq-stimulus-builder",
+      "resolved": "patterns/catalog/seq-stimulus-builder.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "verilab-dvcon",
+      "resolved": "sources/venues/verilab-dvcon.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "MOC-Literature-Index",
+      "resolved": "MOC/MOC-Literature-Index.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "MOC-UVC-and-VIP-Integration",
+      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "cfg-config-object",
+      "resolved": "patterns/catalog/cfg-config-object.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "cfg-stringly-config",
+      "resolved": "patterns/catalog/cfg-stringly-config.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "cfg-typed-config",
+      "resolved": "patterns/catalog/cfg-typed-config.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "choose-reset-strategy",
+      "resolved": "playbooks/choose-reset-strategy.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "dv-patterns-checkers-sva",
+      "resolved": "sources/literature/dv-patterns-checkers-sva.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "fnd-compose-over-inherit",
+      "resolved": "patterns/catalog/fnd-compose-over-inherit.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "fnd-constraint-policy",
+      "resolved": "patterns/catalog/fnd-constraint-policy.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "fnd-deep-test-hierarchy",
+      "resolved": "patterns/catalog/fnd-deep-test-hierarchy.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "wrap-third-party-vip",
+      "resolved": "playbooks/wrap-third-party-vip.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "references_library",
+      "to": "std_credit",
+      "resolved": "libraries/std_credit"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "references_library",
+      "to": "std_uvm_config",
+      "resolved": "libraries/std_uvm_config"
+    },
+    {
+      "from": "agt-callback-sprawl",
+      "rel": "fixed_by",
+      "to": "agt-extension-point",
+      "resolved": "patterns/catalog/agt-extension-point.md"
+    },
+    {
+      "from": "agt-driver-state-machine",
+      "rel": "fixes",
+      "to": "agt-whole-driver-override",
+      "resolved": "patterns/catalog/agt-whole-driver-override.md"
+    },
+    {
+      "from": "agt-driver-that-checks",
+      "rel": "fixed_by",
+      "to": "agt-single-responsibility",
+      "resolved": "patterns/catalog/agt-single-responsibility.md"
+    },
+    {
+      "from": "agt-extension-point",
+      "rel": "fixes",
+      "to": "agt-callback-sprawl",
+      "resolved": "patterns/catalog/agt-callback-sprawl.md"
+    },
+    {
+      "from": "agt-extension-point",
+      "rel": "fixes",
+      "to": "agt-whole-driver-override",
+      "resolved": "patterns/catalog/agt-whole-driver-override.md"
+    },
+    {
+      "from": "agt-monitor-that-drives",
+      "rel": "fixed_by",
+      "to": "agt-passive-monitor",
+      "resolved": "patterns/catalog/agt-passive-monitor.md"
+    },
+    {
+      "from": "agt-passive-monitor",
+      "rel": "fixes",
+      "to": "agt-monitor-that-drives",
+      "resolved": "patterns/catalog/agt-monitor-that-drives.md"
+    },
+    {
+      "from": "agt-single-responsibility",
+      "rel": "fixes",
+      "to": "agt-driver-that-checks",
+      "resolved": "patterns/catalog/agt-driver-that-checks.md"
+    },
+    {
+      "from": "agt-whole-driver-override",
+      "rel": "fixed_by",
+      "to": "agt-driver-state-machine",
+      "resolved": "patterns/catalog/agt-driver-state-machine.md"
+    },
+    {
+      "from": "agt-whole-driver-override",
+      "rel": "fixed_by",
+      "to": "agt-extension-point",
+      "resolved": "patterns/catalog/agt-extension-point.md"
+    },
+    {
+      "from": "cfg-abstract-bfm",
+      "rel": "fixes",
+      "to": "cfg-parameter-leakage",
+      "resolved": "patterns/catalog/cfg-parameter-leakage.md"
+    },
+    {
+      "from": "cfg-config-object",
+      "rel": "fixes",
+      "to": "cfg-stringly-config",
+      "resolved": "patterns/catalog/cfg-stringly-config.md"
+    },
+    {
+      "from": "cfg-config-object",
+      "rel": "fixes",
+      "to": "cfg-service-locator",
+      "resolved": "patterns/catalog/cfg-service-locator.md"
+    },
+    {
+      "from": "cfg-explicit-wiring",
+      "rel": "fixes",
+      "to": "cfg-service-locator",
+      "resolved": "patterns/catalog/cfg-service-locator.md"
+    },
+    {
+      "from": "cfg-mutable-after-build",
+      "rel": "fixed_by",
+      "to": "cfg-typed-config",
+      "resolved": "patterns/catalog/cfg-typed-config.md"
+    },
+    {
+      "from": "cfg-parameter-leakage",
+      "rel": "fixed_by",
+      "to": "cfg-abstract-bfm",
+      "resolved": "patterns/catalog/cfg-abstract-bfm.md"
+    },
+    {
+      "from": "cfg-service-locator",
+      "rel": "fixed_by",
+      "to": "cfg-explicit-wiring",
+      "resolved": "patterns/catalog/cfg-explicit-wiring.md"
+    },
+    {
+      "from": "cfg-service-locator",
+      "rel": "fixed_by",
+      "to": "cfg-config-object",
+      "resolved": "patterns/catalog/cfg-config-object.md"
+    },
+    {
+      "from": "cfg-stringly-config",
+      "rel": "fixed_by",
+      "to": "cfg-config-object",
+      "resolved": "patterns/catalog/cfg-config-object.md"
+    },
+    {
+      "from": "cfg-typed-config",
+      "rel": "fixes",
+      "to": "cfg-mutable-after-build",
+      "resolved": "patterns/catalog/cfg-mutable-after-build.md"
+    },
+    {
+      "from": "fnd-bloated-base-class",
+      "rel": "fixed_by",
+      "to": "fnd-interface-class-role",
+      "resolved": "patterns/catalog/fnd-interface-class-role.md"
+    },
+    {
+      "from": "fnd-clipboard-inheritance",
+      "rel": "fixed_by",
+      "to": "fnd-compose-over-inherit",
+      "resolved": "patterns/catalog/fnd-compose-over-inherit.md"
+    },
+    {
+      "from": "fnd-compose-over-inherit",
+      "rel": "fixes",
+      "to": "fnd-clipboard-inheritance",
+      "resolved": "patterns/catalog/fnd-clipboard-inheritance.md"
+    },
+    {
+      "from": "fnd-constraint-policy",
+      "rel": "fixes",
+      "to": "fnd-mixin-chain",
+      "resolved": "patterns/catalog/fnd-mixin-chain.md"
+    },
+    {
+      "from": "fnd-deep-test-hierarchy",
+      "rel": "fixed_by",
+      "to": "fnd-shallow-hierarchy",
+      "resolved": "patterns/catalog/fnd-shallow-hierarchy.md"
+    },
+    {
+      "from": "fnd-interface-class-role",
+      "rel": "fixes",
+      "to": "fnd-bloated-base-class",
+      "resolved": "patterns/catalog/fnd-bloated-base-class.md"
+    },
+    {
+      "from": "fnd-mixin-chain",
+      "rel": "fixed_by",
+      "to": "fnd-constraint-policy",
+      "resolved": "patterns/catalog/fnd-constraint-policy.md"
+    },
+    {
+      "from": "fnd-shallow-hierarchy",
+      "rel": "fixes",
+      "to": "fnd-deep-test-hierarchy",
+      "resolved": "patterns/catalog/fnd-deep-test-hierarchy.md"
+    },
+    {
+      "from": "seq-god-sequence",
+      "rel": "fixed_by",
+      "to": "seq-layered-sequencer",
+      "resolved": "patterns/catalog/seq-layered-sequencer.md"
+    },
+    {
+      "from": "seq-layer-reach-through",
+      "rel": "fixed_by",
+      "to": "seq-virtual-coordinator",
+      "resolved": "patterns/catalog/seq-virtual-coordinator.md"
+    },
+    {
+      "from": "seq-layered-sequencer",
+      "rel": "fixes",
+      "to": "seq-god-sequence",
+      "resolved": "patterns/catalog/seq-god-sequence.md"
+    },
+    {
+      "from": "seq-object-mother",
+      "rel": "fixed_by",
+      "to": "seq-stimulus-builder",
+      "resolved": "patterns/catalog/seq-stimulus-builder.md"
+    },
+    {
+      "from": "seq-stimulus-builder",
+      "rel": "fixes",
+      "to": "seq-object-mother",
+      "resolved": "patterns/catalog/seq-object-mother.md"
+    },
+    {
+      "from": "seq-test-intent-oracle",
+      "rel": "fixes",
+      "to": "seq-test-that-cannot-fail",
+      "resolved": "patterns/catalog/seq-test-that-cannot-fail.md"
+    },
+    {
+      "from": "seq-test-that-cannot-fail",
+      "rel": "fixed_by",
+      "to": "seq-test-intent-oracle",
+      "resolved": "patterns/catalog/seq-test-intent-oracle.md"
+    },
+    {
+      "from": "seq-virtual-coordinator",
+      "rel": "fixes",
+      "to": "seq-layer-reach-through",
+      "resolved": "patterns/catalog/seq-layer-reach-through.md"
+    },
+    {
+      "from": "pb-choose-reset-strategy",
+      "rel": "links_to",
+      "to": "MOC-UVC-and-VIP-Integration",
+      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
+    },
+    {
+      "from": "pb-choose-reset-strategy",
+      "rel": "links_to",
+      "to": "std_clk_rst_proposal",
+      "resolved": "sources/proposals/std_clk_rst_proposal.md"
+    },
+    {
+      "from": "pb-choose-reset-strategy",
+      "rel": "links_to",
+      "to": "uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "pb-choose-reset-strategy",
+      "rel": "links_to",
+      "to": "wrap-third-party-vip",
+      "resolved": "playbooks/wrap-third-party-vip.md"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "links_to",
+      "to": "MOC-Sim-Performance",
+      "resolved": "MOC/MOC-Sim-Performance.md"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "links_to",
+      "to": "cfg-service-locator",
+      "resolved": "patterns/catalog/cfg-service-locator.md"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "links_to",
+      "to": "fnd-constraint-policy",
+      "resolved": "patterns/catalog/fnd-constraint-policy.md"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "links_to",
+      "to": "siemens-verification-horizons-dvcon",
+      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "references_library",
+      "to": "std_perf",
+      "resolved": "libraries/std_perf"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "references_library",
+      "to": "std_uvm",
+      "resolved": "libraries/std_uvm"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "references_library",
+      "to": "std_uvm_probe",
+      "resolved": "libraries/std_uvm_probe"
+    },
+    {
+      "from": "pb-uvc-4-tier-proof-checklist",
+      "rel": "links_to",
+      "to": "MOC-SWE-and-Unit-Testing",
+      "resolved": "MOC/MOC-SWE-and-Unit-Testing.md"
+    },
+    {
+      "from": "pb-uvc-4-tier-proof-checklist",
+      "rel": "links_to",
+      "to": "cfg-abstract-bfm",
+      "resolved": "patterns/catalog/cfg-abstract-bfm.md"
+    },
+    {
+      "from": "pb-uvc-4-tier-proof-checklist",
+      "rel": "links_to",
+      "to": "choose-reset-strategy",
+      "resolved": "playbooks/choose-reset-strategy.md"
+    },
+    {
+      "from": "pb-uvc-4-tier-proof-checklist",
+      "rel": "links_to",
+      "to": "seq-test-that-cannot-fail",
+      "resolved": "patterns/catalog/seq-test-that-cannot-fail.md"
+    },
+    {
+      "from": "pb-uvc-4-tier-proof-checklist",
+      "rel": "references_library",
+      "to": "dv_testkit",
+      "resolved": "libraries/dv_testkit"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "MOC-UVC-and-VIP-Integration",
+      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "cfg-explicit-wiring",
+      "resolved": "patterns/catalog/cfg-explicit-wiring.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "cfg-typed-config",
+      "resolved": "patterns/catalog/cfg-typed-config.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "choose-reset-strategy",
+      "resolved": "playbooks/choose-reset-strategy.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "dv-patterns-vip-practices",
+      "resolved": "sources/literature/dv-patterns-vip-practices.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "fnd-interface-class-role",
+      "resolved": "patterns/catalog/fnd-interface-class-role.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "siemens-verification-horizons-dvcon",
+      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "verilab-dvcon",
+      "resolved": "sources/venues/verilab-dvcon.md"
+    }
+  ]
+}

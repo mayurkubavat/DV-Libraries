@@ -1,0 +1,46 @@
+# Build, test, and report outputs
+build/
+obj_dir/
+sim_summary.json
+*.log
+*.sqlite
+*.db
+
+# Linter and Python caches
+.uvmcheck_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Compiled DPI / native artifacts
+*.o
+*.so
+*.dylib
+*.dSYM/
+
+# Commercial and open-source EDA simulator artifacts
+csrc/
+simv
+simv.*
+*.daidir/
+ucli.key
+vc_hdrs.h
+xcelium.d/
+INCA_libs/
+work/
+transcript
+modelsim.ini
+*.vcd
+*.fst
+*.fsdb
+*.shm/
+*.wlf
+*.ucdb
+*.vdb/
+urgReport/
+cov_work/
+
+# OS and archive scratch
+.DS_Store
+*.tgz
+*.bundle

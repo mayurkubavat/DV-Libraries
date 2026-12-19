@@ -1,0 +1,54 @@
+# Build, simulation, and report outputs
+build/
+obj_dir/
+sim_summary.json
+*.log
+*.sqlite
+*.db
+
+# Python & linter caches
+.venv/
+.uvmcheck_cache/
+.svlang_lint_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Compiled DPI / native artifacts
+*.o
+*.so
+*.dylib
+*.dSYM/
+
+# Commercial and open-source EDA simulator artifacts
+csrc/
+simv
+simv.*
+*.daidir/
+ucli.key
+vc_hdrs.h
+xcelium.d/
+INCA_libs/
+work/
+transcript
+modelsim.ini
+*.vcd
+*.fst
+*.fsdb
+*.shm/
+*.wlf
+*.ucdb
+*.vdb/
+urgReport/
+cov_work/
+
+# Obsidian local workspace UI state (keep app.json and graph.json tracked)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
+.obsidian/cache
+
+# OS and scratch
+.DS_Store
+*.tgz
+*.bundle

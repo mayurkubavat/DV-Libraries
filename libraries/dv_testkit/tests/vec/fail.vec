@@ -1,0 +1,21 @@
+# dv_testkit runner self-test: every check fails, on both runners.
+# make test wants exactly "FAILED (12 of 11 checks)" from each: 11 checks,
+# 12 failures (the last line reports two unexpected errors).
+clause vec.clause          # failures print the clause in force
+new a
+add a 5
+expect a sum == 6          # 1  wrong value
+expect a sum ~ 7 1         # 2  outside the tolerance
+expect a sum frob 5        # 3  unknown comparison
+expect a nostat == 0       # 4  missing stat
+clause vec.results
+get a => 4                 # 5  wrong return value
+add a 1 => 6               # 6  "=> v" on an op that returns nothing
+frobnicate a               # 7  unknown op
+clause vec.count
+add zz 1                   # 8  unexpected error
+new a                      # 9  error without the expected text
+error zzz
+add a 1                    # 10 expected an error, none came
+error
+boom a 2                   # 11 one check, two unexpected errors (two FAIL lines)
