@@ -1,22 +1,58 @@
+//------------------------------------------------------------------------------
+//
+// FILE: before.sv
+//
+// Passive Monitor (agt-passive-monitor) — Intentional BEFORE smell baseline documented with UVM-style NaturalDocs.
+//
+//------------------------------------------------------------------------------
+
 `include "uvm_macros.svh"
 import uvm_pkg::*;
+//----------------------------------------------------------------------------
+// Interface: i2c_if
+//
 // BEFORE: the monitor answers the bus. i2c_monitor decodes the address phase and
 // publishes the item, then pulls ack_n low itself and raises a ready flag in the
 // shared config object that i2c_driver polls. Observing and responding are one class.
+//----------------------------------------------------------------------------
 interface i2c_if(input logic scl); logic sda; logic ack_n; endinterface
+//----------------------------------------------------------------------------
+// Class: i2c_cfg
+//
+// Anti-pattern baseline class `i2c_cfg` for Passive Monitor (agt-passive-monitor).
+//----------------------------------------------------------------------------
 class i2c_cfg extends uvm_object;
   `uvm_object_utils(i2c_cfg)
   bit [6:0] addr; bit ready;    // addr is what the monitor matches, ready is what it sets
+  // Function: new
+  //
+  // Constructs `i2c_cfg`.
   function new(string name = "i2c_cfg"); super.new(name); endfunction
 endclass
+//----------------------------------------------------------------------------
+// Class: i2c_item
+//
+// Anti-pattern baseline class `i2c_item` for Passive Monitor (agt-passive-monitor).
+//----------------------------------------------------------------------------
 class i2c_item extends uvm_sequence_item;
   `uvm_object_utils(i2c_item)
   bit [6:0] addr; bit is_write;                  // is_write carries the R/W bit
+  // Function: new
+  //
+  // Constructs `i2c_item`.
   function new(string name = "i2c_item"); super.new(name); endfunction
 endclass
+//----------------------------------------------------------------------------
+// Class: i2c_monitor
+//
+// Anti-pattern baseline class `i2c_monitor` for Passive Monitor (agt-passive-monitor).
+//----------------------------------------------------------------------------
 class i2c_monitor extends uvm_monitor;
   `uvm_component_utils(i2c_monitor)
   virtual i2c_if vif; i2c_cfg cfg; uvm_analysis_port#(i2c_item) ap;
+  // Function: new
+  //
+  // Constructs `i2c_monitor`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
@@ -24,6 +60,9 @@ class i2c_monitor extends uvm_monitor;
     if (!uvm_config_db#(virtual i2c_if)::get(this, "", "vif", vif)) `uvm_fatal("VIF", "no vif")
     if (!uvm_config_db#(i2c_cfg)::get(this, "", "cfg", cfg)) `uvm_fatal("CFG", "no cfg")
   endfunction
+  // Task: run_phase
+  //
+  // UVM `run_phase` hook.
   task run_phase(uvm_phase phase);
     i2c_item it;
     forever begin
@@ -38,15 +77,25 @@ class i2c_monitor extends uvm_monitor;
     end
   endtask
 endclass
+//----------------------------------------------------------------------------
+// Class: i2c_driver
+//
+// Anti-pattern baseline class `i2c_driver` for Passive Monitor (agt-passive-monitor).
+//----------------------------------------------------------------------------
 class i2c_driver extends uvm_driver#(i2c_item);
   `uvm_component_utils(i2c_driver)
   virtual i2c_if vif; i2c_cfg cfg; bit [7:0] rsp_data = 8'hA5;
+  // Function: new
+  //
+  // Constructs `i2c_driver`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
     if (!uvm_config_db#(virtual i2c_if)::get(this, "", "vif", vif)) `uvm_fatal("VIF", "no vif")
     if (!uvm_config_db#(i2c_cfg)::get(this, "", "cfg", cfg)) `uvm_fatal("CFG", "no cfg")
   endfunction
+  // Task: run_phase
+  //
   // The driver decodes nothing of its own. It waits on the flag the monitor sets.
   task run_phase(uvm_phase phase);
     forever begin
@@ -56,9 +105,17 @@ class i2c_driver extends uvm_driver#(i2c_item);
     end
   endtask
 endclass
+//----------------------------------------------------------------------------
+// Class: i2c_agent
+//
+// Anti-pattern baseline class `i2c_agent` for Passive Monitor (agt-passive-monitor).
+//----------------------------------------------------------------------------
 class i2c_agent extends uvm_agent;
   `uvm_component_utils(i2c_agent)
   i2c_monitor mon; i2c_driver drv;
+  // Function: new
+  //
+  // Constructs `i2c_agent`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);

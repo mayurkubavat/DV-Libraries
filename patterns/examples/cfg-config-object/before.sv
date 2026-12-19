@@ -1,10 +1,25 @@
+//------------------------------------------------------------------------------
+//
+// FILE: before.sv
+//
+// Config Object per Agent (cfg-config-object) — Intentional BEFORE smell baseline documented with UVM-style NaturalDocs.
+//
+//------------------------------------------------------------------------------
+
 `include "uvm_macros.svh"
 import uvm_pkg::*;
+//----------------------------------------------------------------------------
+// Class: bus_driver
+//
 // BEFORE: every knob is a separate config_db scalar, set with a wildcard path
 // and pulled independently by driver, monitor and agent.
+//----------------------------------------------------------------------------
 class bus_driver extends uvm_driver;
   `uvm_component_utils(bus_driver)
   int unsigned max_outstanding; bit          pipelined; int unsigned idle_cycles;
+  // Function: new
+  //
+  // Constructs `bus_driver`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
@@ -14,9 +29,17 @@ class bus_driver extends uvm_driver;
     void'(uvm_config_db#(int unsigned)::get(this, "", "idle_cycles", idle_cycles));
   endfunction
 endclass
+//----------------------------------------------------------------------------
+// Class: bus_monitor
+//
+// Anti-pattern baseline class `bus_monitor` for Config Object per Agent (cfg-config-object).
+//----------------------------------------------------------------------------
 class bus_monitor extends uvm_monitor;
   `uvm_component_utils(bus_monitor)
   bit pipelined = 1; bit check_protocol; int unsigned max_outstanding;
+  // Function: new
+  //
+  // Constructs `bus_monitor`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
@@ -25,9 +48,17 @@ class bus_monitor extends uvm_monitor;
     void'(uvm_config_db#(int unsigned)::get(this, "", "max_outstanding", max_outstanding));
   endfunction
 endclass
+//----------------------------------------------------------------------------
+// Class: bus_agent
+//
+// Anti-pattern baseline class `bus_agent` for Config Object per Agent (cfg-config-object).
+//----------------------------------------------------------------------------
 class bus_agent extends uvm_agent;
   `uvm_component_utils(bus_agent)
   bus_driver drv; bus_monitor mon;
+  // Function: new
+  //
+  // Constructs `bus_agent`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);
@@ -36,9 +67,17 @@ class bus_agent extends uvm_agent;
     if (is_active == UVM_ACTIVE) drv = bus_driver::type_id::create("drv", this);
   endfunction
 endclass
+//----------------------------------------------------------------------------
+// Class: bus_env
+//
+// Anti-pattern baseline class `bus_env` for Config Object per Agent (cfg-config-object).
+//----------------------------------------------------------------------------
 class bus_env extends uvm_env;
   `uvm_component_utils(bus_env)
   bus_agent agt;
+  // Function: new
+  //
+  // Constructs `bus_env`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   function void build_phase(uvm_phase phase);
     super.build_phase(phase);

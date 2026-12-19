@@ -2,89 +2,186 @@
 //
 // FILE: after.sv
 //
-// Documented Extension Point (agt-extension-point) — Recommended AFTER implementation demonstrating UVM-style NaturalDocs.
+// Documented Extension Point (agt-extension-point) — AFTER example.
+// Two named virtual hooks (`on_beat`, `on_resp`) define the entire extension
+// contract with no callback base class, queue, or registration boilerplate.
 //
 //------------------------------------------------------------------------------
 
 `include "uvm_macros.svh"
-import uvm_pkg::*;
-// AFTER: two named virtual hooks are the whole extension contract. No callback base class,
-// no queue, no registration site.
-class axi_item extends uvm_sequence_item;
-  `uvm_object_utils(axi_item)
-  bit [7:0] addr; bit [7:0] data; bit [1:0] resp;
-  // Function: new
-  //
-  // Constructs `axi_item`.
-  function new(string name = "axi_item"); super.new(name); endfunction : new
-endclass : axi_item
-// KEY MOVE: the extension-point table. These two methods are the supported way to change this
-// driver, and nothing else in the class is a promise to anyone outside it. They are the two
-// hooks the before side's callbacks actually override; the other five are gone.
+
+//------------------------------------------------------------------------------
+// Package: agt_extension_point_pkg
 //
-//   hook      when it is called                         what it may change
-//   --------  ----------------------------------------  ------------------
-//   on_beat   once per data beat, after it.data is set  it.data
-//   on_resp   once per burst, after the response phase  it.resp
-//
-class axi_driver extends uvm_driver#(axi_item);
-  `uvm_component_utils(axi_driver)
-  bit [1:0] resp_in = 2'b00;
-  // Function: new
+// Documented virtual-hook extension point example.
+//------------------------------------------------------------------------------
+package agt_extension_point_pkg;
+  timeunit 1ns;
+  timeprecision 1ps;
+
+  import uvm_pkg::*;
+
+  //----------------------------------------------------------------------------
+  // Class: axi_item
   //
-  // Constructs `axi_driver`.
-  function new(string name, uvm_component parent); super.new(name, parent); endfunction : new
-  // Called once per data beat after it.data is set; may change it.data; default empty.
-  virtual function void on_beat(axi_item it); endfunction : on_beat
-  // Called after the response is sampled, ok when resp is OKAY; may change it.resp; empty default.
-  virtual function void on_resp(axi_item it, bit ok); endfunction : on_resp
-  // Task: run_phase
+  // AXI transaction carrying address, data beat, and response code.
+  //----------------------------------------------------------------------------
+  class axi_item extends uvm_sequence_item;
+    `uvm_object_utils(axi_item)
+
+    bit [7:0] addr = 8'h00;
+    bit [7:0] data = 8'h00;
+    bit [1:0] resp = 2'b00;
+
+    // Function: new
+    //
+    // Constructs an `axi_item`.
+    function new(string name = "axi_item");
+      super.new(name);
+    endfunction : new
+
+    // Function: do_copy
+    //
+    // Copies `addr`, `data`, and `resp` from ~rhs~.
+    virtual function void do_copy(uvm_object rhs);
+      axi_item rhs_t;
+      super.do_copy(rhs);
+      if ($cast(rhs_t, rhs)) begin
+        addr = rhs_t.addr;
+        data = rhs_t.data;
+        resp = rhs_t.resp;
+      end
+    endfunction : do_copy
+
+    // Function: do_compare
+    //
+    // Compares `addr`, `data`, and `resp` against ~rhs~.
+    virtual function bit do_compare(uvm_object rhs, uvm_comparer comparer);
+      axi_item rhs_t;
+      if (!$cast(rhs_t, rhs)) begin
+        return 1'b0;
+      end
+      return super.do_compare(rhs, comparer) &&
+             (addr == rhs_t.addr) && (data == rhs_t.data) && (resp == rhs_t.resp);
+    endfunction : do_compare
+
+    // Function: convert2string
+    //
+    // Formats transaction fields for diagnostic logging.
+    virtual function string convert2string();
+      return $sformatf("addr=0x%02h data=0x%02h resp=%02b", addr, data, resp);
+    endfunction : convert2string
+  endclass : axi_item
+
+  //----------------------------------------------------------------------------
+  // Class: axi_driver
   //
-  // UVM `run_phase` hook.
-  task run_phase(uvm_phase phase);
-    axi_item it = axi_item::type_id::create("it");
-    forever begin
-      it.addr = 8'hA0; #10;                                         // address phase
-      for (int b = 0; b < 4; b++) begin #10; it.data = 8'(b); on_beat(it); end
-      #10; it.resp = resp_in;                                       // response phase
-      on_resp(it, it.resp == 2'b00);
-    end
-  endtask
-endclass : axi_driver
-// KEY MOVE: a user extends by overriding one hook. The subclass names the one thing it
-// disagrees with and inherits every later fix to everything else. It replaces axi_err_cb.
-class axi_driver_err_inject extends axi_driver;
-  `uvm_component_utils(axi_driver_err_inject)
-  // Function: new
+  // AXI driver exposing two documented extension hooks and nothing else:
   //
-  // Constructs `axi_driver_err_inject`.
-  function new(string name, uvm_component parent); super.new(name, parent); endfunction : new
-  // Function: on_beat
+  //   on_beat - Called once per data beat after `it.data` is set; may modify
+  //             `it.data`.
+  //   on_resp - Called once per burst after response sampling; may modify
+  //             `it.resp`.
+  //----------------------------------------------------------------------------
+  class axi_driver extends uvm_driver#(axi_item);
+    `uvm_component_utils(axi_driver)
+
+    localparam int unsigned BEATS_PER_BURST = 32'd4;
+
+    protected bit [1:0] m_resp_in = 2'b00;
+
+    // Function: new
+    //
+    // Constructs `axi_driver` under ~parent~.
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction : new
+
+    // Function: on_beat
+    //
+    // Extension hook invoked once per data beat after `it.data` is set.
+    virtual function void on_beat(axi_item it);
+      void'(it);
+    endfunction : on_beat
+
+    // Function: on_resp
+    //
+    // Extension hook invoked after response sampling (~ok~ indicates OKAY).
+    virtual function void on_resp(axi_item it, bit ok);
+      void'(it);
+      void'(ok);
+    endfunction : on_resp
+
+    // Task: run_phase
+    //
+    // Drives address, four data beats (calling `on_beat`), and response phase
+    // (calling `on_resp`).
+    virtual task run_phase(uvm_phase phase);
+      axi_item it = axi_item::type_id::create("it");
+      super.run_phase(phase);
+      forever begin
+        it.addr = 8'hA0;
+        #10ns;
+        for (int unsigned b = 32'd0; b < BEATS_PER_BURST; b++) begin
+          #10ns;
+          it.data = 8'(b);
+          on_beat(it);
+        end
+        #10ns;
+        it.resp = m_resp_in;
+        on_resp(it, (it.resp == 2'b00));
+      end
+    endtask : run_phase
+  endclass : axi_driver
+
+  //----------------------------------------------------------------------------
+  // Class: axi_driver_err_inject
   //
-  // Executes `on_beat`.
-  function void on_beat(axi_item it); it.data = it.data ^ 8'hFF; endfunction : on_beat
-endclass : axi_driver_err_inject
-//----------------------------------------------------------------------------
-// Class: axi_err_test
-//
-// Documented Extension Point (agt-extension-point) reference class `axi_err_test`.
-//----------------------------------------------------------------------------
-class axi_err_test extends uvm_test;
-  `uvm_component_utils(axi_err_test)
-  axi_driver drv;
-  // Function: new
+  // Subclass overriding only <axi_driver::on_beat> to invert beat data,
+  // inheriting all other driver behavior cleanly.
+  //----------------------------------------------------------------------------
+  class axi_driver_err_inject extends axi_driver;
+    `uvm_component_utils(axi_driver_err_inject)
+
+    // Function: new
+    //
+    // Constructs `axi_driver_err_inject` under ~parent~.
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction : new
+
+    // Function: on_beat
+    //
+    // Inverts `it.data` to inject a beat-level corruption error.
+    virtual function void on_beat(axi_item it);
+      it.data = it.data ^ 8'hFF;
+    endfunction : on_beat
+  endclass : axi_driver_err_inject
+
+  //----------------------------------------------------------------------------
+  // Class: axi_err_test
   //
-  // Constructs `axi_err_test`.
-  function new(string name, uvm_component parent); super.new(name, parent); endfunction : new
-  // Function: build_phase
-  //
-  // UVM `build_phase` hook.
-  function void build_phase(uvm_phase phase);
-    super.build_phase(phase);
-    drv = axi_driver_err_inject::type_id::create("drv", this);
-  endfunction
-endclass : axi_err_test
-// Where the driver is built inside a vendor environment the test cannot edit, real UVM makes
-// the same swap with set_type_override_by_type(axi_driver::get_type(),
-// axi_driver_err_inject::get_type()). The stub has no override API and its get_type() returns
-// null, so axi_err_test constructs the variant directly, which is the half that compiles.
+  // Test instantiating <axi_driver_err_inject> (in full UVM, applied via
+  // `set_type_override_by_type` inside an enclosing environment).
+  //----------------------------------------------------------------------------
+  class axi_err_test extends uvm_test;
+    `uvm_component_utils(axi_err_test)
+
+    axi_driver drv;
+
+    // Function: new
+    //
+    // Constructs `axi_err_test` under ~parent~.
+    function new(string name, uvm_component parent);
+      super.new(name, parent);
+    endfunction : new
+
+    // Function: build_phase
+    //
+    // Constructs the error-injecting driver variant.
+    virtual function void build_phase(uvm_phase phase);
+      super.build_phase(phase);
+      drv = axi_driver_err_inject::type_id::create("drv", this);
+    endfunction : build_phase
+  endclass : axi_err_test
+endpackage : agt_extension_point_pkg

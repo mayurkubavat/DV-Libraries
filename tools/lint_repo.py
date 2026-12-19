@@ -169,11 +169,23 @@ def lint_json_and_md() -> tuple[int, int, list[str]]:
 def lint_sv_examples() -> tuple[int, list[str]]:
     stub = ROOT / "patterns/examples/uvm_stub"
     cfg = ROOT / ".svlang-lint/config.py"
-    files = [f for f in sorted(ROOT.glob("patterns/examples/*/after.sv")) if f.parent.name != "_smoke"]
+    after_files = sorted(ROOT.glob("patterns/examples/*/after.sv"))
+    before_files = sorted(ROOT.glob("patterns/examples/*/before.sv"))
     errors: list[str] = []
     if not shutil.which("svlang"):
-        return len(files), ["SVLANG_MISSING: svlang binary not found on PATH"]
-    for f in files:
+        return len(after_files) + len(before_files) + 1, ["SVLANG_MISSING: svlang binary not found on PATH"]
+
+    # 1. Lint uvm_stub/uvm_pkg.sv itself (zero errors)
+    r = subprocess.run(
+        ["svlang", "lint", "--preset", "all", "--no-config", "--no-frames", "-I", str(stub), str(stub / "uvm_pkg.sv")],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        err_lines = [l for l in (r.stdout + r.stderr).splitlines() if "[ERROR]" in l]
+        errors.append("SVLANG_STUB_ERROR: patterns/examples/uvm_stub/uvm_pkg.sv:\n" + "\n".join(err_lines[:10]))
+
+    # 2. Lint all after.sv (including _smoke) under project config (preset=all + style/naming, 0 errors)
+    for f in after_files:
         rel = f.relative_to(ROOT).as_posix()
         r = subprocess.run(
             [
@@ -185,7 +197,19 @@ def lint_sv_examples() -> tuple[int, list[str]]:
         if r.returncode != 0:
             err_lines = [l for l in (r.stdout + r.stderr).splitlines() if "[ERROR]" in l]
             errors.append(f"SVLANG_EXAMPLE_ERROR: {rel}:\n" + "\n".join(err_lines[:10]))
-    return len(files), errors
+
+    # 3. Syntax + parse check all before.sv via svlang check (intentional smells may trigger lint errors,
+    #    so enforce clean SystemVerilog elaboration/parse while preserving the pedagogical anti-pattern)
+    for f in before_files:
+        rel = f.relative_to(ROOT).as_posix()
+        r = subprocess.run(
+            ["svlang", "check", "-I", str(stub), str(stub / "uvm_pkg.sv"), str(f)],
+            capture_output=True, text=True,
+        )
+        if r.returncode != 0:
+            errors.append(f"SVLANG_BEFORE_PARSE_ERROR: {rel}:\n{(r.stdout + r.stderr).strip()[:400]}")
+
+    return len(after_files) + len(before_files) + 1, errors
 
 
 def main() -> int:

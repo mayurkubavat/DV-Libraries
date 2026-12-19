@@ -19,9 +19,9 @@ patterns-check:
 
 docs:
 	$(MAKE) -C libraries docs
-	@echo "=== [docs] patterns/examples/*/after.sv ==="
+	@echo "=== [docs] patterns/examples (all .sv) ==="
 	$(PYTHON) libraries/dv_testkit/tools/dv_docs.py \
-	  --src $(filter-out patterns/examples/_smoke/after.sv,$(wildcard patterns/examples/*/after.sv))
+	  --src $(wildcard patterns/examples/*/*.sv)
 
 lint-sv:
 	$(MAKE) -C libraries lint

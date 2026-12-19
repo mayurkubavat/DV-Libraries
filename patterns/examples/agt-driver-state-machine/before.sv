@@ -1,20 +1,46 @@
+//------------------------------------------------------------------------------
+//
+// FILE: before.sv
+//
+// Driver as Protocol State Machine (agt-driver-state-machine) — Intentional BEFORE smell baseline documented with UVM-style NaturalDocs.
+//
+//------------------------------------------------------------------------------
+
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 // BEFORE: the whole link protocol is one case statement inside one run_phase.
 // The smallest unit a user can replace is the driver class, so a variant that
 // wants a different response phase copies the loop and everything around it.
 typedef enum {IDLE, ADDR, DATA, RESP} link_state_e;
+//----------------------------------------------------------------------------
+// Class: link_item
+//
+// Anti-pattern baseline class `link_item` for Driver as Protocol State Machine (agt-driver-state-machine).
+//----------------------------------------------------------------------------
 class link_item extends uvm_sequence_item;
   `uvm_object_utils(link_item)
   bit [7:0] addr; bit [7:0] data; bit [1:0] resp;
+  // Function: new
+  //
+  // Constructs `link_item`.
   function new(string name = "link_item"); super.new(name); endfunction
 endclass
+//----------------------------------------------------------------------------
+// Class: link_driver
+//
+// Anti-pattern baseline class `link_driver` for Driver as Protocol State Machine (agt-driver-state-machine).
+//----------------------------------------------------------------------------
 class link_driver extends uvm_driver#(link_item);
   `uvm_component_utils(link_driver)
   link_state_e state = IDLE;
   int unsigned beat;
   bit [1:0] resp_in = 2'b00;                     // what the slave returned
+  // Function: new
+  //
+  // Constructs `link_driver`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  // Task: run_phase
+  //
   // SMELL: every state of the protocol is a case arm. No state has a name a
   // user can reach, so the only override surface is the whole class.
   task run_phase(uvm_phase phase);
@@ -38,10 +64,17 @@ class link_driver extends uvm_driver#(link_item);
     end
   endtask
 endclass
+//----------------------------------------------------------------------------
+// Class: link_driver_bad_resp
+//
 // SMELL: to change those two lines the variant owns a copy of all twenty.
 // The copied body below differs from its parent's only in the RESP arm.
+//----------------------------------------------------------------------------
 class link_driver_bad_resp extends link_driver;
   `uvm_component_utils(link_driver_bad_resp)
+  // Function: new
+  //
+  // Constructs `link_driver_bad_resp`.
   function new(string name, uvm_component parent); super.new(name, parent); endfunction
   task run_phase(uvm_phase phase);
     link_item it = link_item::type_id::create("it");

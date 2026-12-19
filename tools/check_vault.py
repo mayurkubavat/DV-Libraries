@@ -61,11 +61,10 @@ def check_house_rules() -> list[str]:
             rel = sv.relative_to(ROOT).as_posix()
             for m in FORBIDDEN_SV_RE.finditer(code):
                 errors.append(f"HOUSE_RULE_VIOLATION ({m.group(1)}): {rel}")
-            # Enforce UVM-style NaturalDocs top banner on all production SV/SVH, tests, and pattern after.sv
-            if sv.name != "before.sv" and "_smoke" not in sv.parts and "uvm_stub" not in sv.parts:
-                head = "\n".join(raw.splitlines()[:20])
-                if not NATURALDOCS_HDR_RE.search(head):
-                    errors.append(f"MISSING_NATURALDOCS_HEADER: {rel}")
+            # Enforce UVM-style NaturalDocs top banner on ALL SV/SVH files across libraries/ and patterns/
+            head = "\n".join(raw.splitlines()[:20])
+            if not NATURALDOCS_HDR_RE.search(head):
+                errors.append(f"MISSING_NATURALDOCS_HEADER: {rel}")
     return errors
 
 

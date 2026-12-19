@@ -122,6 +122,11 @@ endpackage : std_perf_probe_pkg
 //     rate (~BYTES~ per ~valid && ready~), and ~<NAME>.run~ histogram.
 //   * Warm ~!rst_n~ flushes any active burst run and resets ~run~ to ~0~.
 //------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
+// Module: std_perf_hs_probe
+//
+// Baseline module `std_perf_hs_probe` for std_perf passive probes.
+//----------------------------------------------------------------------------
 module std_perf_hs_probe #(
   parameter string NAME   = "",
   parameter int    BYTES  = 1,
@@ -230,6 +235,8 @@ module std_perf_hs_probe #(
     end
   end
 
+  // Function: do_flush
+  //
   // Flush inline handshake counts and partial rate window to the C core.
   function automatic void do_flush();
     if (!act) begin
@@ -255,6 +262,8 @@ module std_perf_hs_probe #(
     bw_acc = 0;
   endfunction : do_flush
 
+  // Function: do_clear
+  //
   // Clear inline handshake counts without recording them.
   function automatic void do_clear();
     foreach (cnt[i]) begin
@@ -265,18 +274,28 @@ module std_perf_hs_probe #(
     bw_acc = 0;
   endfunction : do_clear
 
+  //----------------------------------------------------------------------------
+  // Class: std_perf_probe_hook
+  //
   // Probe flushable hook bridging std_perf_registry to module counters.
+  //----------------------------------------------------------------------------
   class std_perf_probe_hook extends std_perf_flushable;
+    // Function: new
+    //
     // Construct flushable hook.
     function new();
       super.new();
     endfunction : new
 
+    // Function: flush
+    //
     // Flush probe state to C.
     virtual function void flush();
       do_flush();
     endfunction : flush
 
+    // Function: clear
+    //
     // Clear inline probe state.
     virtual function void clear();
       do_clear();
@@ -306,6 +325,11 @@ endmodule : std_perf_hs_probe
 //     level to ~0~, clears sampling counters, and aborts all in-flight sojourn
 //     spans via ~abort_all(cyc)~.
 //------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
+// Module: std_perf_fifo_probe
+//
+// Baseline module `std_perf_fifo_probe` for std_perf passive probes.
+//----------------------------------------------------------------------------
 module std_perf_fifo_probe #(
   parameter string NAME  = "",
   parameter int    DEPTH = 16,
@@ -368,6 +392,8 @@ module std_perf_fifo_probe #(
     act = do_occ || do_soj;
   end
 
+  // Function: do_flush_occ
+  //
   // Flush accumulated occupancy durations into gauge and state bins.
   function automatic void do_flush_occ();
     if (do_occ && nsamp > 0) begin
@@ -392,6 +418,8 @@ module std_perf_fifo_probe #(
     end
   endfunction : do_flush_occ
 
+  // Function: do_flush
+  //
   // Flush occupancy and SV span state to the C core.
   function automatic void do_flush();
     if (!act) begin
@@ -404,6 +432,8 @@ module std_perf_fifo_probe #(
     end
   endfunction : do_flush
 
+  // Function: do_clear
+  //
   // Clear inline FIFO occupancy and SV span state without recording.
   function automatic void do_clear();
     foreach (lvl_dur[l]) begin
@@ -486,18 +516,28 @@ module std_perf_fifo_probe #(
     end
   end
 
+  //----------------------------------------------------------------------------
+  // Class: std_perf_probe_hook
+  //
   // Probe flushable hook bridging std_perf_registry to module counters.
+  //----------------------------------------------------------------------------
   class std_perf_probe_hook extends std_perf_flushable;
+    // Function: new
+    //
     // Construct flushable hook.
     function new();
       super.new();
     endfunction : new
 
+    // Function: flush
+    //
     // Flush probe state to C.
     virtual function void flush();
       do_flush();
     endfunction : flush
 
+    // Function: clear
+    //
     // Clear inline probe state.
     virtual function void clear();
       do_clear();
@@ -527,6 +567,11 @@ endmodule : std_perf_fifo_probe
 //   * Warm ~!rst_n~ clears ~outstanding~, ~in_burst~, and per-ID counters, and
 //     aborts all open ~rd.lat~ and ~rd.first~ spans via ~abort_all(cyc)~.
 //------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
+// Module: std_perf_axi_rd_probe
+//
+// Baseline module `std_perf_axi_rd_probe` for std_perf passive probes.
+//----------------------------------------------------------------------------
 module std_perf_axi_rd_probe #(
   parameter string NAME   = "",
   parameter int    IDW    = 4,
@@ -721,6 +766,8 @@ module std_perf_axi_rd_probe #(
     end
   end
 
+  // Function: do_flush
+  //
   // Flush inline AXI read counts and SV span state to the C core.
   function automatic void do_flush();
     if (!act) begin
@@ -752,6 +799,8 @@ module std_perf_axi_rd_probe #(
     end
   endfunction : do_flush
 
+  // Function: do_clear
+  //
   // Clear inline AXI read counts without recording them.
   function automatic void do_clear();
     foreach (cnt[i]) begin
@@ -766,18 +815,28 @@ module std_perf_axi_rd_probe #(
     end
   endfunction : do_clear
 
+  //----------------------------------------------------------------------------
+  // Class: std_perf_probe_hook
+  //
   // Probe flushable hook bridging std_perf_registry to module counters.
+  //----------------------------------------------------------------------------
   class std_perf_probe_hook extends std_perf_flushable;
+    // Function: new
+    //
     // Construct flushable hook.
     function new();
       super.new();
     endfunction : new
 
+    // Function: flush
+    //
     // Flush probe state to C.
     virtual function void flush();
       do_flush();
     endfunction : flush
 
+    // Function: clear
+    //
     // Clear inline probe state.
     virtual function void clear();
       do_clear();
@@ -808,6 +867,11 @@ endmodule : std_perf_axi_rd_probe
 //     and per-ID counters, and aborts all open ~wr.lat~ spans via
 //     ~abort_all(cyc)~.
 //------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
+// Module: std_perf_axi_wr_probe
+//
+// Baseline module `std_perf_axi_wr_probe` for std_perf passive probes.
+//----------------------------------------------------------------------------
 module std_perf_axi_wr_probe #(
   parameter string NAME   = "",
   parameter int    IDW    = 4,
@@ -981,6 +1045,8 @@ module std_perf_axi_wr_probe #(
     end
   end
 
+  // Function: do_flush
+  //
   // Flush inline AXI write counts and SV span state to the C core.
   function automatic void do_flush();
     if (!act) begin
@@ -1010,6 +1076,8 @@ module std_perf_axi_wr_probe #(
     end
   endfunction : do_flush
 
+  // Function: do_clear
+  //
   // Clear inline AXI write counts without recording them.
   function automatic void do_clear();
     foreach (cnt[i]) begin
@@ -1023,18 +1091,28 @@ module std_perf_axi_wr_probe #(
     end
   endfunction : do_clear
 
+  //----------------------------------------------------------------------------
+  // Class: std_perf_probe_hook
+  //
   // Probe flushable hook bridging std_perf_registry to module counters.
+  //----------------------------------------------------------------------------
   class std_perf_probe_hook extends std_perf_flushable;
+    // Function: new
+    //
     // Construct flushable hook.
     function new();
       super.new();
     endfunction : new
 
+    // Function: flush
+    //
     // Flush probe state to C.
     virtual function void flush();
       do_flush();
     endfunction : flush
 
+    // Function: clear
+    //
     // Clear inline probe state.
     virtual function void clear();
       do_clear();
@@ -1063,6 +1141,11 @@ endmodule : std_perf_axi_wr_probe
 //   * Warm ~!rst_n~ clears ~waiting~ and ~since~ for every requester so resets
 //     never record cross-reset wait times or phantom starvation.
 //------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
+// Module: std_perf_arb_probe
+//
+// Baseline module `std_perf_arb_probe` for std_perf passive probes.
+//----------------------------------------------------------------------------
 module std_perf_arb_probe #(
   parameter string NAME = "",
   parameter int    N    = 4
@@ -1153,6 +1236,8 @@ module std_perf_arb_probe #(
     end
   end
 
+  // Function: do_flush
+  //
   // Flush inline arbiter grant counts to the C core.
   function automatic void do_flush();
     if (!do_gnt) begin
@@ -1164,6 +1249,8 @@ module std_perf_arb_probe #(
     end
   endfunction : do_flush
 
+  // Function: do_clear
+  //
   // Clear inline arbiter grant counts without recording them.
   function automatic void do_clear();
     foreach (grants[i]) begin
@@ -1171,18 +1258,28 @@ module std_perf_arb_probe #(
     end
   endfunction : do_clear
 
+  //----------------------------------------------------------------------------
+  // Class: std_perf_probe_hook
+  //
   // Probe flushable hook bridging std_perf_registry to module counters.
+  //----------------------------------------------------------------------------
   class std_perf_probe_hook extends std_perf_flushable;
+    // Function: new
+    //
     // Construct flushable hook.
     function new();
       super.new();
     endfunction : new
 
+    // Function: flush
+    //
     // Flush probe state to C.
     virtual function void flush();
       do_flush();
     endfunction : flush
 
+    // Function: clear
+    //
     // Clear inline probe state.
     virtual function void clear();
       do_clear();
@@ -1248,6 +1345,11 @@ endmodule : std_perf_arb_probe
 //   * Counts ~idx~ when ~rst_n && en && roi_on~. Any ~idx~ outside ~NAMES~ is
 //     excluded from totals and reported once as an error on flush.
 //------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
+// Module: std_perf_class_probe
+//
+// Baseline module `std_perf_class_probe` for std_perf passive probes.
+//----------------------------------------------------------------------------
 module std_perf_class_probe #(
   parameter string NAME  = "",
   parameter string NAMES = "a,b",
@@ -1314,6 +1416,8 @@ module std_perf_class_probe #(
     end
   end
 
+  // Function: do_flush
+  //
   // Flush inline slot classification counts to the C core.
   function automatic void do_flush();
     longint acc = 0;
@@ -1341,6 +1445,8 @@ module std_perf_class_probe #(
     nsamp = 0;
   endfunction : do_flush
 
+  // Function: do_clear
+  //
   // Clear inline slot classification counts without recording them.
   function automatic void do_clear();
     foreach (cnt[i]) begin
@@ -1350,18 +1456,28 @@ module std_perf_class_probe #(
     nsamp = 0;
   endfunction : do_clear
 
+  //----------------------------------------------------------------------------
+  // Class: std_perf_probe_hook
+  //
   // Probe flushable hook bridging std_perf_registry to module counters.
+  //----------------------------------------------------------------------------
   class std_perf_probe_hook extends std_perf_flushable;
+    // Function: new
+    //
     // Construct flushable hook.
     function new();
       super.new();
     endfunction : new
 
+    // Function: flush
+    //
     // Flush probe state to C.
     virtual function void flush();
       do_flush();
     endfunction : flush
 
+    // Function: clear
+    //
     // Clear inline probe state.
     virtual function void clear();
       do_clear();
@@ -1391,6 +1507,11 @@ endmodule : std_perf_class_probe
 //     <std_perf::poll> every ~POLL_EVERY~ active cycles.
 //   * Instantiating more than one <std_perf_timebase> reports an error.
 //------------------------------------------------------------------------------
+//----------------------------------------------------------------------------
+// Module: std_perf_timebase
+//
+// Baseline module `std_perf_timebase` for std_perf passive probes.
+//----------------------------------------------------------------------------
 module std_perf_timebase #(
   parameter int POLL_EVERY = 100
 ) (

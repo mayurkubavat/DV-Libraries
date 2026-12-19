@@ -16,6 +16,7 @@ docs:
 	  $(MAKE) -C $$dir docs || exit 1; \
 	done
 	@echo "=== [docs] dv_testkit ==="
+	@mkdir -p dv_testkit/build
 	python3 dv_testkit/tools/dv_docs.py --src dv_testkit/sv/dv_vec_pkg.sv --contract dv_testkit/sv/dv_vec_pkg.sv --out dv_testkit/build/docs.md
 
 lint:

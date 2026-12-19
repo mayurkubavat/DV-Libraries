@@ -23,7 +23,6 @@ class Project(ProjectConfig):
         "**/build/**",
         "**/obj_dir/**",
         "patterns/examples/*/before.sv",
-        "patterns/examples/_smoke/**",
     ]
 
     # Enable every rule category including Style, Naming, Smells, and Performance.
