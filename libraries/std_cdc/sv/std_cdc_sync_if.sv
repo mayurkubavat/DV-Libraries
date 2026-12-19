@@ -77,11 +77,8 @@ interface std_cdc_sync_if #(
       end
 
       for (int unsigned b = 32'd0; b < W; b++) begin
-        if (meta_hold_q[b]) begin
-          sync_pipe[0][b] <= src_sig[b];
-          meta_hold_q[b]  <= 1'b0;
-        end else if (jitter_en && (src_sig[b] !== sync_pipe[0][b]) &&
-                     (lfsr[b & 32'd31] === 1'b1)) begin
+        if (!meta_hold_q[b] && jitter_en && (src_sig[b] !== sync_pipe[0][b]) &&
+            (lfsr[b & 32'd31] === 1'b1)) begin
           sync_pipe[0][b] <= sync_pipe[0][b];
           meta_hold_q[b]  <= 1'b1;
         end else begin

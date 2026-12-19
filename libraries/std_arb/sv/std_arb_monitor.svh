@@ -48,7 +48,7 @@ class std_arb_monitor #(int unsigned N = 32'd4) extends uvm_monitor;
 
   typedef virtual std_arb_if #(N) vif_t;
 
-  vif_t                                 vif;
+  virtual std_arb_if #(N)               vif;
   uvm_analysis_port #(std_arb_item #(N)) ap;
 
   protected std_arb_ref #(N)    m_ref;

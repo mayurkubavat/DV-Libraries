@@ -29,8 +29,8 @@ How to eliminate `uvm_config_db` string sprawl, parameter ripple across UVM clas
 
 ## Literature & Manuscript
 
-- [[verilab-dvcon]] — Verilab reuse tutorials, *Configuration Conundrum* (Policy pattern), *My Testbench Used to Break! Now it Bends*
-- [[siemens-verification-horizons-dvcon]] — Parameterized UVM pitfalls, Dual-Top / BFM-Proxy architectures, `config_db` performance
+- [[venue-verilab-dvcon]] — Verilab reuse tutorials, *Configuration Conundrum* (Policy pattern), *My Testbench Used to Break! Now it Bends*
+- [[venue-siemens-verification-horizons]] — Parameterized UVM pitfalls, Dual-Top / BFM-Proxy architectures, `config_db` performance
 - Chapter & Track C carve-out: [06-configuration.md](../patterns/paper/06-configuration.md), [2026-10-16-cfg-carveout-scope.md](../patterns/paper/2026-10-16-cfg-carveout-scope.md)
 
-Back to [[00-Home]].
+Back to [[moc-home]].

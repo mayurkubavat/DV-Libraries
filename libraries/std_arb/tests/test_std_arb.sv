@@ -7,6 +7,11 @@
 
 `include "uvm_macros.svh"
 
+//----------------------------------------------------------------------------
+// Module: rtl_rr_arb
+//
+// std_arb unit testbench module `rtl_rr_arb`.
+//----------------------------------------------------------------------------
 module rtl_rr_arb #(
   parameter int unsigned N = 32'd4
 ) (
@@ -47,6 +52,11 @@ module rtl_rr_arb #(
   end
 endmodule : rtl_rr_arb
 
+//----------------------------------------------------------------------------
+// Module: rtl_wrr_arb
+//
+// std_arb unit testbench module `rtl_wrr_arb`.
+//----------------------------------------------------------------------------
 module rtl_wrr_arb #(
   parameter int unsigned N  = 32'd4,
   parameter int unsigned W0 = 32'd4,
@@ -123,6 +133,11 @@ module rtl_wrr_arb #(
   end
 endmodule : rtl_wrr_arb
 
+//----------------------------------------------------------------------------
+// Module: rtl_sp_arb
+//
+// std_arb unit testbench module `rtl_sp_arb`.
+//----------------------------------------------------------------------------
 module rtl_sp_arb #(
   parameter int unsigned N = 32'd4
 ) (
@@ -143,6 +158,11 @@ module rtl_sp_arb #(
   end
 endmodule : rtl_sp_arb
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_arb unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -209,6 +229,11 @@ module tb_top;
   assign u_flt_if.gnt   = flt_gnt;
   assign u_flt_if.ready = flt_ready;
 
+  //----------------------------------------------------------------------------
+  // Class: arb_err_catcher
+  //
+  // std_arb unit testbench reference class `arb_err_catcher`.
+  //----------------------------------------------------------------------------
   class arb_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(arb_err_catcher)
 
@@ -216,10 +241,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `arb_err_catcher`.
     function new(string name = "arb_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -229,15 +260,26 @@ module tb_top;
     endfunction : catch
   endclass : arb_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: arb_item_sub
+  //
+  // std_arb unit testbench reference class `arb_item_sub`.
+  //----------------------------------------------------------------------------
   class arb_item_sub extends uvm_subscriber #(std_arb_item #(32'd4));
     `uvm_component_utils(arb_item_sub)
 
     std_arb_item #(32'd4) items[$];
 
+    // Function: new
+    //
+    // Constructs `arb_item_sub`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_arb_item #(32'd4) t);
       std_arb_item #(32'd4) cloned;
       cloned = std_arb_item#(32'd4)::type_id::create("cloned");
@@ -246,6 +288,11 @@ module tb_top;
     endfunction : write
   endclass : arb_item_sub
 
+  //----------------------------------------------------------------------------
+  // Class: std_arb_test
+  //
+  // std_arb unit testbench reference class `std_arb_test`.
+  //----------------------------------------------------------------------------
   class std_arb_test extends uvm_test;
     `uvm_component_utils(std_arb_test)
 
@@ -260,16 +307,25 @@ module tb_top;
     arb_item_sub             rr_sub;
     arb_err_catcher          catcher;
 
+    // Function: new
+    //
+    // Constructs `std_arb_test`.
     function new(string name = "std_arb_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_ARB_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       int unsigned w[0:3];
       super.build_phase(phase);
@@ -311,11 +367,17 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       rr_mon.ap.connect(rr_sub.analysis_export);
     endfunction : connect_phase
 
+    // Task: verify_rr_and_items
+    //
+    // Executes `verify_rr_and_items`.
     task verify_rr_and_items();
       std_arb_item #(32'd4) cmp_item;
       rr_req   <= 4'b1111;
@@ -343,6 +405,9 @@ module tb_top;
                  "std_arb_item convert2string must format non-empty text");
     endtask : verify_rr_and_items
 
+    // Task: verify_wrr_shares
+    //
+    // Executes `verify_wrr_shares`.
     task verify_wrr_shares();
       wrr_req   <= 4'b1111;
       wrr_ready <= 1'b1;
@@ -361,6 +426,9 @@ module tb_top;
                  "WRR sparse replenishment must match std_arb_ref with 0 errors");
     endtask : verify_wrr_shares
 
+    // Task: verify_starvation_and_reset
+    //
+    // Executes `verify_starvation_and_reset`.
     task verify_starvation_and_reset();
       sp_req <= 4'b1011;
       repeat (3) @(posedge clk);
@@ -390,6 +458,9 @@ module tb_top;
                  "Warm mid-test reset must increment reset_count to 2");
     endtask : verify_starvation_and_reset
 
+    // Task: expect_fault
+    //
+    // Executes `expect_fault`.
     task expect_fault(
       string      err_id,
       logic [3:0] req_v,
@@ -412,6 +483,9 @@ module tb_top;
       catcher.arm = 1'b0;
     endtask : expect_fault
 
+    // Task: verify_protocol_faults
+    //
+    // Executes `verify_protocol_faults`.
     task verify_protocol_faults();
       flt_mon.set_enabled(1'b1);
       expect_fault("STD_ARB_MULTI_GNT",       4'b0101, 4'b0101, 1'b1);
@@ -423,6 +497,9 @@ module tb_top;
       flt_mon.set_enabled(1'b0);
     endtask : verify_protocol_faults
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_arb verification");
       rst_n <= 1'b0;
@@ -438,6 +515,9 @@ module tb_top;
       phase.drop_objection(this, "std_arb verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

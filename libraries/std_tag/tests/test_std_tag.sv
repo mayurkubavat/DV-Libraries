@@ -25,6 +25,11 @@ package std_tag_test_types_pkg;
   } mem_rsp_t;
 endpackage : std_tag_test_types_pkg
 
+//----------------------------------------------------------------------------
+// Module: rtl_ooo_responder
+//
+// std_tag unit testbench module `rtl_ooo_responder`.
+//----------------------------------------------------------------------------
 module rtl_ooo_responder (
   input  logic         clk,
   input  logic         rst_n,
@@ -81,6 +86,11 @@ module rtl_ooo_responder (
   end
 endmodule : rtl_ooo_responder
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_tag unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -122,6 +132,11 @@ module tb_top;
     .rsp_data (rsp_data)
   );
 
+  //----------------------------------------------------------------------------
+  // Class: tag_err_catcher
+  //
+  // std_tag unit testbench reference class `tag_err_catcher`.
+  //----------------------------------------------------------------------------
   class tag_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(tag_err_catcher)
 
@@ -129,10 +144,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `tag_err_catcher`.
     function new(string name = "tag_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -142,6 +163,11 @@ module tb_top;
     endfunction : catch
   endclass : tag_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: std_tag_test
+  //
+  // std_tag unit testbench reference class `std_tag_test`.
+  //----------------------------------------------------------------------------
   class std_tag_test extends uvm_test;
     `uvm_component_utils(std_tag_test)
 
@@ -149,16 +175,25 @@ module tb_top;
     std_rob_tracker #(mem_req_t, mem_rsp_t) rob;
     tag_err_catcher                      catcher;
 
+    // Function: new
+    //
+    // Constructs `std_tag_test`.
     function new(string name = "std_tag_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_TAG_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
       pool    = std_tag_pool#(32'd3)::type_id::create("pool");
@@ -167,6 +202,9 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Task: verify_pool_contention_and_wakeup
+    //
+    // Executes `verify_pool_contention_and_wakeup`.
     task verify_pool_contention_and_wakeup();
       std_tag_id_t held[0:3], denied_t, woke_tags[0:2];
       time         woke_times[0:2], free_times[0:2];
@@ -194,6 +232,9 @@ module tb_top;
       end
     endtask : verify_pool_contention_and_wakeup
 
+    // Task: verify_pool_timeout_free_and_reset
+    //
+    // Executes `verify_pool_timeout_free_and_reset`.
     task verify_pool_timeout_free_and_reset();
       std_tag_id_t to_tag;
       std_tag_id_t rst_tag;
@@ -234,6 +275,9 @@ module tb_top;
       pool.configure(32'd8);
     endtask : verify_pool_timeout_free_and_reset
 
+    // Task: drive_rtl_req
+    //
+    // Executes `drive_rtl_req`.
     task drive_rtl_req(std_tag_id_t tag, mem_req_t req);
       @(posedge clk);
       req_vld  <= 1'b1;
@@ -243,6 +287,9 @@ module tb_top;
       check_cond(rob.issue(tag, req, g_cycle + 64'd1), "issue RTL req into ROB");
     endtask : drive_rtl_req
 
+    // Task: verify_rtl_ooo_rob
+    //
+    // Executes `verify_rtl_ooo_rob`.
     task verify_rtl_ooo_rob();
       std_tag_id_t t_slow, t_fast;
       mem_req_t    s_req, f_req;
@@ -274,6 +321,9 @@ module tb_top;
                  "both RTL OoO responses must retire cleanly with max_latency=6");
     endtask : verify_rtl_ooo_rob
 
+    // Function: verify_multi_id_fifo_mode
+    //
+    // Executes `verify_multi_id_fifo_mode`.
     function void verify_multi_id_fifo_mode();
       mem_req_t        r0, r1, r2, matched;
       mem_rsp_t        rsp_v;
@@ -301,6 +351,9 @@ module tb_top;
       check_cond(rob.check_quiescent(), "multi-ID ROB must drain to quiescent");
     endfunction : verify_multi_id_fifo_mode
 
+    // Function: verify_rob_negative_and_reset
+    //
+    // Executes `verify_rob_negative_and_reset`.
     function void verify_rob_negative_and_reset();
       mem_req_t        req_a, req_b, matched;
       mem_rsp_t        rsp_v;
@@ -349,6 +402,9 @@ module tb_top;
       rob.report(UVM_LOW);
     endfunction : verify_rob_negative_and_reset
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_tag verification");
       rst_n <= 1'b0;
@@ -365,6 +421,9 @@ module tb_top;
       phase.drop_objection(this, "std_tag verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

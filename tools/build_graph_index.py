@@ -97,7 +97,7 @@ def build_graph() -> dict:
                     edges.append({"from": node_id, "rel": rel_key, "to": str(target_id), "resolved": stems.get(str(target_id))})
 
     # 1. MOCs
-    for p in sorted((ROOT / "MOC").glob("*.md")):
+    for p in sorted((ROOT / "moc").glob("*.md")):
         add_md_node(p, "moc")
 
     # 2. Sources

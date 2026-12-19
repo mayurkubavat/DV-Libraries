@@ -9,6 +9,11 @@
 
 `include "uvm_macros.svh"
 
+//----------------------------------------------------------------------------
+// Module: rtl_secded_enc_64_8
+//
+// std_ecc unit testbench module `rtl_secded_enc_64_8`.
+//----------------------------------------------------------------------------
 module rtl_secded_enc_64_8 (
   input  logic [63:0] data_i,
   output logic [7:0]  ecc_o
@@ -36,6 +41,11 @@ module rtl_secded_enc_64_8 (
   end
 endmodule : rtl_secded_enc_64_8
 
+//----------------------------------------------------------------------------
+// Module: rtl_secded_dec_64_8
+//
+// std_ecc unit testbench module `rtl_secded_dec_64_8`.
+//----------------------------------------------------------------------------
 module rtl_secded_dec_64_8 (
   input  logic        clk,
   input  logic        rst_n,
@@ -114,6 +124,11 @@ module rtl_secded_dec_64_8 (
   end
 endmodule : rtl_secded_dec_64_8
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_ecc unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -181,6 +196,11 @@ module tb_top;
   assign u_flt_if.ce_flag   = flt_ce_flag;
   assign u_flt_if.ue_flag   = flt_ue_flag;
 
+  //----------------------------------------------------------------------------
+  // Class: ecc_err_catcher
+  //
+  // std_ecc unit testbench reference class `ecc_err_catcher`.
+  //----------------------------------------------------------------------------
   class ecc_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(ecc_err_catcher)
 
@@ -188,10 +208,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `ecc_err_catcher`.
     function new(string name = "ecc_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -201,15 +227,26 @@ module tb_top;
     endfunction : catch
   endclass : ecc_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: ecc_item_sub
+  //
+  // std_ecc unit testbench reference class `ecc_item_sub`.
+  //----------------------------------------------------------------------------
   class ecc_item_sub extends uvm_subscriber #(std_ecc_item #(32'd64, 32'd8));
     `uvm_component_utils(ecc_item_sub)
 
     std_ecc_item #(32'd64, 32'd8) items[$];
 
+    // Function: new
+    //
+    // Constructs `ecc_item_sub`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_ecc_item #(32'd64, 32'd8) t);
       std_ecc_item #(32'd64, 32'd8) cloned;
       cloned = std_ecc_item#(32'd64, 32'd8)::type_id::create("cloned");
@@ -218,6 +255,11 @@ module tb_top;
     endfunction : write
   endclass : ecc_item_sub
 
+  //----------------------------------------------------------------------------
+  // Class: std_ecc_test
+  //
+  // std_ecc unit testbench reference class `std_ecc_test`.
+  //----------------------------------------------------------------------------
   class std_ecc_test extends uvm_test;
     `uvm_component_utils(std_ecc_test)
 
@@ -227,16 +269,25 @@ module tb_top;
     ecc_item_sub                      dut_sub;
     ecc_err_catcher                   catcher;
 
+    // Function: new
+    //
+    // Constructs `std_ecc_test`.
     function new(string name = "std_ecc_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_ECC_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
       dut_mon = std_ecc_monitor#(32'd64, 32'd8)::type_id::create("dut_mon", this);
@@ -255,11 +306,17 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       dut_mon.ap.connect(dut_sub.analysis_export);
     endfunction : connect_phase
 
+    // Function: verify_crc_and_parity
+    //
+    // Executes `verify_crc_and_parity`.
     function void verify_crc_and_parity();
       byte unsigned vec[9];
       int unsigned  c8;
@@ -304,6 +361,9 @@ module tb_top;
                  "odd_parity(8'h07, 8) must be 0");
     endfunction : verify_crc_and_parity
 
+    // Function: verify_multi_width_secded
+    //
+    // Executes `verify_multi_width_secded`.
     function void verify_multi_width_secded();
       begin
         logic [7:0]      d8 = 8'hA5;
@@ -396,6 +456,9 @@ module tb_top;
       end
     endfunction : verify_multi_width_secded
 
+    // Task: drive_dut_word
+    //
+    // Executes `drive_dut_word`.
     task drive_dut_word(logic [63:0] raw_d, logic [7:0] raw_e);
       dut_valid    <= 1'b1;
       dut_raw_data <= raw_d;
@@ -403,6 +466,9 @@ module tb_top;
       @(posedge clk);
     endtask : drive_dut_word
 
+    // Task: idle_dut
+    //
+    // Executes `idle_dut`.
     task idle_dut();
       dut_valid    <= 1'b0;
       dut_raw_data <= 64'd0;
@@ -410,6 +476,9 @@ module tb_top;
       @(posedge clk);
     endtask : idle_dut
 
+    // Task: verify_rtl_secded_exhaustively
+    //
+    // Executes `verify_rtl_secded_exhaustively`.
     task verify_rtl_secded_exhaustively();
       logic [63:0] base_d;
       logic [7:0]  base_e;
@@ -568,6 +637,9 @@ module tb_top;
       end
     endtask : verify_rtl_secded_exhaustively
 
+    // Task: expect_fault
+    //
+    // Executes `expect_fault`.
     task expect_fault(
       string       err_id,
       logic [63:0] raw_d,
@@ -598,6 +670,9 @@ module tb_top;
       catcher.arm = 1'b0;
     endtask : expect_fault
 
+    // Task: verify_negative_fault_checks
+    //
+    // Executes `verify_negative_fault_checks`.
     task verify_negative_fault_checks();
       logic [63:0]     clean_d;
       logic [7:0]      clean_e;
@@ -647,6 +722,9 @@ module tb_top;
       flt_mon.set_enabled(1'b0);
     endtask : verify_negative_fault_checks
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_ecc verification");
       rst_n <= 1'b0;
@@ -662,6 +740,9 @@ module tb_top;
       phase.drop_objection(this, "std_ecc verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

@@ -28,6 +28,11 @@ package std_uvm_probe_test_types_pkg;
   } axi_hdr_t;
 endpackage : std_uvm_probe_test_types_pkg
 
+//----------------------------------------------------------------------------
+// Module: toy_mxu_tile
+//
+// std_uvm_probe unit testbench module `toy_mxu_tile`.
+//----------------------------------------------------------------------------
 module toy_mxu_tile (
   input  logic                                   clk,
   input  logic                                   rst_n,
@@ -56,6 +61,11 @@ module toy_mxu_tile (
   end
 endmodule : toy_mxu_tile
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_uvm_probe unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -120,6 +130,11 @@ module tb_top;
     .sig   (t0_stall)
   );
 
+  //----------------------------------------------------------------------------
+  // Class: probe_err_catcher
+  //
+  // std_uvm_probe unit testbench reference class `probe_err_catcher`.
+  //----------------------------------------------------------------------------
   class probe_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(probe_err_catcher)
 
@@ -127,10 +142,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `probe_err_catcher`.
     function new(string name = "probe_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -140,20 +161,36 @@ module tb_top;
     endfunction : catch
   endclass : probe_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: state_probe_subscriber
+  //
+  // std_uvm_probe unit testbench reference class `state_probe_subscriber`.
+  //----------------------------------------------------------------------------
   class state_probe_subscriber extends uvm_subscriber #(std_uvm_probe_item #(mxu_state_e));
     `uvm_component_utils(state_probe_subscriber)
 
     std_uvm_probe_item #(mxu_state_e) items[$];
 
+    // Function: new
+    //
+    // Constructs `state_probe_subscriber`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_uvm_probe_item #(mxu_state_e) t);
       items.push_back(t);
     endfunction : write
   endclass : state_probe_subscriber
 
+  //----------------------------------------------------------------------------
+  // Class: std_uvm_probe_test
+  //
+  // std_uvm_probe unit testbench reference class `std_uvm_probe_test`.
+  //----------------------------------------------------------------------------
   class std_uvm_probe_test extends uvm_test;
     `uvm_component_utils(std_uvm_probe_test)
 
@@ -164,16 +201,25 @@ module tb_top;
     state_probe_subscriber       sub;
     probe_err_catcher            catcher;
 
+    // Function: new
+    //
+    // Constructs `std_uvm_probe_test`.
     function new(string name = "std_uvm_probe_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_UVM_PROBE_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
       // Time-0 discovery in build_phase BEFORE any clock edge!
@@ -199,11 +245,17 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       state0_prb.ap.connect(sub.analysis_export);
     endfunction : connect_phase
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       mxu_state_e chg_state;
       axi_hdr_t   target_hdr;
@@ -310,6 +362,9 @@ module tb_top;
       phase.drop_objection(this, "std_uvm_probe verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

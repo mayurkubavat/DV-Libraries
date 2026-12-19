@@ -63,7 +63,7 @@ class std_ecc_monitor #(
     longint unsigned due_cycle;
   } pipe_entry_t;
 
-  vif_t                       vif;
+  virtual std_ecc_if #(DATA_W, ECC_W) vif;
   uvm_analysis_port #(item_t) ap;
 
   protected bit              m_enabled        = 1'b1;

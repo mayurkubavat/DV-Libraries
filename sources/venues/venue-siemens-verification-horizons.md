@@ -16,7 +16,7 @@ Digest of foundational DVCon and Verification Horizons work on UVM simulation pe
 ### 1. Macro Cost-Benefit Analysis
 - **Paper:** *Are OVM & UVM Macros Evil? A Cost-Benefit Analysis* — Adam Erickson (DVCon)
 - **Core Takeaway:** `` `uvm_field_* `` automation macros expand into large, opaque, slow code paths that degrade simulation speed, compile time, and debuggability. Write explicit `do_copy`, `do_compare`, `do_pack`, and `convert2string` methods in hot-path transactions and reusable libraries.
-- **Connections:** [[diagnose-sim-bottleneck]], [[MOC-Sim-Performance]].
+- **Connections:** [[pb-diagnose-sim-bottleneck]], [[moc-sim-performance]].
 
 ### 2. Pragmatic UVM Coding Guidelines
 - **Paper:** *UVM – Stop Hitting Your Brother Coding Guidelines* — Rich Edelman & Chris Spear (DVCon)
@@ -36,6 +36,6 @@ Digest of foundational DVCon and Verification Horizons work on UVM simulation pe
   - *Off To The Races With Your Accelerated SystemVerilog Testbench* — Hans van der Schoot, Anoop Saha, Ankit Garg, K. Suresh (DVCon 2011)
   - *UVM & Emulation: How to Get Your Ultimate Testbench Acceleration Speed-Up* — Hans van der Schoot, Ahmed Yehia (DVCon Europe 2015)
 - **Core Pattern:** Partition every testbench into an **HVL Top** (untimed UVM objects/proxies) and **HDL Top** (DUT + clock/reset + synthesizable pin-level BFMs), communicating at transaction granularity via BFM-Proxy pairs (SCE-MI / DPI boundary) rather than per-cycle pin wiggling.
-- **Connections:** [[cfg-abstract-bfm]], [[wrap-third-party-vip]].
+- **Connections:** [[cfg-abstract-bfm]], [[pb-wrap-third-party-vip]].
 
-Back to [[MOC-Literature-Index]].
+Back to [[moc-literature-index]].

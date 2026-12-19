@@ -11,8 +11,8 @@ Maps software-engineering OOP principles and Gang-of-Four patterns into SystemVe
 ## Patterns (`patterns/catalog/fnd-*`)
 
 - [[fnd-compose-over-inherit]] — Compose orthogonal behaviors instead of stacking subclass chains
-- [[fnd-constraint-policy]] — Stack and swap runtime randomization constraints via Policy objects ([[sv-oop-and-svunit]])
-- [[fnd-interface-class-role]] — Pseudo-multiple inheritance & role contracts via SV-2012 `interface class` ([[sv-oop-and-svunit]])
+- [[fnd-constraint-policy]] — Stack and swap runtime randomization constraints via Policy objects ([[venue-sv-oop-svunit]])
+- [[fnd-interface-class-role]] — Pseudo-multiple inheritance & role contracts via SV-2012 `interface class` ([[venue-sv-oop-svunit]])
 - [[fnd-shallow-hierarchy]] — Cap test and component inheritance depth; use delegation and factories
 
 ## Smells & Anti-Patterns (`patterns/catalog/fnd-*`)
@@ -24,9 +24,9 @@ Maps software-engineering OOP principles and Gang-of-Four patterns into SystemVe
 
 ## Literature & Manuscript
 
-- [[dv-patterns-se-analogues]] — Mapping SE patterns (GoF, Fowler, Martin) to DV
-- [[sv-oop-and-svunit]] — Stan Sokorac (ARM), John Dickol, Eldon Nelson on SV-2012 OOP patterns
-- [[sunburst-paradigm-works]] — Cliff Cummings on UVM Factory & overrides
+- [[lit-se-analogues]] — Mapping SE patterns (GoF, Fowler, Martin) to DV
+- [[venue-sv-oop-svunit]] — Stan Sokorac (ARM), John Dickol, Eldon Nelson on SV-2012 OOP patterns
+- [[venue-sunburst-paradigm]] — Cliff Cummings on UVM Factory & overrides
 - Chapter prose: [05-foundations.md](../patterns/paper/05-foundations.md)
 
-Back to [[00-Home]].
+Back to [[moc-home]].

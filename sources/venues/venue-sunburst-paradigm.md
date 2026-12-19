@@ -30,6 +30,6 @@ Digest of Clifford E. Cummings' foundational SNUG and DVCon papers covering UVM 
 ### 3. Scoreboard Architectures
 - **Paper:** *OVM/UVM Scoreboards – Fundamental Architectures* (SNUG Silicon Valley)
 - **Core Pattern:** Decouple **prediction** (golden reference model) from **comparison** (in-order or out-of-order evaluator) using `uvm_tlm_analysis_fifo` wrappers and distinct analysis imp ports, keeping the reference model reusable outside UVM for standalone unit tests.
-- **Connections:** [[agt-passive-monitor]], [[agt-driver-that-checks]], [[uvc-4-tier-proof-checklist]].
+- **Connections:** [[agt-passive-monitor]], [[agt-driver-that-checks]], [[pb-uvc-4-tier-proof-checklist]].
 
-Back to [[MOC-Literature-Index]].
+Back to [[moc-literature-index]].

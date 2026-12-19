@@ -4,6 +4,11 @@
 // Description: Standalone RTL, warm-reset, dynamic-init, and 5-mutant harness.
 //------------------------------------------------------------------------------
 
+//----------------------------------------------------------------------------
+// Module: credit_link_dut
+//
+// std_credit unit testbench module `credit_link_dut`.
+//----------------------------------------------------------------------------
 module credit_link_dut #(
   parameter int unsigned MAX_CREDITS = 32'd8,
   parameter int unsigned STEP_W      = 32'd4,
@@ -107,6 +112,11 @@ module credit_link_dut #(
   end
 endmodule : credit_link_dut
 
+//----------------------------------------------------------------------------
+// Module: test_std_credit_if
+//
+// std_credit unit testbench module `test_std_credit_if`.
+//----------------------------------------------------------------------------
 module test_std_credit_if;
   timeunit 1ns;
   timeprecision 1ps;
@@ -187,11 +197,17 @@ module test_std_credit_if;
     .init_done      (dyn_init_done)
   );
 
+  // Task: fail_now
+  //
+  // Executes `fail_now`.
   task automatic fail_now(input string reason);
     $display("TEST FAILED: %s", reason);
     $fatal(1, "%s", reason);
   endtask : fail_now
 
+  // Task: reset_dut
+  //
+  // Executes `reset_dut`.
   task automatic reset_dut(input int unsigned cycles);
     dut_rst_n      <= 1'b0;
     enable_traffic <= 1'b0;
@@ -200,6 +216,9 @@ module test_std_credit_if;
     @(posedge clk);
   endtask : reset_dut
 
+  // Task: run_clean
+  //
+  // Executes `run_clean`.
   task automatic run_clean();
     bit eot_ok;
     mutant_mode = 32'd0;
@@ -230,6 +249,9 @@ module test_std_credit_if;
              u_static_if.get_total_consumed(), u_static_if.get_min_avail());
   endtask : run_clean
 
+  // Task: run_warm_reset
+  //
+  // Executes `run_warm_reset`.
   task automatic run_warm_reset();
     bit eot_ok;
     mutant_mode = 32'd0;
@@ -268,6 +290,9 @@ module test_std_credit_if;
              u_static_if.get_reset_count(), u_static_if.get_total_consumed());
   endtask : run_warm_reset
 
+  // Task: run_dynamic_init
+  //
+  // Executes `run_dynamic_init`.
   task automatic run_dynamic_init();
     bit eot_ok;
     dyn_rst_n      <= 1'b0;
@@ -329,6 +354,9 @@ module test_std_credit_if;
              u_dyn_if.get_avail(), u_dyn_if.get_total_consumed());
   endtask : run_dynamic_init
 
+  // Task: run_mutant
+  //
+  // Executes `run_mutant`.
   task automatic run_mutant(input string name, input int unsigned mode, input bit check_eot_leak);
     bit eot_ok;
     mutant_mode = mode;

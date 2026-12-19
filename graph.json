@@ -8,37 +8,24 @@
     ]
   },
   "counts": {
-    "nodes": 76,
-    "edges": 197,
+    "nodes": 77,
+    "edges": 202,
     "by_category": {
       "moc": 7,
       "source": 19,
       "pattern": 32,
-      "playbook": 4,
+      "playbook": 5,
       "library": 14
     }
   },
   "nodes": [
     {
-      "id": "moc-home",
-      "stem": "00-Home",
-      "category": "moc",
-      "kind": "moc",
-      "title": "DV-Libraries \u2014 Home",
-      "path": "MOC/00-Home.md",
-      "tags": [
-        "moc",
-        "dv-libraries",
-        "home"
-      ]
-    },
-    {
       "id": "moc-configuration-and-wiring",
-      "stem": "MOC-Configuration-and-Wiring",
+      "stem": "moc-configuration-and-wiring",
       "category": "moc",
       "kind": "moc",
       "title": "MOC \u2014 Configuration, Wiring & Whitebox Probing",
-      "path": "MOC/MOC-Configuration-and-Wiring.md",
+      "path": "moc/moc-configuration-and-wiring.md",
       "domain": [
         "configuration",
         "wiring",
@@ -52,12 +39,25 @@
       ]
     },
     {
+      "id": "moc-home",
+      "stem": "moc-home",
+      "category": "moc",
+      "kind": "moc",
+      "title": "DV-Libraries \u2014 Home",
+      "path": "moc/moc-home.md",
+      "tags": [
+        "moc",
+        "dv-libraries",
+        "home"
+      ]
+    },
+    {
       "id": "moc-literature-index",
-      "stem": "MOC-Literature-Index",
+      "stem": "moc-literature-index",
       "category": "moc",
       "kind": "moc",
       "title": "MOC \u2014 Industry Literature & Research Index",
-      "path": "MOC/MOC-Literature-Index.md",
+      "path": "moc/moc-literature-index.md",
       "domain": [
         "literature",
         "research",
@@ -71,11 +71,11 @@
     },
     {
       "id": "moc-oop-design-patterns",
-      "stem": "MOC-OOP-Design-Patterns",
+      "stem": "moc-oop-design-patterns",
       "category": "moc",
       "kind": "moc",
       "title": "MOC \u2014 OOP & Design Patterns in SystemVerilog / UVM",
-      "path": "MOC/MOC-OOP-Design-Patterns.md",
+      "path": "moc/moc-oop-design-patterns.md",
       "domain": [
         "oop",
         "foundations",
@@ -89,12 +89,31 @@
       ]
     },
     {
+      "id": "moc-sim-performance",
+      "stem": "moc-sim-performance",
+      "category": "moc",
+      "kind": "moc",
+      "title": "MOC \u2014 Simulation Performance & Telemetry Engineering",
+      "path": "moc/moc-sim-performance.md",
+      "domain": [
+        "performance",
+        "simulation",
+        "profiling",
+        "dpi"
+      ],
+      "tags": [
+        "moc",
+        "performance",
+        "simulation"
+      ]
+    },
+    {
       "id": "moc-swe-and-unit-testing",
-      "stem": "MOC-SWE-and-Unit-Testing",
+      "stem": "moc-swe-and-unit-testing",
       "category": "moc",
       "kind": "moc",
       "title": "MOC \u2014 Software Engineering & Individually Provable Unit Testing",
-      "path": "MOC/MOC-SWE-and-Unit-Testing.md",
+      "path": "moc/moc-swe-and-unit-testing.md",
       "domain": [
         "swe",
         "testing",
@@ -111,31 +130,12 @@
       ]
     },
     {
-      "id": "moc-sim-performance",
-      "stem": "MOC-Sim-Performance",
-      "category": "moc",
-      "kind": "moc",
-      "title": "MOC \u2014 Simulation Performance & Telemetry Engineering",
-      "path": "MOC/MOC-Sim-Performance.md",
-      "domain": [
-        "performance",
-        "simulation",
-        "profiling",
-        "dpi"
-      ],
-      "tags": [
-        "moc",
-        "performance",
-        "simulation"
-      ]
-    },
-    {
       "id": "moc-uvc-and-vip-integration",
-      "stem": "MOC-UVC-and-VIP-Integration",
+      "stem": "moc-uvc-and-vip-integration",
       "category": "moc",
       "kind": "moc",
       "title": "MOC \u2014 UVC Architecture, Sequences & Third-Party VIP Integration",
-      "path": "MOC/MOC-UVC-and-VIP-Integration.md",
+      "path": "moc/moc-uvc-and-vip-integration.md",
       "domain": [
         "uvc",
         "vip",
@@ -152,84 +152,60 @@
       ]
     },
     {
-      "id": "dv-patterns-ai-and-standards",
-      "stem": "dv-patterns-ai-and-standards",
+      "id": "lit-ai-and-standards",
+      "stem": "lit-ai-and-standards",
       "category": "source",
       "kind": "source",
       "title": "DV patterns whitepaper: AI-generated verification code, and existing SystemVerilog/UVM standards and lint tooling",
-      "path": "sources/literature/dv-patterns-ai-and-standards.md"
+      "path": "sources/literature/lit-ai-and-standards.md"
     },
     {
-      "id": "dv-patterns-checkers-sva",
-      "stem": "dv-patterns-checkers-sva",
+      "id": "lit-checkers-sva",
+      "stem": "lit-checkers-sva",
       "category": "source",
       "kind": "source",
       "title": "DV pattern catalog: sources for the checking side (SVA, checkers, scoreboards, coverage, interfaces)",
-      "path": "sources/literature/dv-patterns-checkers-sva.md"
+      "path": "sources/literature/lit-checkers-sva.md"
     },
     {
-      "id": "dv-patterns-lit-practitioner",
-      "stem": "dv-patterns-lit-practitioner",
-      "category": "source",
-      "kind": "source",
-      "title": "DV practitioner literature on software-engineering practice in SystemVerilog/UVM testbenches",
-      "path": "sources/literature/dv-patterns-lit-practitioner.md"
-    },
-    {
-      "id": "dv-patterns-methodology-evolution",
-      "stem": "dv-patterns-methodology-evolution",
+      "id": "lit-methodology-evolution",
+      "stem": "lit-methodology-evolution",
       "category": "source",
       "kind": "source",
       "title": "DV Methodology Evolution and the SE Concepts Each Generation Imported",
-      "path": "sources/literature/dv-patterns-methodology-evolution.md"
+      "path": "sources/literature/lit-methodology-evolution.md"
     },
     {
-      "id": "dv-patterns-se-analogues",
-      "stem": "dv-patterns-se-analogues",
+      "id": "lit-practitioner",
+      "stem": "lit-practitioner",
       "category": "source",
       "kind": "source",
-      "title": "SE analogues for a DV pattern catalog: canon, evidence, UVM mapping, pitfalls",
-      "path": "sources/literature/dv-patterns-se-analogues.md"
+      "title": "DV practitioner literature on software-engineering practice in SystemVerilog/UVM testbenches",
+      "path": "sources/literature/lit-practitioner.md"
     },
     {
-      "id": "dv-patterns-vip-practices",
-      "stem": "dv-patterns-vip-practices",
-      "category": "source",
-      "kind": "source",
-      "title": "Vendor VIP architecture and development practice, plus the UVM library as a case study",
-      "path": "sources/literature/dv-patterns-vip-practices.md"
-    },
-    {
-      "id": "gaps",
-      "stem": "gaps",
+      "id": "lit-research-gaps",
+      "stem": "lit-research-gaps",
       "category": "source",
       "kind": "source",
       "title": "Research gaps",
-      "path": "sources/literature/gaps.md"
+      "path": "sources/literature/lit-research-gaps.md"
     },
     {
-      "id": "batch3-review",
-      "stem": "batch3-review",
+      "id": "lit-se-analogues",
+      "stem": "lit-se-analogues",
       "category": "source",
       "kind": "source",
-      "title": "Batch 3 (chapters 5, 7 and 8): review and calibration",
-      "path": "sources/proposals/dv-patterns-docs/batch3-review.md"
+      "title": "SE analogues for a DV pattern catalog: canon, evidence, UVM mapping, pitfalls",
+      "path": "sources/literature/lit-se-analogues.md"
     },
     {
-      "id": "pilot-review",
-      "stem": "pilot-review",
+      "id": "lit-vip-practices",
+      "stem": "lit-vip-practices",
       "category": "source",
       "kind": "source",
-      "title": "Chapter 6 pilot: per-entry effort log",
-      "path": "sources/proposals/dv-patterns-docs/pilot-review.md"
-    },
-    {
-      "id": "proposal",
-      "stem": "proposal",
-      "category": "source",
-      "kind": "source",
-      "title": "Proposal: Software engineering principles for Design Verification code",
-      "path": "sources/proposals/dv-patterns-docs/proposal.md"
+      "title": "Vendor VIP architecture and development practice, plus the UVM library as a case study",
+      "path": "sources/literature/lit-vip-practices.md"
     },
     {
       "id": "2026-09-11-scaffold-and-chapter6-pilot",
@@ -237,7 +213,7 @@
       "category": "source",
       "kind": "source",
       "title": "Scaffold and Chapter 6 Pilot Implementation Plan",
-      "path": "sources/proposals/dv-patterns-docs/superpowers/plans/2026-09-11-scaffold-and-chapter6-pilot.md"
+      "path": "sources/proposals/patterns-book/plans/2026-09-11-scaffold-and-chapter6-pilot.md"
     },
     {
       "id": "2026-09-13-chapters-5-7-8",
@@ -245,7 +221,7 @@
       "category": "source",
       "kind": "source",
       "title": "Chapters 5, 7 and 8 Implementation Plan",
-      "path": "sources/proposals/dv-patterns-docs/superpowers/plans/2026-09-13-chapters-5-7-8.md"
+      "path": "sources/proposals/patterns-book/plans/2026-09-13-chapters-5-7-8.md"
     },
     {
       "id": "2026-09-20-chapters-9-10",
@@ -253,7 +229,31 @@
       "category": "source",
       "kind": "source",
       "title": "Chapters 9 and 10 Implementation Plan",
-      "path": "sources/proposals/dv-patterns-docs/superpowers/plans/2026-09-20-chapters-9-10.md"
+      "path": "sources/proposals/patterns-book/plans/2026-09-20-chapters-9-10.md"
+    },
+    {
+      "id": "prop-book-overview",
+      "stem": "prop-book-overview",
+      "category": "source",
+      "kind": "source",
+      "title": "Proposal: Software engineering principles for Design Verification code",
+      "path": "sources/proposals/patterns-book/prop-book-overview.md"
+    },
+    {
+      "id": "review-batch3",
+      "stem": "review-batch3",
+      "category": "source",
+      "kind": "source",
+      "title": "Batch 3 (chapters 5, 7 and 8): review and calibration",
+      "path": "sources/proposals/patterns-book/review-batch3.md"
+    },
+    {
+      "id": "review-pilot",
+      "stem": "review-pilot",
+      "category": "source",
+      "kind": "source",
+      "title": "Chapter 6 pilot: per-entry effort log",
+      "path": "sources/proposals/patterns-book/review-pilot.md"
     },
     {
       "id": "2026-09-11-testbench-as-software-design",
@@ -261,23 +261,23 @@
       "category": "source",
       "kind": "source",
       "title": "Design: *Testbench as Software*, a pattern and anti-pattern catalog for SystemVerilog/UVM",
-      "path": "sources/proposals/dv-patterns-docs/superpowers/specs/2026-09-11-testbench-as-software-design.md"
+      "path": "sources/proposals/patterns-book/specs/2026-09-11-testbench-as-software-design.md"
     },
     {
-      "id": "std_clk_rst_proposal",
-      "stem": "std_clk_rst_proposal",
+      "id": "prop-std-clk-rst",
+      "stem": "prop-std-clk-rst",
       "category": "source",
       "kind": "source",
       "title": "std_clk_rst API Proposal",
-      "path": "sources/proposals/std_clk_rst_proposal.md"
+      "path": "sources/proposals/prop-std-clk-rst.md"
     },
     {
       "id": "src-venue-siemens-vh-dvcon",
-      "stem": "siemens-verification-horizons-dvcon",
+      "stem": "venue-siemens-verification-horizons",
       "category": "source",
       "kind": "source-digest",
       "title": "Siemens EDA / Verification Horizons / DVCon \u2014 Performance, Guidelines & Emulation",
-      "path": "sources/venues/siemens-verification-horizons-dvcon.md",
+      "path": "sources/venues/venue-siemens-verification-horizons.md",
       "domain": [
         "performance",
         "uvm",
@@ -296,11 +296,11 @@
     },
     {
       "id": "src-venue-sunburst-paradigm",
-      "stem": "sunburst-paradigm-works",
+      "stem": "venue-sunburst-paradigm",
       "category": "source",
       "kind": "source-digest",
       "title": "Sunburst Design / Paradigm Works \u2014 Canonical UVM Papers",
-      "path": "sources/venues/sunburst-paradigm-works.md",
+      "path": "sources/venues/venue-sunburst-paradigm.md",
       "domain": [
         "uvm",
         "factory",
@@ -317,11 +317,11 @@
     },
     {
       "id": "src-venue-sv-oop-svunit",
-      "stem": "sv-oop-and-svunit",
+      "stem": "venue-sv-oop-svunit",
       "category": "source",
       "kind": "source-digest",
       "title": "SV-2012 OOP Design Patterns & SVUnit Ecosystem",
-      "path": "sources/venues/sv-oop-and-svunit.md",
+      "path": "sources/venues/venue-sv-oop-svunit.md",
       "domain": [
         "oop",
         "sv-2012",
@@ -340,11 +340,11 @@
     },
     {
       "id": "src-venue-verilab-dvcon",
-      "stem": "verilab-dvcon",
+      "stem": "venue-verilab-dvcon",
       "category": "source",
       "kind": "source-digest",
       "title": "Verilab \u2014 DVCon Tutorials & Advanced UVM Papers",
-      "path": "sources/venues/verilab-dvcon.md",
+      "path": "sources/venues/venue-verilab-dvcon.md",
       "domain": [
         "uvm",
         "reuse",
@@ -853,11 +853,11 @@
     },
     {
       "id": "pb-choose-reset-strategy",
-      "stem": "choose-reset-strategy",
+      "stem": "pb-choose-reset-strategy",
       "category": "playbook",
       "kind": "playbook",
       "title": "Playbook \u2014 Choosing an On-the-Fly Reset Strategy in UVM",
-      "path": "playbooks/choose-reset-strategy.md",
+      "path": "playbooks/pb-choose-reset-strategy.md",
       "domain": [
         "uvm",
         "reset",
@@ -873,11 +873,11 @@
     },
     {
       "id": "pb-diagnose-sim-bottleneck",
-      "stem": "diagnose-sim-bottleneck",
+      "stem": "pb-diagnose-sim-bottleneck",
       "category": "playbook",
       "kind": "playbook",
       "title": "Playbook \u2014 Diagnosing & Fixing Simulation Performance Bottlenecks",
-      "path": "playbooks/diagnose-sim-bottleneck.md",
+      "path": "playbooks/pb-diagnose-sim-bottleneck.md",
       "domain": [
         "performance",
         "simulation",
@@ -892,12 +892,34 @@
       ]
     },
     {
+      "id": "pb-dual-simulator-verification",
+      "stem": "pb-dual-simulator-verification",
+      "category": "playbook",
+      "kind": "playbook",
+      "title": "Playbook \u2014 Dual-Simulator Verification (`svpp` + `verilator` in Parallel)",
+      "path": "playbooks/pb-dual-simulator-verification.md",
+      "domain": [
+        "simulation",
+        "svpp",
+        "verilator",
+        "differential-testing",
+        "ci"
+      ],
+      "tags": [
+        "playbook",
+        "dual-sim",
+        "svpp",
+        "verilator",
+        "triage"
+      ]
+    },
+    {
       "id": "pb-uvc-4-tier-proof-checklist",
-      "stem": "uvc-4-tier-proof-checklist",
+      "stem": "pb-uvc-4-tier-proof-checklist",
       "category": "playbook",
       "kind": "playbook",
       "title": "Playbook \u2014 4-Tier Individually Provable Unit Test Checklist for DV Libraries",
-      "path": "playbooks/uvc-4-tier-proof-checklist.md",
+      "path": "playbooks/pb-uvc-4-tier-proof-checklist.md",
       "domain": [
         "testing",
         "svunit",
@@ -915,11 +937,11 @@
     },
     {
       "id": "pb-wrap-third-party-vip",
-      "stem": "wrap-third-party-vip",
+      "stem": "pb-wrap-third-party-vip",
       "category": "playbook",
       "kind": "playbook",
       "title": "Playbook \u2014 Integrating & Maintaining Third-Party VIPs",
-      "path": "playbooks/wrap-third-party-vip.md",
+      "path": "playbooks/pb-wrap-third-party-vip.md",
       "domain": [
         "vip",
         "uvc",
@@ -1063,72 +1085,6 @@
   ],
   "edges": [
     {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "MOC-Configuration-and-Wiring",
-      "resolved": "MOC/MOC-Configuration-and-Wiring.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "MOC-Literature-Index",
-      "resolved": "MOC/MOC-Literature-Index.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "MOC-OOP-Design-Patterns",
-      "resolved": "MOC/MOC-OOP-Design-Patterns.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "MOC-SWE-and-Unit-Testing",
-      "resolved": "MOC/MOC-SWE-and-Unit-Testing.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "MOC-Sim-Performance",
-      "resolved": "MOC/MOC-Sim-Performance.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "MOC-UVC-and-VIP-Integration",
-      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "choose-reset-strategy",
-      "resolved": "playbooks/choose-reset-strategy.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "diagnose-sim-bottleneck",
-      "resolved": "playbooks/diagnose-sim-bottleneck.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "uvc-4-tier-proof-checklist",
-      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
-    },
-    {
-      "from": "moc-home",
-      "rel": "links_to",
-      "to": "wrap-third-party-vip",
-      "resolved": "playbooks/wrap-third-party-vip.md"
-    },
-    {
-      "from": "moc-configuration-and-wiring",
-      "rel": "links_to",
-      "to": "00-Home",
-      "resolved": "MOC/00-Home.md"
-    },
-    {
       "from": "moc-configuration-and-wiring",
       "rel": "links_to",
       "to": "cfg-abstract-bfm",
@@ -1179,14 +1135,20 @@
     {
       "from": "moc-configuration-and-wiring",
       "rel": "links_to",
-      "to": "siemens-verification-horizons-dvcon",
-      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+      "to": "moc-home",
+      "resolved": "moc/moc-home.md"
     },
     {
       "from": "moc-configuration-and-wiring",
       "rel": "links_to",
-      "to": "verilab-dvcon",
-      "resolved": "sources/venues/verilab-dvcon.md"
+      "to": "venue-siemens-verification-horizons",
+      "resolved": "sources/venues/venue-siemens-verification-horizons.md"
+    },
+    {
+      "from": "moc-configuration-and-wiring",
+      "rel": "links_to",
+      "to": "venue-verilab-dvcon",
+      "resolved": "sources/venues/venue-verilab-dvcon.md"
     },
     {
       "from": "moc-configuration-and-wiring",
@@ -1201,94 +1163,148 @@
       "resolved": "libraries/std_uvm_probe"
     },
     {
-      "from": "moc-literature-index",
+      "from": "moc-home",
       "rel": "links_to",
-      "to": "00-Home",
-      "resolved": "MOC/00-Home.md"
+      "to": "moc-configuration-and-wiring",
+      "resolved": "moc/moc-configuration-and-wiring.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "moc-literature-index",
+      "resolved": "moc/moc-literature-index.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "moc-oop-design-patterns",
+      "resolved": "moc/moc-oop-design-patterns.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "moc-sim-performance",
+      "resolved": "moc/moc-sim-performance.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "moc-swe-and-unit-testing",
+      "resolved": "moc/moc-swe-and-unit-testing.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "moc-uvc-and-vip-integration",
+      "resolved": "moc/moc-uvc-and-vip-integration.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "pb-choose-reset-strategy",
+      "resolved": "playbooks/pb-choose-reset-strategy.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "pb-diagnose-sim-bottleneck",
+      "resolved": "playbooks/pb-diagnose-sim-bottleneck.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "pb-dual-simulator-verification",
+      "resolved": "playbooks/pb-dual-simulator-verification.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "pb-uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/pb-uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "moc-home",
+      "rel": "links_to",
+      "to": "pb-wrap-third-party-vip",
+      "resolved": "playbooks/pb-wrap-third-party-vip.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "dv-patterns-ai-and-standards",
-      "resolved": "sources/literature/dv-patterns-ai-and-standards.md"
+      "to": "lit-ai-and-standards",
+      "resolved": "sources/literature/lit-ai-and-standards.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "dv-patterns-checkers-sva",
-      "resolved": "sources/literature/dv-patterns-checkers-sva.md"
+      "to": "lit-checkers-sva",
+      "resolved": "sources/literature/lit-checkers-sva.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "dv-patterns-lit-practitioner",
-      "resolved": "sources/literature/dv-patterns-lit-practitioner.md"
+      "to": "lit-methodology-evolution",
+      "resolved": "sources/literature/lit-methodology-evolution.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "dv-patterns-methodology-evolution",
-      "resolved": "sources/literature/dv-patterns-methodology-evolution.md"
+      "to": "lit-practitioner",
+      "resolved": "sources/literature/lit-practitioner.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "dv-patterns-se-analogues",
-      "resolved": "sources/literature/dv-patterns-se-analogues.md"
+      "to": "lit-research-gaps",
+      "resolved": "sources/literature/lit-research-gaps.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "dv-patterns-vip-practices",
-      "resolved": "sources/literature/dv-patterns-vip-practices.md"
+      "to": "lit-se-analogues",
+      "resolved": "sources/literature/lit-se-analogues.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "gaps",
-      "resolved": "sources/literature/gaps.md"
+      "to": "lit-vip-practices",
+      "resolved": "sources/literature/lit-vip-practices.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "siemens-verification-horizons-dvcon",
-      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+      "to": "moc-home",
+      "resolved": "moc/moc-home.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "std_clk_rst_proposal",
-      "resolved": "sources/proposals/std_clk_rst_proposal.md"
+      "to": "prop-std-clk-rst",
+      "resolved": "sources/proposals/prop-std-clk-rst.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "sunburst-paradigm-works",
-      "resolved": "sources/venues/sunburst-paradigm-works.md"
+      "to": "venue-siemens-verification-horizons",
+      "resolved": "sources/venues/venue-siemens-verification-horizons.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "sv-oop-and-svunit",
-      "resolved": "sources/venues/sv-oop-and-svunit.md"
+      "to": "venue-sunburst-paradigm",
+      "resolved": "sources/venues/venue-sunburst-paradigm.md"
     },
     {
       "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "verilab-dvcon",
-      "resolved": "sources/venues/verilab-dvcon.md"
+      "to": "venue-sv-oop-svunit",
+      "resolved": "sources/venues/venue-sv-oop-svunit.md"
     },
     {
-      "from": "moc-oop-design-patterns",
+      "from": "moc-literature-index",
       "rel": "links_to",
-      "to": "00-Home",
-      "resolved": "MOC/00-Home.md"
-    },
-    {
-      "from": "moc-oop-design-patterns",
-      "rel": "links_to",
-      "to": "dv-patterns-se-analogues",
-      "resolved": "sources/literature/dv-patterns-se-analogues.md"
+      "to": "venue-verilab-dvcon",
+      "resolved": "sources/venues/venue-verilab-dvcon.md"
     },
     {
       "from": "moc-oop-design-patterns",
@@ -1341,62 +1357,26 @@
     {
       "from": "moc-oop-design-patterns",
       "rel": "links_to",
-      "to": "sunburst-paradigm-works",
-      "resolved": "sources/venues/sunburst-paradigm-works.md"
+      "to": "lit-se-analogues",
+      "resolved": "sources/literature/lit-se-analogues.md"
     },
     {
       "from": "moc-oop-design-patterns",
       "rel": "links_to",
-      "to": "sv-oop-and-svunit",
-      "resolved": "sources/venues/sv-oop-and-svunit.md"
+      "to": "moc-home",
+      "resolved": "moc/moc-home.md"
     },
     {
-      "from": "moc-swe-and-unit-testing",
+      "from": "moc-oop-design-patterns",
       "rel": "links_to",
-      "to": "00-Home",
-      "resolved": "MOC/00-Home.md"
+      "to": "venue-sunburst-paradigm",
+      "resolved": "sources/venues/venue-sunburst-paradigm.md"
     },
     {
-      "from": "moc-swe-and-unit-testing",
+      "from": "moc-oop-design-patterns",
       "rel": "links_to",
-      "to": "dv-patterns-checkers-sva",
-      "resolved": "sources/literature/dv-patterns-checkers-sva.md"
-    },
-    {
-      "from": "moc-swe-and-unit-testing",
-      "rel": "links_to",
-      "to": "seq-test-that-cannot-fail",
-      "resolved": "patterns/catalog/seq-test-that-cannot-fail.md"
-    },
-    {
-      "from": "moc-swe-and-unit-testing",
-      "rel": "links_to",
-      "to": "sv-oop-and-svunit",
-      "resolved": "sources/venues/sv-oop-and-svunit.md"
-    },
-    {
-      "from": "moc-swe-and-unit-testing",
-      "rel": "links_to",
-      "to": "uvc-4-tier-proof-checklist",
-      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
-    },
-    {
-      "from": "moc-swe-and-unit-testing",
-      "rel": "references_library",
-      "to": "dv_testkit",
-      "resolved": "libraries/dv_testkit"
-    },
-    {
-      "from": "moc-sim-performance",
-      "rel": "links_to",
-      "to": "00-Home",
-      "resolved": "MOC/00-Home.md"
-    },
-    {
-      "from": "moc-sim-performance",
-      "rel": "links_to",
-      "to": "diagnose-sim-bottleneck",
-      "resolved": "playbooks/diagnose-sim-bottleneck.md"
+      "to": "venue-sv-oop-svunit",
+      "resolved": "sources/venues/venue-sv-oop-svunit.md"
     },
     {
       "from": "moc-sim-performance",
@@ -1407,8 +1387,20 @@
     {
       "from": "moc-sim-performance",
       "rel": "links_to",
-      "to": "siemens-verification-horizons-dvcon",
-      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+      "to": "moc-home",
+      "resolved": "moc/moc-home.md"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "links_to",
+      "to": "pb-diagnose-sim-bottleneck",
+      "resolved": "playbooks/pb-diagnose-sim-bottleneck.md"
+    },
+    {
+      "from": "moc-sim-performance",
+      "rel": "links_to",
+      "to": "venue-siemens-verification-horizons",
+      "resolved": "sources/venues/venue-siemens-verification-horizons.md"
     },
     {
       "from": "moc-sim-performance",
@@ -1423,10 +1415,46 @@
       "resolved": "libraries/std_uvm_probe"
     },
     {
-      "from": "moc-uvc-and-vip-integration",
+      "from": "moc-swe-and-unit-testing",
       "rel": "links_to",
-      "to": "00-Home",
-      "resolved": "MOC/00-Home.md"
+      "to": "lit-checkers-sva",
+      "resolved": "sources/literature/lit-checkers-sva.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "moc-home",
+      "resolved": "moc/moc-home.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "pb-dual-simulator-verification",
+      "resolved": "playbooks/pb-dual-simulator-verification.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "pb-uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/pb-uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "seq-test-that-cannot-fail",
+      "resolved": "patterns/catalog/seq-test-that-cannot-fail.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "links_to",
+      "to": "venue-sv-oop-svunit",
+      "resolved": "sources/venues/venue-sv-oop-svunit.md"
+    },
+    {
+      "from": "moc-swe-and-unit-testing",
+      "rel": "references_library",
+      "to": "dv_testkit",
+      "resolved": "libraries/dv_testkit"
     },
     {
       "from": "moc-uvc-and-vip-integration",
@@ -1479,14 +1507,32 @@
     {
       "from": "moc-uvc-and-vip-integration",
       "rel": "links_to",
-      "to": "choose-reset-strategy",
-      "resolved": "playbooks/choose-reset-strategy.md"
+      "to": "lit-vip-practices",
+      "resolved": "sources/literature/lit-vip-practices.md"
     },
     {
       "from": "moc-uvc-and-vip-integration",
       "rel": "links_to",
-      "to": "dv-patterns-vip-practices",
-      "resolved": "sources/literature/dv-patterns-vip-practices.md"
+      "to": "moc-home",
+      "resolved": "moc/moc-home.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "pb-choose-reset-strategy",
+      "resolved": "playbooks/pb-choose-reset-strategy.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "pb-wrap-third-party-vip",
+      "resolved": "playbooks/pb-wrap-third-party-vip.md"
+    },
+    {
+      "from": "moc-uvc-and-vip-integration",
+      "rel": "links_to",
+      "to": "prop-std-clk-rst",
+      "resolved": "sources/proposals/prop-std-clk-rst.md"
     },
     {
       "from": "moc-uvc-and-vip-integration",
@@ -1539,26 +1585,14 @@
     {
       "from": "moc-uvc-and-vip-integration",
       "rel": "links_to",
-      "to": "std_clk_rst_proposal",
-      "resolved": "sources/proposals/std_clk_rst_proposal.md"
+      "to": "venue-sunburst-paradigm",
+      "resolved": "sources/venues/venue-sunburst-paradigm.md"
     },
     {
       "from": "moc-uvc-and-vip-integration",
       "rel": "links_to",
-      "to": "sunburst-paradigm-works",
-      "resolved": "sources/venues/sunburst-paradigm-works.md"
-    },
-    {
-      "from": "moc-uvc-and-vip-integration",
-      "rel": "links_to",
-      "to": "verilab-dvcon",
-      "resolved": "sources/venues/verilab-dvcon.md"
-    },
-    {
-      "from": "moc-uvc-and-vip-integration",
-      "rel": "links_to",
-      "to": "wrap-third-party-vip",
-      "resolved": "playbooks/wrap-third-party-vip.md"
+      "to": "venue-verilab-dvcon",
+      "resolved": "sources/venues/venue-verilab-dvcon.md"
     },
     {
       "from": "moc-uvc-and-vip-integration",
@@ -1623,18 +1657,6 @@
     {
       "from": "src-venue-siemens-vh-dvcon",
       "rel": "links_to",
-      "to": "MOC-Literature-Index",
-      "resolved": "MOC/MOC-Literature-Index.md"
-    },
-    {
-      "from": "src-venue-siemens-vh-dvcon",
-      "rel": "links_to",
-      "to": "MOC-Sim-Performance",
-      "resolved": "MOC/MOC-Sim-Performance.md"
-    },
-    {
-      "from": "src-venue-siemens-vh-dvcon",
-      "rel": "links_to",
       "to": "cfg-abstract-bfm",
       "resolved": "patterns/catalog/cfg-abstract-bfm.md"
     },
@@ -1659,26 +1681,32 @@
     {
       "from": "src-venue-siemens-vh-dvcon",
       "rel": "links_to",
-      "to": "diagnose-sim-bottleneck",
-      "resolved": "playbooks/diagnose-sim-bottleneck.md"
+      "to": "moc-literature-index",
+      "resolved": "moc/moc-literature-index.md"
     },
     {
       "from": "src-venue-siemens-vh-dvcon",
       "rel": "links_to",
-      "to": "wrap-third-party-vip",
-      "resolved": "playbooks/wrap-third-party-vip.md"
+      "to": "moc-sim-performance",
+      "resolved": "moc/moc-sim-performance.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "pb-diagnose-sim-bottleneck",
+      "resolved": "playbooks/pb-diagnose-sim-bottleneck.md"
+    },
+    {
+      "from": "src-venue-siemens-vh-dvcon",
+      "rel": "links_to",
+      "to": "pb-wrap-third-party-vip",
+      "resolved": "playbooks/pb-wrap-third-party-vip.md"
     },
     {
       "from": "src-venue-siemens-vh-dvcon",
       "rel": "references_library",
       "to": "std_uvm",
       "resolved": "libraries/std_uvm"
-    },
-    {
-      "from": "src-venue-sunburst-paradigm",
-      "rel": "links_to",
-      "to": "MOC-Literature-Index",
-      "resolved": "MOC/MOC-Literature-Index.md"
     },
     {
       "from": "src-venue-sunburst-paradigm",
@@ -1713,6 +1741,18 @@
     {
       "from": "src-venue-sunburst-paradigm",
       "rel": "links_to",
+      "to": "moc-literature-index",
+      "resolved": "moc/moc-literature-index.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
+      "to": "pb-uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/pb-uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "src-venue-sunburst-paradigm",
+      "rel": "links_to",
       "to": "seq-layer-reach-through",
       "resolved": "patterns/catalog/seq-layer-reach-through.md"
     },
@@ -1730,39 +1770,9 @@
     },
     {
       "from": "src-venue-sunburst-paradigm",
-      "rel": "links_to",
-      "to": "uvc-4-tier-proof-checklist",
-      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
-    },
-    {
-      "from": "src-venue-sunburst-paradigm",
       "rel": "references_library",
       "to": "std_uvm",
       "resolved": "libraries/std_uvm"
-    },
-    {
-      "from": "src-venue-sv-oop-svunit",
-      "rel": "links_to",
-      "to": "MOC-Literature-Index",
-      "resolved": "MOC/MOC-Literature-Index.md"
-    },
-    {
-      "from": "src-venue-sv-oop-svunit",
-      "rel": "links_to",
-      "to": "MOC-OOP-Design-Patterns",
-      "resolved": "MOC/MOC-OOP-Design-Patterns.md"
-    },
-    {
-      "from": "src-venue-sv-oop-svunit",
-      "rel": "links_to",
-      "to": "MOC-SWE-and-Unit-Testing",
-      "resolved": "MOC/MOC-SWE-and-Unit-Testing.md"
-    },
-    {
-      "from": "src-venue-sv-oop-svunit",
-      "rel": "links_to",
-      "to": "dv-patterns-se-analogues",
-      "resolved": "sources/literature/dv-patterns-se-analogues.md"
     },
     {
       "from": "src-venue-sv-oop-svunit",
@@ -1791,32 +1801,44 @@
     {
       "from": "src-venue-sv-oop-svunit",
       "rel": "links_to",
+      "to": "lit-se-analogues",
+      "resolved": "sources/literature/lit-se-analogues.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "moc-literature-index",
+      "resolved": "moc/moc-literature-index.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "moc-oop-design-patterns",
+      "resolved": "moc/moc-oop-design-patterns.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "moc-swe-and-unit-testing",
+      "resolved": "moc/moc-swe-and-unit-testing.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
+      "to": "pb-uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/pb-uvc-4-tier-proof-checklist.md"
+    },
+    {
+      "from": "src-venue-sv-oop-svunit",
+      "rel": "links_to",
       "to": "seq-stimulus-builder",
       "resolved": "patterns/catalog/seq-stimulus-builder.md"
     },
     {
       "from": "src-venue-sv-oop-svunit",
       "rel": "links_to",
-      "to": "uvc-4-tier-proof-checklist",
-      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
-    },
-    {
-      "from": "src-venue-sv-oop-svunit",
-      "rel": "links_to",
-      "to": "verilab-dvcon",
-      "resolved": "sources/venues/verilab-dvcon.md"
-    },
-    {
-      "from": "src-venue-verilab-dvcon",
-      "rel": "links_to",
-      "to": "MOC-Literature-Index",
-      "resolved": "MOC/MOC-Literature-Index.md"
-    },
-    {
-      "from": "src-venue-verilab-dvcon",
-      "rel": "links_to",
-      "to": "MOC-UVC-and-VIP-Integration",
-      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
+      "to": "venue-verilab-dvcon",
+      "resolved": "sources/venues/venue-verilab-dvcon.md"
     },
     {
       "from": "src-venue-verilab-dvcon",
@@ -1839,18 +1861,6 @@
     {
       "from": "src-venue-verilab-dvcon",
       "rel": "links_to",
-      "to": "choose-reset-strategy",
-      "resolved": "playbooks/choose-reset-strategy.md"
-    },
-    {
-      "from": "src-venue-verilab-dvcon",
-      "rel": "links_to",
-      "to": "dv-patterns-checkers-sva",
-      "resolved": "sources/literature/dv-patterns-checkers-sva.md"
-    },
-    {
-      "from": "src-venue-verilab-dvcon",
-      "rel": "links_to",
       "to": "fnd-compose-over-inherit",
       "resolved": "patterns/catalog/fnd-compose-over-inherit.md"
     },
@@ -1869,8 +1879,32 @@
     {
       "from": "src-venue-verilab-dvcon",
       "rel": "links_to",
-      "to": "wrap-third-party-vip",
-      "resolved": "playbooks/wrap-third-party-vip.md"
+      "to": "lit-checkers-sva",
+      "resolved": "sources/literature/lit-checkers-sva.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "moc-literature-index",
+      "resolved": "moc/moc-literature-index.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "moc-uvc-and-vip-integration",
+      "resolved": "moc/moc-uvc-and-vip-integration.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "pb-choose-reset-strategy",
+      "resolved": "playbooks/pb-choose-reset-strategy.md"
+    },
+    {
+      "from": "src-venue-verilab-dvcon",
+      "rel": "links_to",
+      "to": "pb-wrap-third-party-vip",
+      "resolved": "playbooks/pb-wrap-third-party-vip.md"
     },
     {
       "from": "src-venue-verilab-dvcon",
@@ -2103,32 +2137,26 @@
     {
       "from": "pb-choose-reset-strategy",
       "rel": "links_to",
-      "to": "MOC-UVC-and-VIP-Integration",
-      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
+      "to": "moc-uvc-and-vip-integration",
+      "resolved": "moc/moc-uvc-and-vip-integration.md"
     },
     {
       "from": "pb-choose-reset-strategy",
       "rel": "links_to",
-      "to": "std_clk_rst_proposal",
-      "resolved": "sources/proposals/std_clk_rst_proposal.md"
+      "to": "pb-uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/pb-uvc-4-tier-proof-checklist.md"
     },
     {
       "from": "pb-choose-reset-strategy",
       "rel": "links_to",
-      "to": "uvc-4-tier-proof-checklist",
-      "resolved": "playbooks/uvc-4-tier-proof-checklist.md"
+      "to": "pb-wrap-third-party-vip",
+      "resolved": "playbooks/pb-wrap-third-party-vip.md"
     },
     {
       "from": "pb-choose-reset-strategy",
       "rel": "links_to",
-      "to": "wrap-third-party-vip",
-      "resolved": "playbooks/wrap-third-party-vip.md"
-    },
-    {
-      "from": "pb-diagnose-sim-bottleneck",
-      "rel": "links_to",
-      "to": "MOC-Sim-Performance",
-      "resolved": "MOC/MOC-Sim-Performance.md"
+      "to": "prop-std-clk-rst",
+      "resolved": "sources/proposals/prop-std-clk-rst.md"
     },
     {
       "from": "pb-diagnose-sim-bottleneck",
@@ -2145,8 +2173,14 @@
     {
       "from": "pb-diagnose-sim-bottleneck",
       "rel": "links_to",
-      "to": "siemens-verification-horizons-dvcon",
-      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+      "to": "moc-sim-performance",
+      "resolved": "moc/moc-sim-performance.md"
+    },
+    {
+      "from": "pb-diagnose-sim-bottleneck",
+      "rel": "links_to",
+      "to": "venue-siemens-verification-horizons",
+      "resolved": "sources/venues/venue-siemens-verification-horizons.md"
     },
     {
       "from": "pb-diagnose-sim-bottleneck",
@@ -2167,10 +2201,22 @@
       "resolved": "libraries/std_uvm_probe"
     },
     {
-      "from": "pb-uvc-4-tier-proof-checklist",
+      "from": "pb-dual-simulator-verification",
       "rel": "links_to",
-      "to": "MOC-SWE-and-Unit-Testing",
-      "resolved": "MOC/MOC-SWE-and-Unit-Testing.md"
+      "to": "moc-home",
+      "resolved": "moc/moc-home.md"
+    },
+    {
+      "from": "pb-dual-simulator-verification",
+      "rel": "links_to",
+      "to": "moc-swe-and-unit-testing",
+      "resolved": "moc/moc-swe-and-unit-testing.md"
+    },
+    {
+      "from": "pb-dual-simulator-verification",
+      "rel": "links_to",
+      "to": "pb-uvc-4-tier-proof-checklist",
+      "resolved": "playbooks/pb-uvc-4-tier-proof-checklist.md"
     },
     {
       "from": "pb-uvc-4-tier-proof-checklist",
@@ -2181,8 +2227,14 @@
     {
       "from": "pb-uvc-4-tier-proof-checklist",
       "rel": "links_to",
-      "to": "choose-reset-strategy",
-      "resolved": "playbooks/choose-reset-strategy.md"
+      "to": "moc-swe-and-unit-testing",
+      "resolved": "moc/moc-swe-and-unit-testing.md"
+    },
+    {
+      "from": "pb-uvc-4-tier-proof-checklist",
+      "rel": "links_to",
+      "to": "pb-choose-reset-strategy",
+      "resolved": "playbooks/pb-choose-reset-strategy.md"
     },
     {
       "from": "pb-uvc-4-tier-proof-checklist",
@@ -2199,12 +2251,6 @@
     {
       "from": "pb-wrap-third-party-vip",
       "rel": "links_to",
-      "to": "MOC-UVC-and-VIP-Integration",
-      "resolved": "MOC/MOC-UVC-and-VIP-Integration.md"
-    },
-    {
-      "from": "pb-wrap-third-party-vip",
-      "rel": "links_to",
       "to": "cfg-explicit-wiring",
       "resolved": "patterns/catalog/cfg-explicit-wiring.md"
     },
@@ -2217,32 +2263,38 @@
     {
       "from": "pb-wrap-third-party-vip",
       "rel": "links_to",
-      "to": "choose-reset-strategy",
-      "resolved": "playbooks/choose-reset-strategy.md"
-    },
-    {
-      "from": "pb-wrap-third-party-vip",
-      "rel": "links_to",
-      "to": "dv-patterns-vip-practices",
-      "resolved": "sources/literature/dv-patterns-vip-practices.md"
-    },
-    {
-      "from": "pb-wrap-third-party-vip",
-      "rel": "links_to",
       "to": "fnd-interface-class-role",
       "resolved": "patterns/catalog/fnd-interface-class-role.md"
     },
     {
       "from": "pb-wrap-third-party-vip",
       "rel": "links_to",
-      "to": "siemens-verification-horizons-dvcon",
-      "resolved": "sources/venues/siemens-verification-horizons-dvcon.md"
+      "to": "lit-vip-practices",
+      "resolved": "sources/literature/lit-vip-practices.md"
     },
     {
       "from": "pb-wrap-third-party-vip",
       "rel": "links_to",
-      "to": "verilab-dvcon",
-      "resolved": "sources/venues/verilab-dvcon.md"
+      "to": "moc-uvc-and-vip-integration",
+      "resolved": "moc/moc-uvc-and-vip-integration.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "pb-choose-reset-strategy",
+      "resolved": "playbooks/pb-choose-reset-strategy.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "venue-siemens-verification-horizons",
+      "resolved": "sources/venues/venue-siemens-verification-horizons.md"
+    },
+    {
+      "from": "pb-wrap-third-party-vip",
+      "rel": "links_to",
+      "to": "venue-verilab-dvcon",
+      "resolved": "sources/venues/venue-verilab-dvcon.md"
     }
   ]
 }

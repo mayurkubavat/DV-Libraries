@@ -28,7 +28,7 @@ def check_wikilinks() -> list[str]:
         stems.add(md.stem)
 
     errors: list[str] = []
-    check_dirs = [ROOT / "MOC", ROOT / "sources/venues", ROOT / "playbooks", ROOT / "templates"]
+    check_dirs = [ROOT / "moc", ROOT / "sources/venues", ROOT / "playbooks", ROOT / "templates"]
     for d in check_dirs:
         if not d.exists():
             continue
@@ -42,6 +42,11 @@ def check_wikilinks() -> list[str]:
     return errors
 
 
+NATURALDOCS_HDR_RE = re.compile(
+    r"(CLASS|Class|PACKAGE|Package|INTERFACE|Interface|Title|Section|FILE|File|MODULE|Module):"
+)
+
+
 def check_house_rules() -> list[str]:
     errors: list[str] = []
     scan_dirs = [ROOT / "libraries", ROOT / "patterns/examples"]
@@ -51,10 +56,16 @@ def check_house_rules() -> list[str]:
         for sv in sorted(list(d.rglob("*.sv")) + list(d.rglob("*.svh"))):
             if any(part in {"build", "obj_dir"} for part in sv.parts):
                 continue
-            code = strip_sv_comments(sv.read_text(encoding="utf-8", errors="ignore"))
+            raw = sv.read_text(encoding="utf-8", errors="ignore")
+            code = strip_sv_comments(raw)
+            rel = sv.relative_to(ROOT).as_posix()
             for m in FORBIDDEN_SV_RE.finditer(code):
-                rel = sv.relative_to(ROOT).as_posix()
                 errors.append(f"HOUSE_RULE_VIOLATION ({m.group(1)}): {rel}")
+            # Enforce UVM-style NaturalDocs top banner on all production SV/SVH, tests, and pattern after.sv
+            if sv.name != "before.sv" and "_smoke" not in sv.parts and "uvm_stub" not in sv.parts:
+                head = "\n".join(raw.splitlines()[:20])
+                if not NATURALDOCS_HDR_RE.search(head):
+                    errors.append(f"MISSING_NATURALDOCS_HEADER: {rel}")
     return errors
 
 

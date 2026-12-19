@@ -26,4 +26,4 @@ tags: [source]
 - Libraries:
 - Playbooks:
 
-Back to [[MOC-Literature-Index]].
+Back to [[moc-literature-index]].

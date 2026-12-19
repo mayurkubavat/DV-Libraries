@@ -9,6 +9,11 @@
 
 `include "uvm_macros.svh"
 
+//----------------------------------------------------------------------------
+// Module: rtl_irq_ctrl
+//
+// std_irq unit testbench module `rtl_irq_ctrl`.
+//----------------------------------------------------------------------------
 module rtl_irq_ctrl #(
   parameter int unsigned  N              = 32'd16,
   parameter logic [N-1:0] LEVEL_VEC_MASK = 16'hF000,
@@ -91,6 +96,11 @@ module rtl_irq_ctrl #(
   end
 endmodule : rtl_irq_ctrl
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_irq unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -409,6 +419,11 @@ module tb_top;
     end
   end
 
+  //----------------------------------------------------------------------------
+  // Class: irq_err_catcher
+  //
+  // std_irq unit testbench reference class `irq_err_catcher`.
+  //----------------------------------------------------------------------------
   class irq_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(irq_err_catcher)
 
@@ -416,10 +431,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `irq_err_catcher`.
     function new(string name = "irq_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -429,6 +450,11 @@ module tb_top;
     endfunction : catch
   endclass : irq_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: irq_item_sub
+  //
+  // std_irq unit testbench reference class `irq_item_sub`.
+  //----------------------------------------------------------------------------
   class irq_item_sub extends uvm_subscriber #(std_irq_item #(N_VEC));
     `uvm_component_utils(irq_item_sub)
 
@@ -437,10 +463,16 @@ module tb_top;
     int unsigned          clear_cnt  = 32'd0;
     int unsigned          race_cnt   = 32'd0;
 
+    // Function: new
+    //
+    // Constructs `irq_item_sub`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_irq_item #(N_VEC) t);
       std_irq_item #(N_VEC) cloned;
       cloned = std_irq_item#(N_VEC)::type_id::create("cloned");
@@ -455,6 +487,11 @@ module tb_top;
     endfunction : write
   endclass : irq_item_sub
 
+  //----------------------------------------------------------------------------
+  // Class: std_irq_test
+  //
+  // std_irq unit testbench reference class `std_irq_test`.
+  //----------------------------------------------------------------------------
   class std_irq_test extends uvm_test;
     `uvm_component_utils(std_irq_test)
 
@@ -466,16 +503,25 @@ module tb_top;
     irq_item_sub             lvl_sub;
     irq_err_catcher          catcher;
 
+    // Function: new
+    //
+    // Constructs `std_irq_test`.
     function new(string name = "std_irq_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_IRQ_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: cfg_mixed_modes
+    //
+    // Executes `cfg_mixed_modes`.
     function void cfg_mixed_modes(std_irq_ref #(N_VEC) r);
       r.set_all_src_modes(STD_IRQ_STICKY_W1C);
       for (int unsigned i = 32'd12; i < N_VEC; i++) begin
@@ -485,6 +531,9 @@ module tb_top;
       r.set_mask_active_high(1'b1);
     endfunction : cfg_mixed_modes
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
 
@@ -524,11 +573,17 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       lvl_mon.ap.connect(lvl_sub.analysis_export);
     endfunction : connect_phase
 
+    // Task: write_lvl_mask
+    //
+    // Executes `write_lvl_mask`.
     task write_lvl_mask(logic [15:0] mask_v);
       lvl_mask_wr_en   <= 1'b1;
       lvl_mask_wr_data <= mask_v;
@@ -538,6 +593,9 @@ module tb_top;
       @(posedge clk);
     endtask : write_lvl_mask
 
+    // Task: verify_sticky_level_w1s_mask_and_isr
+    //
+    // Executes `verify_sticky_level_w1s_mask_and_isr`.
     task verify_sticky_level_w1s_mask_and_isr();
       lvl_isr_en = 1'b1;
       msi_isr_en = 1'b1;
@@ -610,6 +668,9 @@ module tb_top;
                  "msi_mon must record 0 errors across MSI pulse traffic");
     endtask : verify_sticky_level_w1s_mask_and_isr
 
+    // Task: verify_same_cycle_w1c_races
+    //
+    // Executes `verify_same_cycle_w1c_races`.
     task verify_same_cycle_w1c_races();
       std_irq_item #(N_VEC) cmp_item;
 
@@ -699,6 +760,9 @@ module tb_top;
                  "Warm mid-test reset must increment lvl_mon reset_count to 2");
     endtask : verify_same_cycle_w1c_races
 
+    // Task: verify_negative_fault_injections
+    //
+    // Executes `verify_negative_fault_injections`.
     task verify_negative_fault_injections();
       // -----------------------------------------------------------------------
       // 1) Classic RTL W1C race bug -> STD_IRQ_RACE_LOST
@@ -828,6 +892,9 @@ module tb_top;
       flt_mon.set_enabled(1'b0);
     endtask : verify_negative_fault_injections
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_irq verification");
       rst_n          <= 1'b0;
@@ -844,6 +911,9 @@ module tb_top;
       phase.drop_objection(this, "std_irq verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

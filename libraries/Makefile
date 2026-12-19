@@ -4,7 +4,8 @@ STD_LIBS := std_uvm_config std_uvm std_uvm_probe \
             std_rv std_credit std_arb std_tag \
             std_fifo std_mem std_cdc std_ecc std_irq
 
-UVMCHECK ?= $(if $(wildcard $(HOME)/Tools/bin/uvmcheck-slang),$(HOME)/Tools/bin/uvmcheck-slang,$(if $(shell command -v svlang 2>/dev/null),svlang lint,$(HOME)/Tools/bin/uvmcheck))
+SVLANG_CONFIG := $(abspath ../.svlang-lint/config.py)
+UVMCHECK      ?= svlang lint --config $(SVLANG_CONFIG) --no-frames
 export UVMCHECK
 
 all: docs lint test
@@ -14,12 +15,16 @@ docs:
 	  echo "=== [docs] $$dir ==="; \
 	  $(MAKE) -C $$dir docs || exit 1; \
 	done
+	@echo "=== [docs] dv_testkit ==="
+	python3 dv_testkit/tools/dv_docs.py --src dv_testkit/sv/dv_vec_pkg.sv --contract dv_testkit/sv/dv_vec_pkg.sv --out dv_testkit/build/docs.md
 
 lint:
 	@for dir in $(STD_LIBS) std_perf; do \
 	  echo "=== [lint] $$dir ==="; \
 	  $(MAKE) -C $$dir lint || exit 1; \
 	done
+	@echo "=== [lint] dv_testkit ==="
+	$(UVMCHECK) dv_testkit/sv/dv_vec_pkg.sv
 
 test:
 	@for dir in $(STD_LIBS); do \

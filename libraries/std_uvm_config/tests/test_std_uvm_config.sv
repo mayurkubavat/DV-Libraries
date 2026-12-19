@@ -1,3 +1,11 @@
+//------------------------------------------------------------------------------
+//
+// FILE: test_std_uvm_config.sv
+//
+// std_uvm_config unit testbench — Standalone verification harness for <std_uvm_config>.
+//
+//------------------------------------------------------------------------------
+
 package std_cfg_test_pkg;
 
   timeunit 1ns;
@@ -14,6 +22,11 @@ package std_cfg_test_pkg;
     WRAP  = 2'd2
   } burst_e;
 
+  //----------------------------------------------------------------------------
+  // Class: axi_sub_cfg
+  //
+  // std_uvm_config unit testbench reference class `axi_sub_cfg`.
+  //----------------------------------------------------------------------------
   class axi_sub_cfg extends uvm_object;
     int unsigned credits = 16;
 
@@ -21,11 +34,19 @@ package std_cfg_test_pkg;
       `uvm_field_int(credits, UVM_DEFAULT)
     `uvm_object_utils_end
 
+    // Function: new
+    //
+    // Constructs `axi_sub_cfg`.
     function new(string name = "sub_cfg");
       super.new(name);
     endfunction : new
   endclass : axi_sub_cfg
 
+  //----------------------------------------------------------------------------
+  // Class: axi_cfg
+  //
+  // std_uvm_config unit testbench reference class `axi_cfg`.
+  //----------------------------------------------------------------------------
   class axi_cfg extends uvm_object;
     int unsigned    num_txn    = 10;
     bit [7:0]       max_len    = 8'd64;
@@ -49,21 +70,35 @@ package std_cfg_test_pkg;
       `uvm_field_object(sub_cfg, UVM_DEFAULT)
     `uvm_object_utils_end
 
+    // Function: new
+    //
+    // Constructs `axi_cfg`.
     function new(string name = "cfg");
       super.new(name);
       sub_cfg = axi_sub_cfg::type_id::create("sub_cfg");
     endfunction : new
   endclass : axi_cfg
 
+  //----------------------------------------------------------------------------
+  // Class: axi_env
+  //
+  // std_uvm_config unit testbench reference class `axi_env`.
+  //----------------------------------------------------------------------------
   class axi_env extends uvm_env;
     `uvm_component_utils(axi_env)
 
     axi_cfg cfg;
 
+    // Function: new
+    //
+    // Constructs `axi_env`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
       cfg = std_uvm_config_db#(axi_cfg)::get(this, "", "cfg");
@@ -76,16 +111,27 @@ package std_cfg_test_pkg;
     endfunction : build_phase
   endclass : axi_env
 
+  //----------------------------------------------------------------------------
+  // Class: std_uvm_config_pos_test
+  //
+  // std_uvm_config unit testbench reference class `std_uvm_config_pos_test`.
+  //----------------------------------------------------------------------------
   class std_uvm_config_pos_test extends uvm_test;
     `uvm_component_utils(std_uvm_config_pos_test)
 
     axi_env env;
     axi_cfg cfg;
 
+    // Function: new
+    //
+    // Constructs `std_uvm_config_pos_test`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       int unsigned     pa_num;
       longint          pa_off;
@@ -129,6 +175,9 @@ package std_cfg_test_pkg;
       env = axi_env::type_id::create("env", this);
     endfunction : build_phase
 
+    // Function: start_of_simulation_phase
+    //
+    // UVM `start_of_simulation_phase` hook.
     virtual function void start_of_simulation_phase(uvm_phase phase);
       axi_cfg opt_missing;
       super.start_of_simulation_phase(phase);
@@ -151,16 +200,27 @@ package std_cfg_test_pkg;
     endfunction : start_of_simulation_phase
   endclass : std_uvm_config_pos_test
 
+  //----------------------------------------------------------------------------
+  // Class: std_uvm_config_neg_test
+  //
+  // std_uvm_config unit testbench reference class `std_uvm_config_neg_test`.
+  //----------------------------------------------------------------------------
   class std_uvm_config_neg_test extends uvm_test;
     `uvm_component_utils(std_uvm_config_neg_test)
 
     axi_env env;
     axi_cfg cfg;
 
+    // Function: new
+    //
+    // Constructs `std_uvm_config_neg_test`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
       void'(std_uvm_plusarg::get_u32("NUM_TXN", 10, 1, 1000, "transaction count"));
@@ -171,6 +231,9 @@ package std_cfg_test_pkg;
       env = axi_env::type_id::create("env", this);
     endfunction : build_phase
 
+    // Function: start_of_simulation_phase
+    //
+    // UVM `start_of_simulation_phase` hook.
     virtual function void start_of_simulation_phase(uvm_phase phase);
       super.start_of_simulation_phase(phase);
       if (env.cfg.max_len != 8'd64) begin
@@ -189,6 +252,11 @@ package std_cfg_test_pkg;
 
 endpackage : std_cfg_test_pkg
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_uvm_config unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;

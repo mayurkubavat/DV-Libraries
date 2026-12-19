@@ -29,11 +29,11 @@ A verification component that has only been run against a passing RTL design is 
   - Duplicated tag or phantom completion
   - Single-bit data corruption / parity / CRC flip
   - Illegal out-of-order completion or credit overflow/underflow
-  - Mid-burst on-the-fly reset corner ([[choose-reset-strategy]])
+  - Mid-burst on-the-fly reset corner ([[pb-choose-reset-strategy]])
 
 ## Static & Contract Documentation Gates
 - [ ] `make docs` (`dv_docs.py`): 0 missing docstrings or `CONTRACT` clause gaps.
 - [ ] `make lint` (`svlang lint`): 0 lint errors.
 - [ ] `make vault` (`tools/check_vault.py`): 0 broken wikilinks, 0 `clocking` blocks, 0 `modport` declarations.
 
-Back to [[MOC-SWE-and-Unit-Testing]].
+Back to [[moc-swe-and-unit-testing]].

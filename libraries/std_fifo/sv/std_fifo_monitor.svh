@@ -60,7 +60,7 @@ class std_fifo_monitor #(
   typedef ref_t::step_res_t                step_res_t;
   typedef std_fifo_item #(T)               item_t;
 
-  vif_t                       vif;
+  virtual std_fifo_if #(T, DEPTH) vif;
   uvm_analysis_port #(item_t) ap;
 
   protected ref_t            m_ref;

@@ -8,6 +8,11 @@
 
 `include "uvm_macros.svh"
 
+//----------------------------------------------------------------------------
+// Module: rtl_fwft_fifo
+//
+// std_fifo unit testbench module `rtl_fwft_fifo`.
+//----------------------------------------------------------------------------
 module rtl_fwft_fifo #(
   parameter type         T         = logic [31:0],
   parameter int unsigned DEPTH     = 32'd8,
@@ -73,6 +78,11 @@ module rtl_fwft_fifo #(
   end
 endmodule : rtl_fwft_fifo
 
+//----------------------------------------------------------------------------
+// Module: rtl_reg_fifo
+//
+// std_fifo unit testbench module `rtl_reg_fifo`.
+//----------------------------------------------------------------------------
 module rtl_reg_fifo #(
   parameter type         T         = logic [31:0],
   parameter int unsigned DEPTH     = 32'd8,
@@ -139,6 +149,11 @@ module rtl_reg_fifo #(
   end
 endmodule : rtl_reg_fifo
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_fifo unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -299,6 +314,11 @@ module tb_top;
   assign u_flt_reg_if.almost_empty  = flt_reg_aempty;
   assign u_flt_reg_if.count         = flt_reg_count;
 
+  //----------------------------------------------------------------------------
+  // Class: fifo_err_catcher
+  //
+  // std_fifo unit testbench reference class `fifo_err_catcher`.
+  //----------------------------------------------------------------------------
   class fifo_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(fifo_err_catcher)
 
@@ -306,10 +326,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `fifo_err_catcher`.
     function new(string name = "fifo_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -319,15 +345,26 @@ module tb_top;
     endfunction : catch
   endclass : fifo_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: fifo_item_sub
+  //
+  // std_fifo unit testbench reference class `fifo_item_sub`.
+  //----------------------------------------------------------------------------
   class fifo_item_sub extends uvm_subscriber #(std_fifo_item #(logic [31:0]));
     `uvm_component_utils(fifo_item_sub)
 
     std_fifo_item #(logic [31:0]) items[$];
 
+    // Function: new
+    //
+    // Constructs `fifo_item_sub`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_fifo_item #(logic [31:0]) t);
       std_fifo_item #(logic [31:0]) cloned;
       cloned = std_fifo_item#(logic [31:0])::type_id::create("cloned");
@@ -336,6 +373,11 @@ module tb_top;
     endfunction : write
   endclass : fifo_item_sub
 
+  //----------------------------------------------------------------------------
+  // Class: std_fifo_test
+  //
+  // std_fifo unit testbench reference class `std_fifo_test`.
+  //----------------------------------------------------------------------------
   class std_fifo_test extends uvm_test;
     `uvm_component_utils(std_fifo_test)
 
@@ -349,16 +391,25 @@ module tb_top;
     fifo_item_sub    reg_sub;
     fifo_err_catcher catcher;
 
+    // Function: new
+    //
+    // Constructs `std_fifo_test`.
     function new(string name = "std_fifo_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_FIFO_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
 
@@ -407,12 +458,18 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       fwft_mon.ap.connect(fwft_sub.analysis_export);
       reg_mon.ap.connect(reg_sub.analysis_export);
     endfunction : connect_phase
 
+    // Task: verify_fill_full_push_pop_and_drain
+    //
+    // Executes `verify_fill_full_push_pop_and_drain`.
     task verify_fill_full_push_pop_and_drain();
       std_fifo_item #(logic [31:0]) cmp_item;
 
@@ -473,6 +530,9 @@ module tb_top;
                  "std_fifo_item convert2string must produce non-empty string");
     endtask : verify_fill_full_push_pop_and_drain
 
+    // Task: verify_empty_bypass_and_wrap
+    //
+    // Executes `verify_empty_bypass_and_wrap`.
     task verify_empty_bypass_and_wrap();
       std_fifo_stat_t fwft_st;
       std_fifo_stat_t reg_st;
@@ -536,6 +596,9 @@ module tb_top;
                  "Registered FIFO must record 8 simultaneous push+pop hits while full");
     endtask : verify_empty_bypass_and_wrap
 
+    // Task: verify_warm_reset_and_recovery
+    //
+    // Executes `verify_warm_reset_and_recovery`.
     task verify_warm_reset_and_recovery();
       for (int unsigned i = 32'd0; i < 32'd4; i++) begin
         fwft_push  <= 1'b1;
@@ -589,6 +652,9 @@ module tb_top;
                  "Registered monitor must have 0 errors after post-reset recovery");
     endtask : verify_warm_reset_and_recovery
 
+    // Task: verify_negative_faults
+    //
+    // Executes `verify_negative_faults`.
     task verify_negative_faults();
       flt_fwft_mon.set_enabled(1'b1);
       flt_reg_mon.set_enabled(1'b1);
@@ -678,6 +744,9 @@ module tb_top;
       catcher.caught_cnt = 0;
     endtask : verify_negative_faults
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_fifo verification");
       rst_n <= 1'b0;
@@ -693,6 +762,9 @@ module tb_top;
       phase.drop_objection(this, "std_fifo verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

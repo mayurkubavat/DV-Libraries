@@ -4,6 +4,11 @@
 // Description: UVM verification suite for std_credit_pkg and std_credit_if.
 //------------------------------------------------------------------------------
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_credit unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -41,6 +46,11 @@ module tb_top;
     .init_done      (1'b1)
   );
 
+  //----------------------------------------------------------------------------
+  // Class: expected_crd_err_catcher
+  //
+  // std_credit unit testbench reference class `expected_crd_err_catcher`.
+  //----------------------------------------------------------------------------
   class expected_crd_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(expected_crd_err_catcher)
 
@@ -48,10 +58,16 @@ module tb_top;
     string expect_sub = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `expected_crd_err_catcher`.
     function new(string name = "expected_crd_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == "STD_CREDIT")) begin
         string m;
@@ -65,6 +81,11 @@ module tb_top;
     endfunction : catch
   endclass : expected_crd_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: std_credit_uvm_test
+  //
+  // std_credit unit testbench reference class `std_credit_uvm_test`.
+  //----------------------------------------------------------------------------
   class std_credit_uvm_test extends uvm_test;
     `uvm_component_utils(std_credit_uvm_test)
 
@@ -74,10 +95,16 @@ module tb_top;
     std_credit_vc_pool       vc_pool;
     expected_crd_err_catcher err_catcher;
 
+    // Function: new
+    //
+    // Constructs `std_credit_uvm_test`.
     function new(string name = "std_credit_uvm_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       int unsigned vc_ded[];
       super.build_phase(phase);
@@ -104,12 +131,18 @@ module tb_top;
       uvm_report_cb::add(null, err_catcher);
     endfunction : build_phase
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_CREDIT_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: verify_single_pool_negative
+    //
+    // Executes `verify_single_pool_negative`.
     function void verify_single_pool_negative();
       std_credit_pool neg_p;
       neg_p = std_credit_pool::type_id::create("neg_p");
@@ -158,6 +191,9 @@ module tb_top;
       err_catcher.arm = 1'b0;
     endfunction : verify_single_pool_negative
 
+    // Function: verify_active_pools_and_vc
+    //
+    // Executes `verify_active_pools_and_vc`.
     function void verify_active_pools_and_vc();
       check_cond(dyn_pool.state() == STD_CRD_ADVERTISING,
                  "dyn_pool must start in STD_CRD_ADVERTISING");
@@ -214,6 +250,9 @@ module tb_top;
                  "VC0 and shared pool must be completely restored for clean check_phase");
     endfunction : verify_active_pools_and_vc
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_credit_uvm_test stimulus");
       verify_single_pool_negative();
@@ -249,6 +288,9 @@ module tb_top;
       phase.drop_objection(this, "std_credit_uvm_test complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_coreservice_t cs;
       uvm_report_server srv;

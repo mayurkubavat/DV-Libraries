@@ -1,3 +1,11 @@
+//------------------------------------------------------------------------------
+//
+// FILE: toy_top.sv
+//
+// dv_testkit unit testbench — Standalone verification harness for <dv_testkit>.
+//
+//------------------------------------------------------------------------------
+
 // toy_top.sv - the toy library of tests/toy/toy_lib.h, on the SV runner.
 //   Vtoy_top +VEC=<file.vec> +OUT=<results.txt>
 module toy_top;
@@ -8,6 +16,9 @@ module toy_top;
     longint sum[string], count[string], last_t[string];
     string  pending[$];
 
+    // Function: op
+    //
+    // Executes `op`.
     virtual function bit op(dv_vec_line l, output real ret, output bit has_ret);
       string o = l.op(), n = l.arg(1);
       has_ret = 0;
@@ -34,6 +45,9 @@ module toy_top;
       return 1;
     endfunction
 
+    // Function: stat
+    //
+    // Executes `stat`.
     virtual function bit stat(string obj, string st, output real v);
       v = 0;
       if (!sum.exists(obj)) return 0;
@@ -47,8 +61,14 @@ module toy_top;
       return 1;
     endfunction
 
+    // Function: kind
+    //
+    // Executes `kind`.
     virtual function string kind(string obj); return sum.exists(obj) ? "acc" : "-"; endfunction
 
+    // Function: collect_errors
+    //
+    // Executes `collect_errors`.
     virtual function void collect_errors();
       foreach (pending[i]) errors.push_back(pending[i]);
       pending.delete();

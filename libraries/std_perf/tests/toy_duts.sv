@@ -1,7 +1,20 @@
 //------------------------------------------------------------------------------
+//
+// FILE: toy_duts.sv
+//
+// std_perf unit testbench — Standalone verification harness for <std_perf>.
+//
+//------------------------------------------------------------------------------
+
+//------------------------------------------------------------------------------
 // Toy RTL designs for std_perf self-tests: synchronous FIFO and N-way arbiter.
 //------------------------------------------------------------------------------
 
+//----------------------------------------------------------------------------
+// Module: toy_fifo
+//
+// std_perf unit testbench module `toy_fifo`.
+//----------------------------------------------------------------------------
 module toy_fifo #(
   parameter int W     = 8,
   parameter int DEPTH = 8,
@@ -46,6 +59,11 @@ module toy_fifo #(
   end
 endmodule : toy_fifo
 
+//----------------------------------------------------------------------------
+// Module: toy_arb
+//
+// std_perf unit testbench module `toy_arb`.
+//----------------------------------------------------------------------------
 module toy_arb #(
   parameter int N  = 4,
   parameter bit RR = 1

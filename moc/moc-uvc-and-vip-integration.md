@@ -35,10 +35,10 @@ End-to-end architecture for reusable Verification Components (UVCs), layered seq
 
 ## Playbooks & Proposals
 
-- [[wrap-third-party-vip]] — Anti-Corruption Wrapper, TLM Adapter, Canary Upgrade Suite, Errata Registry
-- [[choose-reset-strategy]] — Portable on-the-fly reset handling for UVCs and wrapped VIPs
-- [[std_clk_rst_proposal]] — Clock/reset library design proposal
-- Literature: [[dv-patterns-vip-practices]], [[sunburst-paradigm-works]], [[verilab-dvcon]]
+- [[pb-wrap-third-party-vip]] — Anti-Corruption Wrapper, TLM Adapter, Canary Upgrade Suite, Errata Registry
+- [[pb-choose-reset-strategy]] — Portable on-the-fly reset handling for UVCs and wrapped VIPs
+- [[prop-std-clk-rst]] — Clock/reset library design proposal
+- Literature: [[lit-vip-practices]], [[venue-sunburst-paradigm]], [[venue-verilab-dvcon]]
 - Chapters: [07-agents.md](../patterns/paper/07-agents.md), [08-sequences.md](../patterns/paper/08-sequences.md)
 
-Back to [[00-Home]].
+Back to [[moc-home]].

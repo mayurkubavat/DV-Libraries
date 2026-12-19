@@ -18,6 +18,11 @@ package std_rv_test_types_pkg;
   } rv_pkt_t;
 endpackage : std_rv_test_types_pkg
 
+//----------------------------------------------------------------------------
+// Module: rv_skid_stage
+//
+// std_rv unit testbench module `rv_skid_stage`.
+//----------------------------------------------------------------------------
 module rv_skid_stage #(
   type T = logic [31:0]
 ) (
@@ -81,6 +86,11 @@ module rv_skid_stage #(
   end
 endmodule : rv_skid_stage
 
+//----------------------------------------------------------------------------
+// Module: rv_skid_pipe_2stage
+//
+// std_rv unit testbench module `rv_skid_pipe_2stage`.
+//----------------------------------------------------------------------------
 module rv_skid_pipe_2stage #(
   type T = logic [31:0]
 ) (
@@ -126,6 +136,11 @@ module rv_skid_pipe_2stage #(
   );
 endmodule : rv_skid_pipe_2stage
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_rv unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -161,6 +176,11 @@ module tb_top;
     .out_data  (dst_if.data)
   );
 
+  //----------------------------------------------------------------------------
+  // Class: rv_err_catcher
+  //
+  // std_rv unit testbench reference class `rv_err_catcher`.
+  //----------------------------------------------------------------------------
   class rv_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(rv_err_catcher)
 
@@ -168,10 +188,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `rv_err_catcher`.
     function new(string name = "rv_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -181,15 +207,26 @@ module tb_top;
     endfunction : catch
   endclass : rv_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: rv_stream_collector
+  //
+  // std_rv unit testbench reference class `rv_stream_collector`.
+  //----------------------------------------------------------------------------
   class rv_stream_collector extends uvm_subscriber #(std_rv_item #(rv_pkt_t));
     `uvm_component_utils(rv_stream_collector)
 
     std_rv_item #(rv_pkt_t) items[$];
 
+    // Function: new
+    //
+    // Constructs `rv_stream_collector`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_rv_item #(rv_pkt_t) t);
       std_rv_item #(rv_pkt_t) copy_h;
       copy_h = std_rv_item#(rv_pkt_t)::type_id::create("copy_h");
@@ -197,11 +234,19 @@ module tb_top;
       items.push_back(copy_h);
     endfunction : write
 
+    // Function: clear
+    //
+    // Executes `clear`.
     function void clear();
       items.delete();
     endfunction : clear
   endclass : rv_stream_collector
 
+  //----------------------------------------------------------------------------
+  // Class: rv_burst_seq
+  //
+  // std_rv unit testbench reference class `rv_burst_seq`.
+  //----------------------------------------------------------------------------
   class rv_burst_seq extends uvm_sequence #(std_rv_item #(rv_pkt_t));
     `uvm_object_utils(rv_burst_seq)
 
@@ -210,10 +255,16 @@ module tb_top;
     int unsigned explicit_every  = 32'd0;
     int unsigned explicit_bubble = 32'd0;
 
+    // Function: new
+    //
+    // Constructs `rv_burst_seq`.
     function new(string name = "rv_burst_seq");
       super.new(name);
     endfunction : new
 
+    // Task: body
+    //
+    // Executes `body`.
     virtual task body();
       for (int unsigned i = 0; i < num_beats; i++) begin
         std_rv_item #(rv_pkt_t) req_it;
@@ -233,6 +284,11 @@ module tb_top;
     endtask : body
   endclass : rv_burst_seq
 
+  //----------------------------------------------------------------------------
+  // Class: std_rv_test
+  //
+  // std_rv unit testbench reference class `std_rv_test`.
+  //----------------------------------------------------------------------------
   class std_rv_test extends uvm_test;
     `uvm_component_utils(std_rv_test)
 
@@ -251,16 +307,25 @@ module tb_top;
     rv_stream_collector      m_dst_col;
     rv_err_catcher           m_catcher;
 
+    // Function: new
+    //
+    // Constructs `std_rv_test`.
     function new(string name = "std_rv_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_RV_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
 
@@ -294,6 +359,9 @@ module tb_top;
       uvm_report_cb::add(null, m_catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       m_src_agt.ap.connect(m_src_col.analysis_export);
@@ -301,6 +369,9 @@ module tb_top;
       m_dst_agt.ap.connect(m_dst_col.analysis_export);
     endfunction : connect_phase
 
+    // Function: verify_item_methods
+    //
+    // Executes `verify_item_methods`.
     function void verify_item_methods();
       std_rv_item #(rv_pkt_t) a;
       std_rv_item #(rv_pkt_t) b;
@@ -323,6 +394,9 @@ module tb_top;
       check_cond(m_src_cfg.convert2string().len() > 0, "cfg convert2string must be non-empty");
     endfunction : verify_item_methods
 
+    // Task: drain_pipeline
+    //
+    // Executes `drain_pipeline`.
     task drain_pipeline(int unsigned expected_beats, int unsigned timeout_cycles = 32'd200);
       int unsigned waited = 32'd0;
       while ((m_dst_col.items.size() < expected_beats) && (waited < timeout_cycles)) begin
@@ -347,6 +421,9 @@ module tb_top;
       end
     endtask : drain_pipeline
 
+    // Task: run_burst
+    //
+    // Executes `run_burst`.
     task run_burst(
       int unsigned num_beats,
       bit [7:0]    base_id,
@@ -362,6 +439,9 @@ module tb_top;
       seq.start(m_src_agt.get_sequencer());
     endtask : run_burst
 
+    // Task: verify_negative_checks
+    //
+    // Executes `verify_negative_checks`.
     task verify_negative_checks();
       rv_pkt_t pkt_a;
       rv_pkt_t pkt_b;
@@ -458,6 +538,9 @@ module tb_top;
       m_catcher.arm = 1'b0;
     endtask : verify_negative_checks
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       uvm_component hb_comps[$];
       int unsigned  post_rst_beats;
@@ -581,6 +664,9 @@ module tb_top;
       phase.drop_objection(this, "std_rv verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

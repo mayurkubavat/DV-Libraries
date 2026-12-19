@@ -13,7 +13,7 @@ Run a simulator CPU/memory profile first (`-simprofile` / `-profile` / Verilator
 
 1. **UVM BCL Hotspots**
    - *Symptom:* High time in `uvm_object::copy/compare/print/pack` or `__m_uvm_field_automation`.
-   - *Fix:* Remove `` `uvm_field_* `` macros from transactions; implement explicit `do_copy`, `do_compare`, and `convert2string` ([[siemens-verification-horizons-dvcon]]).
+   - *Fix:* Remove `` `uvm_field_* `` macros from transactions; implement explicit `do_copy`, `do_compare`, and `convert2string` ([[venue-siemens-verification-horizons]]).
    - *Symptom:* High time in `uvm_objection::raise_objection` / `drop_objection` or `uvm_pool` / `uvm_config_db`.
    - *Fix:* Hoist objections to test/phase level + heartbeat watchdog ([libraries/std_uvm](../libraries/std_uvm/README.md)); cache config handles in `build_phase` instead of calling `uvm_config_db::get()` during `run_phase` ([[cfg-service-locator]]).
    - *Symptom:* High string allocation (`$sformatf`) even at `UVM_LOW`.
@@ -30,4 +30,4 @@ Run a simulator CPU/memory profile first (`-simprofile` / `-profile` / Verilator
 5. **Telemetry & Regression Tracking**
    - Instrument bandwidth, latency, and wall-clock regressions using [libraries/std_perf](../libraries/std_perf/README.md) (`std_perf_trend.py` / `std_perf_diff.py`).
 
-Back to [[MOC-Sim-Performance]].
+Back to [[moc-sim-performance]].

@@ -14,4 +14,4 @@ tags: [playbook]
 ## Verification Gate
 
 ## Related References
-- Back to [[00-Home]].
+- Back to [[moc-home]].

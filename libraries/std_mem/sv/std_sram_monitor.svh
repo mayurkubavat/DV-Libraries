@@ -71,7 +71,7 @@ class std_sram_monitor #(
     bit                is_poison;
   } m_rd_pend_t;
 
-  vif_t                       vif;
+  virtual std_sram_if #(ADDR_W, DATA_W, STRB_W) vif;
   uvm_analysis_port #(item_t) ap;
 
   protected mem_model_t       m_mem;

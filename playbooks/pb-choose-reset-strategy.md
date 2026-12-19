@@ -28,7 +28,7 @@ Every reset-ready UVC must specify and unit-test all five behaviors:
 
 ## Related References
 
-- [[MOC-UVC-and-VIP-Integration]]
-- [[wrap-third-party-vip]]
-- [[std_clk_rst_proposal]]
-- [[uvc-4-tier-proof-checklist]]
+- [[moc-uvc-and-vip-integration]]
+- [[pb-wrap-third-party-vip]]
+- [[prop-std-clk-rst]]
+- [[pb-uvc-4-tier-proof-checklist]]

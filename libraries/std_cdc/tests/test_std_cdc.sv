@@ -10,6 +10,11 @@
 
 `include "uvm_macros.svh"
 
+//----------------------------------------------------------------------------
+// Module: rtl_bin2gray_tx
+//
+// std_cdc unit testbench module `rtl_bin2gray_tx`.
+//----------------------------------------------------------------------------
 module rtl_bin2gray_tx #(
   parameter int unsigned W = 32'd4
 ) (
@@ -36,6 +41,11 @@ module rtl_bin2gray_tx #(
   end
 endmodule : rtl_bin2gray_tx
 
+//----------------------------------------------------------------------------
+// Module: rtl_mcp_4phase
+//
+// std_cdc unit testbench module `rtl_mcp_4phase`.
+//----------------------------------------------------------------------------
 module rtl_mcp_4phase #(
   parameter int unsigned W = 32'd32
 ) (
@@ -112,6 +122,11 @@ module rtl_mcp_4phase #(
   end
 endmodule : rtl_mcp_4phase
 
+//----------------------------------------------------------------------------
+// Module: rtl_mcp_2phase
+//
+// std_cdc unit testbench module `rtl_mcp_2phase`.
+//----------------------------------------------------------------------------
 module rtl_mcp_2phase #(
   parameter int unsigned W = 32'd32
 ) (
@@ -186,6 +201,11 @@ module rtl_mcp_2phase #(
   end
 endmodule : rtl_mcp_2phase
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_cdc unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -362,6 +382,11 @@ module tb_top;
   assign u_flt_mcp_if.dst_load = flt_mcp_dst_load;
   assign u_flt_mcp_if.dst_data = flt_mcp_dst_data;
 
+  //----------------------------------------------------------------------------
+  // Class: cdc_err_catcher
+  //
+  // std_cdc unit testbench reference class `cdc_err_catcher`.
+  //----------------------------------------------------------------------------
   class cdc_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(cdc_err_catcher)
 
@@ -369,10 +394,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `cdc_err_catcher`.
     function new(string name = "cdc_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -382,15 +413,26 @@ module tb_top;
     endfunction : catch
   endclass : cdc_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: cdc_item_sub
+  //
+  // std_cdc unit testbench reference class `cdc_item_sub`.
+  //----------------------------------------------------------------------------
   class cdc_item_sub #(int unsigned W = 32'd32) extends uvm_subscriber #(std_cdc_item #(W));
     `uvm_component_param_utils(cdc_item_sub #(W))
 
     std_cdc_item #(W) items[$];
 
+    // Function: new
+    //
+    // Constructs `cdc_item_sub`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_cdc_item #(W) t);
       std_cdc_item #(W) cloned;
       cloned = std_cdc_item#(W)::type_id::create("cloned");
@@ -399,6 +441,11 @@ module tb_top;
     endfunction : write
   endclass : cdc_item_sub
 
+  //----------------------------------------------------------------------------
+  // Class: std_cdc_test
+  //
+  // std_cdc unit testbench reference class `std_cdc_test`.
+  //----------------------------------------------------------------------------
   class std_cdc_test extends uvm_test;
     `uvm_component_utils(std_cdc_test)
 
@@ -418,16 +465,25 @@ module tb_top;
 
     cdc_err_catcher                      catcher;
 
+    // Function: new
+    //
+    // Constructs `std_cdc_test`.
     function new(string name = "std_cdc_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_CDC_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: gray2bin4
+    //
+    // Executes `gray2bin4`.
     function automatic logic [3:0] gray2bin4(logic [3:0] g);
       logic [3:0] b;
       b[3] = g[3];
@@ -437,6 +493,9 @@ module tb_top;
       return b;
     endfunction : gray2bin4
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
 
@@ -481,6 +540,9 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       f2s_sync_mon.ap.connect(f2s_sync_sub.analysis_export);
@@ -489,6 +551,9 @@ module tb_top;
       mcp2_f2s_mon.ap.connect(mcp2_f2s_sub.analysis_export);
     endfunction : connect_phase
 
+    // Task: verify_gray_jitter_crossings
+    //
+    // Executes `verify_gray_jitter_crossings`.
     task verify_gray_jitter_crossings();
       logic [3:0] prev_dst_gray;
       logic [3:0] prev_dst_bin;
@@ -551,6 +616,9 @@ module tb_top;
       end
     endtask : verify_gray_jitter_crossings
 
+    // Task: verify_mcp_crossings
+    //
+    // Executes `verify_mcp_crossings`.
     task verify_mcp_crossings();
       std_cdc_item #(32'd32) cmp_item;
 
@@ -653,6 +721,9 @@ module tb_top;
                  "std_cdc_item convert2string must return non-empty diagnostics");
     endtask : verify_mcp_crossings
 
+    // Task: verify_warm_reset
+    //
+    // Executes `verify_warm_reset`.
     task verify_warm_reset();
       rst_n <= 1'b0;
       repeat (3) @(posedge clk_slow);
@@ -664,6 +735,9 @@ module tb_top;
                  "Warm mid-test reset must increment MCP monitor reset_count to 2");
     endtask : verify_warm_reset
 
+    // Task: verify_sync_faults
+    //
+    // Executes `verify_sync_faults`.
     task verify_sync_faults();
       longint unsigned dst_before;
 
@@ -739,6 +813,9 @@ module tb_top;
       @(posedge clk_fast);
     endtask : verify_sync_faults
 
+    // Task: reset_flt_mcp_pins
+    //
+    // Executes `reset_flt_mcp_pins`.
     task reset_flt_mcp_pins();
       flt_mcp_mon.set_enabled(1'b0);
       flt_mcp_src_req  <= 1'b0;
@@ -751,6 +828,9 @@ module tb_top;
       repeat (2) @(posedge clk_fast);
     endtask : reset_flt_mcp_pins
 
+    // Task: verify_mcp_faults
+    //
+    // Executes `verify_mcp_faults`.
     task verify_mcp_faults();
       // 1) STD_CDC_MCP_DATA_UNSTABLE: src_data mutates while in flight
       reset_flt_mcp_pins();
@@ -843,6 +923,9 @@ module tb_top;
       reset_flt_mcp_pins();
     endtask : verify_mcp_faults
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_cdc verification");
       rst_n <= 1'b0;
@@ -859,6 +942,9 @@ module tb_top;
       phase.drop_objection(this, "std_cdc verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

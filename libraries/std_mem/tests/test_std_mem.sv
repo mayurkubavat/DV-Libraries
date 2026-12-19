@@ -8,6 +8,11 @@
 
 `include "uvm_macros.svh"
 
+//----------------------------------------------------------------------------
+// Module: rtl_sram_1rw
+//
+// std_mem unit testbench module `rtl_sram_1rw`.
+//----------------------------------------------------------------------------
 module rtl_sram_1rw #(
   parameter int unsigned ADDR_W = 32'd8,
   parameter int unsigned DATA_W = 32'd64,
@@ -44,6 +49,11 @@ module rtl_sram_1rw #(
   end
 endmodule : rtl_sram_1rw
 
+//----------------------------------------------------------------------------
+// Module: rtl_sram_1r1w_pipe2
+//
+// std_mem unit testbench module `rtl_sram_1r1w_pipe2`.
+//----------------------------------------------------------------------------
 module rtl_sram_1r1w_pipe2 #(
   parameter int unsigned ADDR_W = 32'd8,
   parameter int unsigned DATA_W = 32'd64,
@@ -103,6 +113,11 @@ module rtl_sram_1r1w_pipe2 #(
   end
 endmodule : rtl_sram_1r1w_pipe2
 
+//----------------------------------------------------------------------------
+// Module: tb_top
+//
+// std_mem unit testbench module `tb_top`.
+//----------------------------------------------------------------------------
 module tb_top;
   timeunit 1ns;
   timeprecision 1ps;
@@ -215,6 +230,11 @@ module tb_top;
   assign u_flt_if.b_wstrb = flt_b_wstrb;
   assign u_flt_if.b_rdata = flt_b_rdata;
 
+  //----------------------------------------------------------------------------
+  // Class: mem_err_catcher
+  //
+  // std_mem unit testbench reference class `mem_err_catcher`.
+  //----------------------------------------------------------------------------
   class mem_err_catcher extends uvm_report_catcher;
     `uvm_object_utils(mem_err_catcher)
 
@@ -222,10 +242,16 @@ module tb_top;
     string expect_id  = "";
     int    caught_cnt = 0;
 
+    // Function: new
+    //
+    // Constructs `mem_err_catcher`.
     function new(string name = "mem_err_catcher");
       super.new(name);
     endfunction : new
 
+    // Function: catch
+    //
+    // Executes `catch`.
     virtual function action_e catch();
       if (arm && (get_severity() == UVM_ERROR) && (get_id() == expect_id)) begin
         caught_cnt++;
@@ -235,15 +261,26 @@ module tb_top;
     endfunction : catch
   endclass : mem_err_catcher
 
+  //----------------------------------------------------------------------------
+  // Class: mem_item_sub
+  //
+  // std_mem unit testbench reference class `mem_item_sub`.
+  //----------------------------------------------------------------------------
   class mem_item_sub extends uvm_subscriber #(std_mem_item #(AW, DW, SW));
     `uvm_component_utils(mem_item_sub)
 
     std_mem_item #(AW, DW, SW) items[$];
 
+    // Function: new
+    //
+    // Constructs `mem_item_sub`.
     function new(string name, uvm_component parent);
       super.new(name, parent);
     endfunction : new
 
+    // Function: write
+    //
+    // Executes `write`.
     virtual function void write(std_mem_item #(AW, DW, SW) t);
       std_mem_item #(AW, DW, SW) cloned;
       cloned = std_mem_item#(AW, DW, SW)::type_id::create("cloned");
@@ -252,6 +289,11 @@ module tb_top;
     endfunction : write
   endclass : mem_item_sub
 
+  //----------------------------------------------------------------------------
+  // Class: std_mem_test
+  //
+  // std_mem unit testbench reference class `std_mem_test`.
+  //----------------------------------------------------------------------------
   class std_mem_test extends uvm_test;
     `uvm_component_utils(std_mem_test)
 
@@ -261,16 +303,25 @@ module tb_top;
     mem_item_sub                   sub_1rw;
     mem_err_catcher                catcher;
 
+    // Function: new
+    //
+    // Constructs `std_mem_test`.
     function new(string name = "std_mem_test", uvm_component parent = null);
       super.new(name, parent);
     endfunction : new
 
+    // Function: check_cond
+    //
+    // Executes `check_cond`.
     function void check_cond(bit cond, string msg);
       if (!cond) begin
         `uvm_fatal("STD_MEM_TEST", msg)
       end
     endfunction : check_cond
 
+    // Function: build_phase
+    //
+    // UVM `build_phase` hook.
     virtual function void build_phase(uvm_phase phase);
       super.build_phase(phase);
       mon_1rw  = std_sram_monitor#(AW, DW, SW)::type_id::create("mon_1rw", this);
@@ -294,11 +345,17 @@ module tb_top;
       uvm_report_cb::add(null, catcher);
     endfunction : build_phase
 
+    // Function: connect_phase
+    //
+    // UVM `connect_phase` hook.
     virtual function void connect_phase(uvm_phase phase);
       super.connect_phase(phase);
       mon_1rw.ap.connect(sub_1rw.analysis_export);
     endfunction : connect_phase
 
+    // Function: verify_sparse_mem_model
+    //
+    // Executes `verify_sparse_mem_model`.
     function void verify_sparse_mem_model();
       std_mem_model #(DW, SW) mem_a;
       std_mem_model #(DW, SW) mem_b;
@@ -364,6 +421,9 @@ module tb_top;
                  "reset() must clear all allocated sparse words");
     endfunction : verify_sparse_mem_model
 
+    // Task: verify_rtl_1rw_sram
+    //
+    // Executes `verify_rtl_1rw_sram`.
     task verify_rtl_1rw_sram();
       std_sram_stat_t            st;
       std_mem_item #(AW, DW, SW) cmp_item;
@@ -418,6 +478,9 @@ module tb_top;
                  "std_mem_item convert2string must return non-empty diagnostic text");
     endtask : verify_rtl_1rw_sram
 
+    // Task: verify_rtl_1r1w_pipe2_and_reset
+    //
+    // Executes `verify_rtl_1r1w_pipe2_and_reset`.
     task verify_rtl_1r1w_pipe2_and_reset();
       std_sram_stat_t st;
 
@@ -470,6 +533,9 @@ module tb_top;
                  "Mid-pipeline reset must flush pending 2-cycle read with 0 errors");
     endtask : verify_rtl_1r1w_pipe2_and_reset
 
+    // Task: verify_2rw_read_first
+    //
+    // Executes `verify_2rw_read_first`.
     task verify_2rw_read_first();
       mon_flt.get_mem_model().reset();
       mon_flt.set_sram_type(STD_SRAM_2RW);
@@ -509,6 +575,9 @@ module tb_top;
       mon_flt.set_enabled(1'b0);
     endtask : verify_2rw_read_first
 
+    // Task: verify_negative_fault_checks
+    //
+    // Executes `verify_negative_fault_checks`.
     task verify_negative_fault_checks();
       mon_flt.get_mem_model().reset();
       mon_flt.set_sram_type(STD_SRAM_1RW);
@@ -628,6 +697,9 @@ module tb_top;
       mon_flt.set_enabled(1'b0);
     endtask : verify_negative_fault_checks
 
+    // Task: run_phase
+    //
+    // UVM `run_phase` hook.
     virtual task run_phase(uvm_phase phase);
       phase.raise_objection(this, "std_mem verification");
       rst_n <= 1'b0;
@@ -644,6 +716,9 @@ module tb_top;
       phase.drop_objection(this, "std_mem verification complete");
     endtask : run_phase
 
+    // Function: final_phase
+    //
+    // UVM `final_phase` hook.
     virtual function void final_phase(uvm_phase phase);
       uvm_report_server srv = uvm_report_server::get_server();
       super.final_phase(phase);

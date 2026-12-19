@@ -13,7 +13,7 @@ sources/      -> Immutable literature streams, venue digests, architecture propo
 patterns/     -> Atomic pattern & smell cards (YAML frontmatter) + before/after SV examples + BibTeX
 libraries/    -> Production reusable SV-2012/UVM/C11 packages (std_uvm_*, std_<domain>) + dv_testkit
 playbooks/    -> AI-executable decision trees (VIP wrapping, on-the-fly reset, perf triage, 4-tier proofs)
-MOC/          -> Obsidian Maps of Content (start at MOC/00-Home.md)
+moc/          -> Obsidian Maps of Content (start at moc/moc-home.md)
 graph.json    -> Machine-readable knowledge graph compiled by tools/build_graph_index.py
 ```
 
@@ -42,7 +42,7 @@ graph.json    -> Machine-readable knowledge graph compiled by tools/build_graph_
 
 ### Prerequisites
 - **Verilator** 5.052+ (`--timing --binary`), **Verible** (`verible-verilog-syntax`), **UVM 2020.3.1** (`~/Tools/uvm-core/src`), **`svlang`** linter, **Python 3.11+** (`pytest`, `pyyaml`)
-- **Obsidian** (optional): open this repository root directly as a vault and start at `MOC/00-Home.md`.
+- **Obsidian** (optional): open this repository root directly as a vault and start at `moc/moc-home.md`.
 
 ### Run Verification Suites
 ```bash

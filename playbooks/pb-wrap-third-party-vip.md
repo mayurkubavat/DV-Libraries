@@ -25,7 +25,7 @@ Never reference vendor VIP transaction classes, enums, config objects, or callba
    - Exposes a uniform project error-injection policy interface ([[fnd-interface-class-role]]) mapped to vendor callbacks or error knobs.
 3. **Clock, Reset & Power-Domain Boundary Shim:**
    - Keep pin-level harness connections using plain signals (`@(posedge vif.clk)` with `<=`; **no `clocking` blocks, no `modport`s**).
-   - Gate or quiesce vendor protocol checks cleanly across UPF power-down/isolation and mid-simulation reset transitions ([[choose-reset-strategy]]).
+   - Gate or quiesce vendor protocol checks cleanly across UPF power-down/isolation and mid-simulation reset transitions ([[pb-choose-reset-strategy]]).
 4. **Structured Message Normalization (`uvm_report_catcher` Errata Registry):**
    - Normalize noisy vendor severities into project failure signatures.
    - Any demoted vendor error for a known RTL or VIP erratum **must** carry a bug ID, owner, and expiry milestone; audit demotions in `report_phase`.
@@ -35,7 +35,7 @@ Never reference vendor VIP transaction classes, enums, config objects, or callba
 
 ## Related References
 
-- [[MOC-UVC-and-VIP-Integration]]
-- [[dv-patterns-vip-practices]]
-- [[verilab-dvcon]]
-- [[siemens-verification-horizons-dvcon]]
+- [[moc-uvc-and-vip-integration]]
+- [[lit-vip-practices]]
+- [[venue-verilab-dvcon]]
+- [[venue-siemens-verification-horizons]]

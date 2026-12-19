@@ -29,11 +29,7 @@ function automatic bit m_std_cfg_pack_int(
   bit                       is_neg,
   output std_uvm_config_rsrc_val_t out_val
 );
-  std_uvm_config_rsrc_val_t empty_val;
-  out_val               = empty_val;
-  out_val.kind          = STD_RSRC_INT;
-  out_val.ival          = ival;
-  out_val.is_signed_neg = is_neg;
+  out_val               = '{kind: STD_RSRC_INT, ival: ival, is_signed_neg: is_neg, sval: "", rval: 0.0};
   return 1'b1;
 endfunction : m_std_cfg_pack_int
 
@@ -104,8 +100,7 @@ function automatic bit m_std_cfg_read_string(
   output std_uvm_config_rsrc_val_t out_val
 );
   uvm_resource#(string) typed_rsrc;
-  std_uvm_config_rsrc_val_t    empty_val;
-  out_val = empty_val;
+  out_val = '{kind: STD_RSRC_NONE, ival: '0, is_signed_neg: 1'b0, sval: "", rval: 0.0};
   if (!$cast(typed_rsrc, rsrc)) begin
     return 1'b0;
   end
@@ -121,8 +116,7 @@ function automatic bit m_std_cfg_read_real(
   output std_uvm_config_rsrc_val_t out_val
 );
   uvm_resource#(real) typed_rsrc;
-  std_uvm_config_rsrc_val_t  empty_val;
-  out_val = empty_val;
+  out_val = '{kind: STD_RSRC_NONE, ival: '0, is_signed_neg: 1'b0, sval: "", rval: 0.0};
   if (!$cast(typed_rsrc, rsrc)) begin
     return 1'b0;
   end

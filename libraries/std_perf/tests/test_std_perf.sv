@@ -1,4 +1,12 @@
 //------------------------------------------------------------------------------
+//
+// FILE: test_std_perf.sv
+//
+// std_perf unit testbench — Standalone verification harness for <std_perf>.
+//
+//------------------------------------------------------------------------------
+
+//------------------------------------------------------------------------------
 // Self-checking test for std_perf:
 //   1. Unit checks of hist, rate, span, gauge, bins, ROI, DPI span_batch bounds.
 //   2. Dynamic heap registry scaling test (>5,000 distinct {k=v} tagged children).
@@ -15,6 +23,9 @@ module test_std_perf;
   int errors = 0;
   int checks = 0;
 
+  // Function: check
+  //
+  // Executes `check`.
   function automatic void check(bit cond, string what);
     checks++;
     if (!cond) begin
@@ -23,6 +34,9 @@ module test_std_perf;
     end
   endfunction
 
+  // Function: near
+  //
+  // Executes `near`.
   function automatic bit near(real a, real b, real tol);
     real d = a - b;
     if (d < 0.0) begin
@@ -31,6 +45,9 @@ module test_std_perf;
     return d <= tol;
   endfunction
 
+  // Function: exact_pct
+  //
+  // Executes `exact_pct`.
   function automatic real exact_pct(longint s[$], real p);
     int k = int'((longint'($rtoi(p * 1000.0 + 0.5)) * longint'(s.size()) + 99999) / 100000);
     if (k < 1) begin
@@ -78,6 +95,9 @@ module test_std_perf;
     check(h2.count() == 20200, "hist: merge count");
   endtask
 
+  // Task: test_rate
+  //
+  // Executes `test_rate`.
   task automatic test_rate();
     std_perf_rate r = new("unit.rate", 100, 1);
     for (longint t = 0; t < 1050; t++) begin
@@ -91,6 +111,9 @@ module test_std_perf;
     check(near(r.series(0), 100.0, 1e-9) && near(r.series(1), 0.0, 1e-9), "rate: series");
   endtask
 
+  // Task: test_span_and_batch_bounds
+  //
+  // Executes `test_span_and_batch_bounds`.
   task automatic test_span_and_batch_bounds();
     std_perf_span s  = new("unit.span");
     std_perf_span sb = new("unit.span_batch");
@@ -132,6 +155,9 @@ module test_std_perf;
     check(rc != 0, "span_batch: n > svSize(ops) rejected safely without OOB read");
   endtask
 
+  // Task: test_gauge_bins_roi
+  //
+  // Executes `test_gauge_bins_roi`.
   task automatic test_gauge_bins_roi();
     std_perf_gauge g = new("unit.gauge");
     std_perf_bins  b = new("unit.bins", "a, b,c");
@@ -275,6 +301,9 @@ module test_std_perf;
     .gnt   (w_arb_gnt)
   );
 
+  // Task: test_warm_reset_probes
+  //
+  // Executes `test_warm_reset_probes`.
   task automatic test_warm_reset_probes();
     std_perf::roi(1);
     repeat (2) @(posedge clk);
@@ -634,6 +663,9 @@ module test_std_perf;
     end
   end
 
+  // Task: check_sim
+  //
+  // Executes `check_sim`.
   task automatic check_sim();
     real m;
     longint n = 0;
@@ -693,6 +725,9 @@ module test_std_perf;
     check(near(std_perf::get("tb.periodic.class", "frac.busy"), 0.25, 0.001), "class: periodic signal 25% busy");
   endtask
 
+  // Task: test_budgets
+  //
+  // Executes `test_budgets`.
   task automatic test_budgets();
     int fd;
     int nchk;

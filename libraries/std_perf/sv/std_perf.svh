@@ -413,7 +413,7 @@ function int std_perf::check_budget_file(string file, bit strict = 0);
       continue;
     end
     ch = line.substr(i, i);
-    if (ch == "#" || ch == "\n" || byte'(ch[0]) == 8'h0d) begin
+    if (ch == "#" || ch == "\n" || int'(ch[0]) == 32'sd13) begin
       continue;
     end
     rc = $sscanf(line, "%s %s %s %f", metric, st, op, limit);

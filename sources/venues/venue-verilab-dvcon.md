@@ -27,10 +27,10 @@ Digest of Verilab's landmark DVCon papers and tutorials on horizontal/vertical U
 ### 3. Advanced UVM Register Modeling (RAL)
 - **Paper:** *Advanced UVM Register Modeling – There's More Than One Way to Skin A Reg* — Mark Litterick, Marcus Harnisch (DVCon)
 - **Core Pattern:** Separate register access policies, explicit vs implicit prediction, volatile/alias/quirk handling, and backdoor access behind clean RAL adapters so register sequences survive VIP swaps and SoC integration.
-- **Connections:** [[wrap-third-party-vip]], [[MOC-UVC-and-VIP-Integration]].
+- **Connections:** [[pb-wrap-third-party-vip]], [[moc-uvc-and-vip-integration]].
 
 ### 4. Phase-Aware & Configuration-Aware SVA Encapsulation
 - **Topic:** Binding static SystemVerilog Assertions (SVA) and protocol checker modules into dynamic, phase-aware, configuration-aware UVM environments without false errors during reset or inactive modes.
-- **Connections:** [[dv-patterns-checkers-sva]], [[choose-reset-strategy]], [libraries/std_credit](../../libraries/std_credit/README.md).
+- **Connections:** [[lit-checkers-sva]], [[pb-choose-reset-strategy]], [libraries/std_credit](../../libraries/std_credit/README.md).
 
-Back to [[MOC-Literature-Index]].
+Back to [[moc-literature-index]].

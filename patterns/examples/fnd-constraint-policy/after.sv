@@ -1,3 +1,11 @@
+//------------------------------------------------------------------------------
+//
+// FILE: after.sv
+//
+// Constraint Policy Object (fnd-constraint-policy) — Recommended AFTER implementation demonstrating UVM-style NaturalDocs.
+//
+//------------------------------------------------------------------------------
+
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 // AFTER: one item type. Each constraint variant is an object the item holds,
@@ -8,28 +16,55 @@ import uvm_pkg::*;
 // registry constructs the type it registers and an abstract class cannot be
 // constructed.
 virtual class bus_policy extends uvm_object;
-  function new(string name = "bus_policy"); super.new(name); endfunction
-endclass
+  // Function: new
+  //
+  // Constructs `bus_policy`.
+  function new(string name = "bus_policy"); super.new(name); endfunction : new
+endclass : bus_policy
 // Each policy owns the rand fields its constraint talks about, so the
 // constraint text lives in one class and nothing inherits to reach it.
 class aligned_policy extends bus_policy;
   `uvm_object_utils(aligned_policy)
   rand bit [31:0] a;
   constraint c_al { a[1:0] == 2'b00; }
-  function new(string name = "aligned_policy"); super.new(name); endfunction
-endclass
+  // Function: new
+  //
+  // Constructs `aligned_policy`.
+  function new(string name = "aligned_policy"); super.new(name); endfunction : new
+endclass : aligned_policy
+//----------------------------------------------------------------------------
+// Class: short_burst_policy
+//
+// Constraint Policy Object (fnd-constraint-policy) reference class `short_burst_policy`.
+//----------------------------------------------------------------------------
 class short_burst_policy extends bus_policy;
   `uvm_object_utils(short_burst_policy)
   rand int unsigned l;
   constraint c_sb { l inside {[1:8]}; }
-  function new(string name = "short_burst_policy"); super.new(name); endfunction
-endclass
+  // Function: new
+  //
+  // Constructs `short_burst_policy`.
+  function new(string name = "short_burst_policy"); super.new(name); endfunction : new
+endclass : short_burst_policy
+//----------------------------------------------------------------------------
+// Class: no_err_policy
+//
+// Constraint Policy Object (fnd-constraint-policy) reference class `no_err_policy`.
+//----------------------------------------------------------------------------
 class no_err_policy extends bus_policy;
   `uvm_object_utils(no_err_policy)
   rand bit e;
   constraint c_ne { e == 1'b0; }
-  function new(string name = "no_err_policy"); super.new(name); endfunction
-endclass
+  // Function: new
+  //
+  // Constructs `no_err_policy`.
+  function new(string name = "no_err_policy"); super.new(name); endfunction : new
+endclass : no_err_policy
+//----------------------------------------------------------------------------
+// Class: bus_item
+//
+// Constraint Policy Object (fnd-constraint-policy) reference class `bus_item`.
+//----------------------------------------------------------------------------
 class bus_item extends uvm_sequence_item;
   `uvm_object_utils(bus_item)
   rand bit [31:0] addr; rand int unsigned len; rand bit err;
@@ -46,12 +81,26 @@ class bus_item extends uvm_sequence_item;
   constraint c_tie_al { if (p_al != null) addr == p_al.a; }
   constraint c_tie_sb { if (p_sb != null) len  == p_sb.l; }
   constraint c_tie_ne { if (p_ne != null) err  == p_ne.e; }
-  function new(string name = "bus_item"); super.new(name); endfunction
-endclass
+  // Function: new
+  //
+  // Constructs `bus_item`.
+  function new(string name = "bus_item"); super.new(name); endfunction : new
+endclass : bus_item
+//----------------------------------------------------------------------------
+// Class: bus_test
+//
+// Constraint Policy Object (fnd-constraint-policy) reference class `bus_test`.
+//----------------------------------------------------------------------------
 class bus_test extends uvm_test;
   `uvm_component_utils(bus_test)
   bus_item it;
-  function new(string name, uvm_component parent); super.new(name, parent); endfunction
+  // Function: new
+  //
+  // Constructs `bus_test`.
+  function new(string name, uvm_component parent); super.new(name, parent); endfunction : new
+  // Task: run_phase
+  //
+  // UVM `run_phase` hook.
   virtual task run_phase(uvm_phase phase);
     it = bus_item::type_id::create("it");
     // The combination is data. This test wants aligned short bursts and does
@@ -63,4 +112,4 @@ class bus_test extends uvm_test;
     // randomize() returns an int, so compare it rather than negate it.
     if (it.randomize() == 0) `uvm_fatal("RAND", "bus_item randomize failed")
   endtask
-endclass
+endclass : bus_test

@@ -58,7 +58,7 @@ class std_irq_monitor #(int unsigned N = 32'd16) extends uvm_monitor;
   typedef virtual std_irq_if #(N) vif_t;
   typedef logic [N-1:0]           vec_t;
 
-  vif_t                                  vif;
+  virtual std_irq_if #(N)                vif;
   uvm_analysis_port #(std_irq_item #(N)) ap;
 
   protected std_irq_ref #(N)   m_ref;
