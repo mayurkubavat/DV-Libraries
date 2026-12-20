@@ -1,0 +1,13 @@
+{
+  "userIgnoreFilters": [
+    "build/",
+    "obj_dir/",
+    ".venv/",
+    ".pytest_cache/",
+    "__pycache__/",
+    "libraries/.*/build/"
+  ],
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "showUnsupportedFiles": true
+}

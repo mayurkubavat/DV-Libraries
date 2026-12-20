@@ -1,0 +1,11 @@
+{
+  "colorGroups": [
+    { "query": "path:moc", "color": { "a": 1, "rgb": 15221016 } },
+    { "query": "path:sources", "color": { "a": 1, "rgb": 5419488 } },
+    { "query": "path:patterns/catalog", "color": { "a": 1, "rgb": 14725458 } },
+    { "query": "path:playbooks", "color": { "a": 1, "rgb": 5431378 } },
+    { "query": "path:libraries", "color": { "a": 1, "rgb": 11621088 } }
+  ],
+  "showTags": true,
+  "showOrphans": true
+}

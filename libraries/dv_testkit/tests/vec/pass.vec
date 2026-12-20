@@ -1,0 +1,59 @@
+# dv_testkit runner self-test: every check passes, on both runners.
+# Comments and blank lines count as lines (results use file line numbers).
+
+clause vec.tokens
+new a            # a trailing comment
+add a 5   @7
+expect a last_t == 7
+
+clause vec.int
+add a 0x10
+add a -3
+expect a sum == 18
+add a 010                # ten, never octal
+expect a sum == 28
+add a 1 @0x20
+expect a last_t == 32
+
+clause vec.at
+at 100
+add a 0
+expect a last_t == 100
+at 50                    # earlier than now: time stays
+add a 0
+expect a last_t == 100
+
+clause vec.op
+get a => 29
+get a => 0x1d
+
+clause vec.error
+new a
+error exists
+add zz 1
+error
+boom a 2
+error boom
+
+clause vec.record
+errors record
+boom a 3
+add zz 1
+new a
+error exists
+errors check
+
+clause vec.expect
+expect a sum == 29
+expect a sum ~ 28 1
+expect a sum <= 29
+expect a sum >= 29
+expect a sum < 30
+expect a sum > 28
+expect a sum != 0
+
+clause vec.query
+new b
+query b sum,count,mean,nostat
+query a mean,last_t
+query zz sum
