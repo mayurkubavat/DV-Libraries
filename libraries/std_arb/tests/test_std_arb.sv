@@ -412,6 +412,7 @@ module tb_top;
       wrr_req   <= 4'b1111;
       wrr_ready <= 1'b1;
       repeat (32) @(posedge clk);
+      @(negedge clk); // Ensure wrr_mon finishes sampling the 32nd edge (IEEE 1800 §4.7)
 
       check_cond(wrr_mon.get_port_grants(32'd0) == 64'd16, "WRR port 0 must win 16/32");
       check_cond(wrr_mon.get_port_grants(32'd1) == 64'd8,  "WRR port 1 must win 8/32");

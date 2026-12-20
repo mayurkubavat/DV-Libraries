@@ -799,6 +799,7 @@ module tb_top;
       bug_sw_w1c_en   <= 1'b0;
       bug_sw_w1c_data <= 16'h0000;
       @(posedge clk); // Cycle t+1: buggy status[0]==0 vs exp_status[0]==1!
+      @(negedge clk); // Ensure bug_mon samples cycle t+1 before disabling (IEEE 1800 §4.7)
       bug_mon.set_enabled(1'b0);
       @(posedge clk);
       check_cond(catcher.caught_cnt == 1,

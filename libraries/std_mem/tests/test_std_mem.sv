@@ -444,6 +444,7 @@ module tb_top;
       sp_wdata <= 64'hFEED_FACE_8765_4321;
       sp_wstrb <= 8'hFF;
       @(posedge clk);
+      @(negedge clk); // Ensure mon_1rw commits write before marking poison (IEEE 1800 §4.7)
 
       mon_1rw.get_mem_model().set_poison(64'h24, 1'b1);
 
