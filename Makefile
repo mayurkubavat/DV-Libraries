@@ -2,11 +2,11 @@
 
 PYTHON ?= python3
 
-.PHONY: all check vault graph patterns-check docs lint lint-sv lint-repo test clean
+.PHONY: all check vault graph patterns-check docs lint lint-sv lint-repo test test-dual-sim clean
 
 all: vault patterns-check docs lint test
 
-check: vault patterns-check docs lint
+check: vault patterns-check docs lint test-dual-sim
 
 graph:
 	$(PYTHON) tools/build_graph_index.py
@@ -31,7 +31,10 @@ lint-repo:
 
 lint: lint-sv lint-repo
 
-test:
+test-dual-sim:
+	$(PYTHON) -B -m unittest discover -s tools -p 'test_dual_sim_run.py'
+
+test: test-dual-sim
 	$(MAKE) -C libraries test
 
 clean:

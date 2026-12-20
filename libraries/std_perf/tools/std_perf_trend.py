@@ -686,12 +686,12 @@ def main(argv=None):
     p_htm.add_argument("--branch", default=None, help="Optional branch filter (e.g. main)")
     p_htm.add_argument("--tag", default=None, help="Optional config tag filter")
     p_htm.add_argument("--limit", type=int, default=30, help="Max recent commits to plot (default: 30)")
-    p_htm.add_argument("--threshold", type=float, default=5.0, help="Step-change regression threshold %")
+    p_htm.add_argument("--threshold", type=float, default=5.0, help="Step-change regression threshold %%")
 
     p_md = sub.add_parser("markdown", help="Generate GitHub/GitLab PR performance comparison Markdown table")
     p_md.add_argument("base", metavar="BASE.json", help="Baseline JSON report")
     p_md.add_argument("new", metavar="NEW.json", help="Candidate JSON report")
-    p_md.add_argument("--threshold", type=float, default=5.0, help="Regression threshold % (default: 5.0)")
+    p_md.add_argument("--threshold", type=float, default=5.0, help="Regression threshold %% (default: 5.0)")
     p_md.add_argument("--min-abs", type=float, default=0.0, help="Minimum absolute shift for non-rate metrics")
     p_md.add_argument("-o", "--output", default=None, help="Optional output Markdown path")
 

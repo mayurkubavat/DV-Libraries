@@ -24,6 +24,21 @@ Run every SystemVerilog/UVM library test on **both `svpp` (SV++) and `verilator`
 | **FAIL** | **FAIL** (same cause) | `MATCH_FAIL` | Real library/testbench bug — fix source and re-run both in parallel. |
 | **FAIL** | **FAIL** (different causes) | `DIVERGENCE_BOTH_FAIL` | Triage each simulator's failure separately before editing. |
 
+## Reproducible gate
+
+For a single test, use the same source list and stimulus for both tools. Pass the simulator commands directly so the gate sees full output. A build wrapper that filters out severity counts can make a UVM transcript incomplete.
+
+For example, have the checker emit one `OBS` record per comparison followed by `OBS done fifo`. Put the ordered records in a reviewed JSON file such as `["OBS count 12", "OBS done fifo"]`. Then run
+
+```bash
+python3 tools/dual_sim_run.py --name fifo \
+    --verilator-cmd "./obj_dir/Vfifo_tb" \
+    --svpp-cmd "svpp --strict-time-limit --top fifo_tb fifo.sv fifo_tb.sv" \
+    --expected-events fifo-events.json --json build/fifo-report.json
+```
+
+An empty transcript, duplicated terminal, changed payload or reordered record fails this check. The JSON report lists the events and reasons for each verdict. Without an expected sequence, the runner can compare both transcripts but cannot detect an identical incorrect value in both. If both commands fail, the runner returns `MATCH_FAIL_OR_BOTH_FAILED`. Inspect their diagnostics before assigning a shared cause.
+
 ## Triage Checklist (SV++ vs Verilator vs Library Bug)
 
 - **Compile/Elab divergence:** Cross-check with `svlang lint` and `verible-verilog-syntax` against IEEE 1800-2023 rules.

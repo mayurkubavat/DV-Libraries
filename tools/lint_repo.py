@@ -67,6 +67,8 @@ def lint_c_cpp() -> tuple[int, list[str]]:
     clangxx = shutil.which("clang++")
     uvm_home = pathlib.Path(os.environ.get("UVM_HOME", str(pathlib.Path.home() / "Tools/uvm-core/src")))
     macos_shim = ROOT / "libraries/dv_testkit/mk/macos"
+    # Match the UVM targets: only Darwin needs the substitute malloc.h.
+    shim_inc = [f"-I{macos_shim}"] if sys.platform == "darwin" else []
     vlt_inc: list[str] = []
     if shutil.which("verilator"):
         vr = subprocess.run(["verilator", "--getenv", "VERILATOR_ROOT"], capture_output=True, text=True)
@@ -77,7 +79,7 @@ def lint_c_cpp() -> tuple[int, list[str]]:
     if clang:
         for f in c_files:
             rel = f.relative_to(ROOT).as_posix()
-            cmd = [clang, "-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-fsyntax-only", f"-I{f.parent}", *vlt_inc, str(f)]
+            cmd = [clang, "-std=c11", "-D_GNU_SOURCE", "-Wall", "-Wextra", "-Wpedantic", "-fsyntax-only", f"-I{f.parent}", *vlt_inc, str(f)]
             r = subprocess.run(cmd, capture_output=True, text=True)
             if r.returncode != 0 or r.stderr.strip():
                 errors.append(f"C_LINT: {rel}:\n{(r.stderr or r.stdout).strip()}")
@@ -96,7 +98,7 @@ def lint_c_cpp() -> tuple[int, list[str]]:
                 rel = f.relative_to(ROOT).as_posix()
                 cmd = [
                     clangxx, "-std=c++20", "-Wall", "-Wextra", "-fsyntax-only",
-                    f"-I{uvm_home / 'dpi'}", f"-I{macos_shim}", *vlt_inc, str(f),
+                    f"-I{uvm_home / 'dpi'}", *shim_inc, *vlt_inc, str(f),
                 ]
                 r = subprocess.run(cmd, capture_output=True, text=True)
                 if r.returncode != 0:
@@ -182,7 +184,7 @@ def lint_sv_examples() -> tuple[int, list[str]]:
     )
     if r.returncode != 0:
         err_lines = [l for l in (r.stdout + r.stderr).splitlines() if "[ERROR]" in l]
-        errors.append("SVLANG_STUB_ERROR: patterns/examples/uvm_stub/uvm_pkg.sv:\n" + "\n".join(err_lines[:10]))
+        errors.append("SVLANG_STUB_ERROR: patterns/examples/uvm_stub/uvm_pkg.sv:\n" + "\n".join((err_lines or (r.stderr or r.stdout).splitlines())[:10]))
 
     # 2. Lint all after.sv (including _smoke) under project config (preset=all + style/naming, 0 errors)
     for f in after_files:
@@ -196,7 +198,7 @@ def lint_sv_examples() -> tuple[int, list[str]]:
         )
         if r.returncode != 0:
             err_lines = [l for l in (r.stdout + r.stderr).splitlines() if "[ERROR]" in l]
-            errors.append(f"SVLANG_EXAMPLE_ERROR: {rel}:\n" + "\n".join(err_lines[:10]))
+            errors.append(f"SVLANG_EXAMPLE_ERROR: {rel}:\n" + "\n".join((err_lines or (r.stderr or r.stdout).splitlines())[:10]))
 
     # 3. Syntax + parse check all before.sv via svlang check (intentional smells may trigger lint errors,
     #    so enforce clean SystemVerilog elaboration/parse while preserving the pedagogical anti-pattern)
