@@ -511,17 +511,21 @@ module tb_top;
       err_if.valid <= 1'bx;
       m_err_agt.get_monitor().set_x_inject(1'b1, 1'b0, 1'b0);
       @(posedge clk);
+      @(negedge clk);
       err_if.valid <= 1'b0;
       m_err_agt.get_monitor().set_x_inject(1'b0, 1'b0, 1'b0);
       @(posedge clk);
+      @(negedge clk);
       check_cond(m_catcher.caught_cnt == 1, "X on valid must trigger STD_RV_X");
 
       err_if.ready <= 1'bx;
       m_err_agt.get_monitor().set_x_inject(1'b0, 1'b1, 1'b0);
       @(posedge clk);
+      @(negedge clk);
       err_if.ready <= 1'b0;
       m_err_agt.get_monitor().set_x_inject(1'b0, 1'b0, 1'b0);
       @(posedge clk);
+      @(negedge clk);
       check_cond(m_catcher.caught_cnt == 2, "X on ready must trigger STD_RV_X");
 
       err_if.valid <= 1'b1;
@@ -529,11 +533,13 @@ module tb_top;
       err_if.data  <= 'x;
       m_err_agt.get_monitor().set_x_inject(1'b0, 1'b0, 1'b1);
       @(posedge clk);
+      @(negedge clk);
       err_if.valid <= 1'b0;
       err_if.ready <= 1'b0;
       err_if.data  <= '0;
       m_err_agt.get_monitor().set_x_inject(1'b0, 1'b0, 1'b0);
       repeat (2) @(posedge clk);
+      @(negedge clk);
       check_cond(m_catcher.caught_cnt == 3, "X on data while valid==1 must trigger STD_RV_X");
       m_catcher.arm = 1'b0;
     endtask : verify_negative_checks

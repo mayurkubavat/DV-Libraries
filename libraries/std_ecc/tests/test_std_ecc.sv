@@ -474,6 +474,8 @@ module tb_top;
       dut_raw_data <= 64'd0;
       dut_raw_ecc  <= 8'd0;
       @(posedge clk);
+      // Settle past the Active/NBA sampling region of the final word before checks (IEEE §4.7).
+      @(negedge clk);
     endtask : idle_dut
 
     // Task: verify_rtl_secded_exhaustively
